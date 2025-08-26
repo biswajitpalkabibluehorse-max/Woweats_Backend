@@ -1,0 +1,387 @@
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+   .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .date_box input{
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem;
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+        background-color: #f5f6fa;
+        
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+        
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+        background-color: #ececee transparent transparent transparent;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }  
+    .animate_form {
+        position: relative;
+    }
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+    .select2-container {
+            z-index: 9999; /* Adjust this value as necessary */
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: #888 transparent transparent transparent;
+}
+/* Show dropdown arrow for single select */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: 50%;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+/* Customize arrow icon */
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: #f3f3f5 transparent transparent transparent;
+  border-style: solid;
+  border-width: 5px 5px 0 5px;
+  height: 0;
+  left: 50%;
+  margin-left: -5px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+}
+
+/* Add padding to leave space for arrow */
+.select2-container--default .select2-selection--single {
+  padding-right: 30px;
+}
+.select2-container--default .select2-selection--multiple {
+  background-image: url("data:image/svg+xml,%3Csvg fill='%231039a7' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  padding-right: 25px;
+}
+
+
+</style>
+
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+      <!-- Page Title -->
+      <div class="row">
+        <div class="col-12">
+          <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0">CONFIGURATION</h4>
+            <div class="page-title-right">
+              <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                <li class="breadcrumb-item active">PACKAGING CHARGES CONFIG</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuration List -->
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card" id="orderList">
+            <div class="card-header border-0">
+              <div class="d-flex align-items-center">
+                <h5 class="card-title mb-0 flex-grow-1">Packaging Charges Config</h5>
+              </div>
+            </div>
+
+            <div class="card-body pt-0">
+              <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist"></ul>
+              <div class="table-responsive table-card mb-1">
+                <table class="table table-nowrap align-middle">
+                  <thead class="text-muted table-light">
+                    <tr>
+                      <th>Sl No</th>
+                      <th>Configuration Name</th>
+                      <th>Value Type</th>
+                      <th>Value</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% var i=1; arrData.forEach(function(val){ %>
+                    <tr>
+                     
+                      <td><%= i %></td>
+                      <td><%= val.title %></td>
+                      <td><%= val.configurationType %></td>
+                      <td><%= val.value %></td>
+                      <td>
+                        <ul class="list-inline hstack gap-2 mb-0">
+                            <li class="list-inline-item edit" id="<%= val.id %>">
+                                <a href="#showModal" data-bs-toggle="modal" class="text-primary d-inline-block">
+                                    <i class="ri-settings-5-fill fs-16 edit-icon"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </td>
+                    </tr>
+                    <% i++; }); %>
+                  </tbody>
+                </table>
+                <% if(arrData.length <= 0){ %>
+                <div class="noresult text-center py-4">
+                  <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" style="width:75px;height:75px"></lord-icon>
+                  <h5 class="mt-3">No Records Found</h5>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Pagination (unchanged) -->
+              <% if (listCount > 0) { %>
+                <div class="pagination_sec">
+                <div class="table_info">
+                    Showing
+                    <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                    <%= listCount %>
+                    <% } else { %>
+                    <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                    <% } %>
+                    of <%= listCount %> entries
+                </div>
+                <% if (currentPage > 1) { %>
+                    <ul>
+                    <li>
+                        <a href="<%= adminbaseurl%>packagingCharges/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                    </li>
+                    </ul>
+                <% } else { %>
+                    <ul>
+                    <li>
+                        <a href="javascript:void(0)" class="disable">Prev</a>
+                    </li>
+                    </ul>
+                <% } %>
+                <% for (var i = 1; i <= pageCount; i++) { %>
+                    <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                    <ul>
+                        <% if (currentPage == i) { %>
+                        <li>
+                            <a href="<%= adminbaseurl%>packagingCharges/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active"><%= i %></a>
+                        </li>
+                        <% } else { %>
+                        <li>
+                            <a href="<%= adminbaseurl%>packagingCharges/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class=""><%= i %></a>
+                        </li>
+                        <% } %>
+                    </ul>
+                    <% } %>
+                <% } %>
+                <% if (currentPage < pageCount) { %>
+                    <ul>
+                    <li>
+                        <a href="<%= adminbaseurl%>packagingCharges/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                    </li>
+                    </ul>
+                <% } else { %>
+                    <ul>
+                    <li>
+                        <a href="javascript:void(0)" class="disable">Next</a>
+                    </li>
+                    </ul>
+                <% } %>
+                </div>
+            <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div class="modal fade" id="showModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <form method="post" action="<%= adminbaseurl %>packagingCharges/updateDetails" enctype="multipart/form-data">
+              <div class="modal-header">
+                <h5 class="modal-title">Manage Configuration</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+
+              <div class="modal-body">
+                <input type="hidden" name="updateId" id="updateId">
+
+                <div class="mb-3">
+                  <label>Configuration Name <span style="color: red;">*</span></label>
+                  <input type="text" class="form-control" name="title" id="configurationName" readonly required>
+                </div>
+
+                <div class="mb-3">
+                  <label>Value <span style="color: red;">*</span></label>
+                  <input type="number" class="form-control" name="value" id="value" required>
+                </div>
+
+                <div class="mb-3">
+                  <label>Value Type <span style="color: red;">*</span></label>
+                  <select name="configurationType" id="configurationType" class="form-control" required></select>
+                </div>
+
+                <div class="mb-3">
+                  <label>Brands <span style="color: red;">*</span></label>
+                  <select name="brandId" id="brandId" multiple class="form-control" required></select>
+                </div>
+
+                <div class="mb-3">
+                  <label>Select Store Type <span style="color: red;">*</span></label>
+                  <select name="selectStoreType" id="selectStoreType" class="form-control" required></select>
+                </div>
+
+                <div class="mb-3">
+                  <label>Store Codes </label>
+                  <select name="storeCode" id="storeCode" multiple class="form-control"></select>
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-success">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script>
+
+
+
+<script>
+$(document).ready(function () {
+  $(".edit-icon").click(function (e) {
+    e.preventDefault();
+    const id = $(this).closest('li').attr('id');
+    console.log("Clicked config id:", id);
+
+    $.ajax({
+      url: "<%= adminbaseurl %>packagingCharges/details",
+      type: "POST",
+      data: { id: id },
+      success: function (response) {
+        console.log("Fetched config:", response);
+        var data = response;
+
+        if (!data.configurationDetails) {
+          alert("Configuration details missing in response!");
+          return;
+        }
+
+        // Set form fields
+        $("#updateId").val(data.configurationDetails.id);
+        $("#configurationName").val(data.configurationDetails.title);
+        $("#value").val(data.configurationDetails.value);
+
+        // Populate Value Type dropdown
+        const configTypeSelect = $("#configurationType");
+        configTypeSelect.empty();
+        (data.configurationTypes || ['fixed', 'percentage']).forEach(type => {
+          const selected = (type === data.configurationDetails.configurationType) ? 'selected' : '';
+          configTypeSelect.append(`<option value="${type}" ${selected}>${type}</option>`);
+        });
+
+        // Populate Brands
+        const brandSelect = $("#brandId");
+        brandSelect.empty();
+        (data.brandlist || []).forEach(brand => {
+          const selected = (data.selectedBrand || []).includes(brand.id.toString()) ? 'selected' : '';
+          brandSelect.append(`<option value="${brand.id}" ${selected}>${brand.name}</option>`);
+        });
+
+        const selectStoreTypeSelect = $("#selectStoreType");
+        selectStoreTypeSelect.empty();
+        (data.selectStoreTypes || ['include','exclude']).forEach(type => {
+          const selected = (type === data.configurationDetails.selectStoreType) ? 'selected' : '';
+          selectStoreTypeSelect.append(`<option value="${type}" ${selected}>${type}</option>`);
+        });
+
+        // Populate Store Codes
+        const storeSelect = $("#storeCode");
+        storeSelect.empty();
+        const allStoreCodes = [];
+        (data.brandlist || []).forEach(brand => {
+          (brand.storeZones || []).forEach(store => {
+            if (!allStoreCodes.includes(store.storeCode)) {
+              allStoreCodes.push(store.storeCode);
+            }
+          });
+        });
+        allStoreCodes.forEach(code => {
+          const selected = (data.selectedStoreCode || []).includes(code.toString()) ? 'selected' : '';
+          storeSelect.append(`<option value="${code}" ${selected}>${code}</option>`);
+        });
+
+        // Init Select2
+        $("#brandId, #storeCode").select2({
+          width: '100%'
+        });
+
+        // 🔥 Show Modal here
+        var myModal = new bootstrap.Modal(document.getElementById('showModal'));
+        myModal.show();
+      }
+    });
+  });
+});
+
+
+// Initialize select2 on page load
+$(document).ready(function () {
+  $("#brandId, #storeCode").select2({ multiple: true, width: '100%' });
+});
+</script>
+<script>
+  const showModalEl = document.getElementById('showModal');
+  showModalEl.addEventListener('hidden.bs.modal', function () {
+    // Clean up lingering backdrop and class
+    document.body.classList.remove('modal-open');
+    const backdrop = document.querySelector('.modal-backdrop');
+    if (backdrop) backdrop.remove();
+  });
+</script>

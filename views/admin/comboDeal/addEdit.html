@@ -1,0 +1,300 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .remove_field {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        right: 74px;
+        font-size: 20px;
+    }
+
+    .remove_field a{
+        color:red !important;	
+    }
+    .delete-link {
+  color: red;
+  text-decoration: none;
+}
+
+.delete-link:hover {
+  color: darkred;
+}
+</style>
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>comboDeal/list/1">Combo Deal List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>comboDeal/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Title <span>*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter combo deal title" required>
+                                                <div class="invalid-feedback">Please Enter a combo deal title.</div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label" for="description">Description <span></span></label>
+                                                <textarea class="form-control" id="description" name="description" placeholder="Enter description" ><%= arrData ? arrData.description : '' %></textarea>
+                                                <div class="invalid-feedback">Please Enter Description.</div>
+                                            </div>
+                                              <div class="mb-3" >
+                                                <div class="animate_form field mb-1">
+                                                    <span>Brand <span>*</span><span class="text-danger"></span></span>
+                                                    <select name="brandId" id="brandId" class="form-control" required>
+                                                      <option value="" >Select</option>
+                                                      <% brand.forEach(function(brand){%>
+                                                        <option value="<%=brand.id%>"  <% if(arrData.brandId == brand.id){ %> selected="selected" <% }%>><%=brand.name %></option>
+                                                      <% })%>
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select a brand.</div>
+                                                </div>
+                                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                             </div> 
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Combo Deal Gallery</h5>
+                                        </div>                                        
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Thumbnail Image (100*100)</h5>
+                                                <p class="text-muted">Add Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="thumbnailImage" name="thumbnailImage" accept="image/*" onchange="preView3()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.thumbnailImage !='' && arrData.thumbnailImage != null){%>
+                                                        <img id="preview3" src="<%=arrData.thumbnailImage%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview3" src="<%= baseurl + 'admin/comboDeal/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="col-lg-12">
+                                            <!-- <div class="prod_imgbox05"> -->
+                                                <div class="panel_title">
+                                                    <h5 class="fs-14 mb-1">Combo Deal Images (200*200)</h5>
+                                                  </div>
+                                                  <div class="file-tab">
+                                                    <div class="">
+                                                      <i class="" aria-hidden="true"></i>
+                                                      <input type="hidden" name="updateIdForFile[]" value="<%= arrData ? arrData.id : '' %>">
+                                                      <input type="file" id="image" name="image" class="form-control " accept="image/*" data-type='image' multiple />
+
+                        
+                                                      <div class="row">
+                                                        <div class="gallery"></div>
+                                                        <% if(comboDealImage !='' && comboDealImage !=null){ %>
+                                                            <div class="upload_img011" style="position: relative;">
+                                                                <% comboDealImage.forEach(function(img){ %>
+                                                                    <div style="position: relative; display: inline-block;">
+                                                                        <img src="<%= img.image %>" style="height: 100px; margin: 7px; width: 100px;" class="img-thumbnail" />
+                                                                        <button class="btn btn-sm btn-danger" type="button" style="position: absolute; top: 7px; right: 7px; padding: revert;" onclick="window.location.href='<%= adminbaseurl %>comboDeal/removeImages/<%= arrData.id%>/<%= img.id %>'">
+                                                                            <i class="ri-close-line"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                <%})%>
+                                                            </div>
+                                                        <% } else { %>
+                                                            <div class="upload_img01">
+                                                                <img id="preview" src="<%= baseurl + 'admin/comboDeal/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                            </div>
+                                                        <%}%>
+                                                    </div>                
+                                                    
+                                                  </div>
+                                                <!-- </div> -->
+                                              </div>
+                                        </div> 
+                                    </div> 
+                                 </div> 
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Yes'){ %>selected="selected" <% }%> value="Yes">Active</option>
+                                                    <option <% if(arrData.status=='No'){ %>selected="selected" <% }%> value="No">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>                                        
+                                        
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->                           
+                                    
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <input type="hidden" name="currentPage" value="<%= currentPage %>">
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footerlinks.html %>
+        <%- include ../partials/footer.html %>
+        
+        <script type="text/javascript">
+            function preView3() {
+                var fileInput = document.getElementById('thumbnailImage');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                fileInput.value = '';
+                return false;
+                } else {
+                if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                    var output = document.getElementById('preview3');
+                    output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                };
+                }
+            }
+        </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }       
+</script>
+
+<script>
+    // Store selected images
+    var selectedImages = [];
+
+    // Icon preview
+    function preViewIcon() {
+        var fileInput = document.getElementById('image');
+        var filePath = fileInput.value;
+        var allowedExtensions = /(\.jpg|\.jpeg|\.png|\.bmp|\.gif)$/i;
+        if (!allowedExtensions.exec(filePath)) {
+            fileInput.value = '';
+            return false;
+        } else {
+            // Image preview
+            if (fileInput.files && fileInput.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function () {
+                    var output = document.getElementById('iconpreview');
+                    output.src = reader.result;
+                };
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    }
+
+    // Images preview
+    $(function () {
+        // Multiple images preview in browser
+        var imagesPreview = function (input, placeToInsertImagePreview) {
+            if (input.files) {
+                var filesAmount = input.files.length;
+                $(placeToInsertImagePreview).empty();
+                selectedImages = [];
+                for (i = 0; i < filesAmount; i++) {
+                    var reader = new FileReader();
+                    reader.onload = function (event) {
+                        $($.parseHTML('<img style="height: 100px; margin: 7px; width: 100px;">')).attr('src', event.target.result).appendTo(placeToInsertImagePreview);
+                        // Store the image data
+                        selectedImages.push(input.files[i]);
+                    }
+                    reader.readAsDataURL(input.files[i]);
+                }
+            }
+        };
+
+        $('#image').on('change', function () {
+            $("#preview").hide();
+            imagesPreview(this, 'div.gallery');
+        });
+    });
+</script>
+
+

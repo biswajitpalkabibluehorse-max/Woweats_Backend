@@ -1,0 +1,777 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }   
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>homePageOffer/list/1">Home Page Offer List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>homePageOffer/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Title <span style="color: red;">*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter title" required>
+                                                <div class="invalid-feedback">Please Enter a title.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="type">Type <span style="color: red;">*</span></label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="type" required>
+                                                    <option value="">Select Type</option>
+                                                    <option <% if(arrData.type=='Offer'){ %>selected="selected" <% }%> value="Offer">Offer</option>
+                                                    <option <% if(arrData.type=='Deal of the day'){ %>selected="selected" <% }%> value="Deal of the day">Deal of the day</option>
+                                                    <option <% if(arrData.type=='Flavor sensation'){ %>selected="selected" <% }%> value="Flavor sensation">Flavor sensation</option>
+                                                    <option <% if(arrData.type=='Festival offer'){ %>selected="selected" <% }%> value="Festival offer">Festival offer</option>
+                                                </select>   
+                                                <div class="invalid-feedback">Please select a type.</div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="card">
+                                                    <div class="row">
+                                                        <div class="col-sm-12 mb-5">
+                                                            <div class="animate_form field mb-1">
+                                                                <label class="form-label" for="type">Description</label>
+                                                                <textarea id="description" class="form-control" name="description" type="text"><%= arrData ? arrData.description : '' %> </textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        
+
+
+
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Image Gallery</h5>
+                                        </div>
+                                      <div class="card-body">
+                                        <div>
+                                                <h5 class="fs-14 mb-1">Web Image (1366*412)</h5>
+                                                <p class="text-muted">Add Web Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image" name="image" accept="image/*" onchange="preView()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image !='' && arrData.image != null){%>
+                                                        <img id="preview" src="<%=arrData.image%>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/homePageOffer/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Mobile Image (683*206)</h5>
+                                                <p class="text-muted">Add Mobile Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="coverImage" name="coverImage" accept="image/*" onchange="preView3()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.coverImage !='' && arrData.coverImage != null){%>
+                                                        <img id="preview3" src="<%=arrData.coverImage%>" style="width: 140px; margin-top: 10px; height: 120px; " class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview3" src="<%= baseurl + 'admin/homePageOffer/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="animate_form field mb-1 corporate_box">
+                                              <label>Brand <span>*</span><span class="text-danger"></span></label>
+                                            <select name="brand" id="brand" class="form-control" onclick="brandChange()" multiple required>
+                                                <% brand.forEach(function(brand){ %>
+                                                    <option value="<%=brand.id%>" 
+                                                        <% if (arrData.brandIds && arrData.brandIds.includes(brand.id.toString())) { %> 
+                                                            selected="selected" 
+                                                        <% } %>
+                                                    ><%=brand.name %></option>
+            
+                                                <% }) %>
+                                            </select>
+                                            <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                            <div class="invalid-feedback">Please Select a brand.</div>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="animate_form field mb-1 corporate_box">
+                                              <label>Channel <span>*</span><span class="text-danger"></span></label>
+                                            <select class="form-control" name="channels" id="channels" multiple required>
+                                                <option value="Delivery" <%= (selectedChannel && selectedChannel.includes('Delivery')) ? 'selected' : '' %>>Delivery</option>
+                                                <option value="Dinein" <%= (selectedChannel && selectedChannel.includes('Dinein')) ? 'selected' : '' %>>Dinein</option>
+                                                <option value="Take-Away" <%= (selectedChannel && selectedChannel.includes('Take-Away')) ? 'selected' : '' %>>Take-Away</option>
+                                            </select>
+                                            <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                            <div class="invalid-feedback">Please Select Channel.</div>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Yes'){ %>selected="selected" <% }%> value="Yes">YES</option>
+                                                    <option <% if(arrData.status=='No'){ %>selected="selected" <% }%> value="No">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="sequence" class="form-label">Sequence</label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter sequence">
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Related Category</h5>
+                                        </div>
+                                        <div class="card-body">                                            
+                                            <p class="text-muted mb-2">Select Category</p>
+                                            <select id="categoryTitle" name="categoryTitle" class="form-control"  multiple>                                                
+                                                <% categoryList.forEach(function(cat){ %>
+                                                    <option value="<%=cat.id%>" 
+                                                        <% if (arrData.categoryIds && arrData.categoryIds.split(`,`).includes(cat.id.toString())) { %> 
+                                                            selected="selected" 
+                                                        <% } %>
+                                                    ><%=cat.title %></option>            
+                                                <% }) %>
+                                            </select>
+                                            
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Related Product</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <p class="text-muted mb-2">Select product</p>
+                                            <select id="productTitle" name="productTitle" class="form-control" multiple> 
+                                                <% productList.forEach(function(prod){ %>
+                                                    <option value="<%=prod.masterProduct.id%>" 
+                                                        <% if (arrData.productIds && arrData.productIds.split(`,`).includes(prod.masterProduct.id.toString())) { %> 
+                                                            selected="selected" 
+                                                        <% } %>
+                                                    ><%=prod.masterProduct.title %></option>            
+                                                <% }) %>
+                                            </select>
+                                            
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+
+                                    <!-- configurable banner start -->                                   
+
+                                    <!-- TIMER DETAILS SECTION -->
+                                    <div class="card">
+                                        <div class="card-header d-flex align-items-center justify-content-between">
+                                            <h5 class="card-title mb-0">Timer Details</h5>
+                                            <div>
+                                            <label class="form-check-label me-2" for="timer">Enable Timer</label>
+                                            <input type="hidden" name="timer" value="no">
+                                            <input type="checkbox" class="form-check-input" id="timer" name="timer" value="yes" <%= arrData.timer === 'yes' ? 'checked' : '' %> />
+                                            </div>
+                                        </div>
+
+                                        <div class="card-body" id="timerDetails" style="display: <%= arrData && arrData.timer === 'yes' ? 'block' : 'none' %>;">
+                                            <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="startDate" class="form-label">Start Date <span style="color: red;">*</span></label>
+                                                <input type="date" class="form-control" id="startDate" name="startDate" value="<%= arrData?.startDate || '' %>">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="endDate" class="form-label">End Date <span style="color: red;">*</span></label>
+                                                <input type="date" class="form-control" id="endDate" name="endDate" value="<%= arrData?.endDate || '' %>">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="startTime" class="form-label">Start Time <span style="color: red;">*</span></label>
+                                                <input type="time" class="form-control" id="startTime" name="startTime" value="<%= arrData?.startTime || '' %>">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="endTime" class="form-label">End Time <span style="color: red;">*</span></label>
+                                                <input type="time" class="form-control" id="endTime" name="endTime" value="<%= arrData?.endTime || '' %>">
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card" id="offer_days_config">
+                                        <div class="card-header">
+                                            <h5>Configuration
+                                            <button type="button" id="addMoreFaq" class="btn btn-secondary float-end">Add</button>
+                                            </h5>
+                                        </div>
+
+                                        <div class="card-body faq-card-body">
+                                            <% if (offerDateConfigs.length > 0) { %>
+                                            <% offerDateConfigs.forEach(function(config, index) { %>
+                                                <div class="row mb-3 faq-row">
+                                                <% ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].forEach(function(day) { %>
+                                                    <input type="hidden" name="rows[<%= index %>][<%= day %>]" value="no" />
+                                                    <div class="col-md-3">
+                                                    <div class="form-check">
+                                                        <label class="form-check-label">
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="rows[<%= index %>][<%= day %>]"
+                                                            value="yes"
+                                                            <% if (config[day] === 'yes') { %>checked="checked"<% } %> />
+                                                        <%= day.charAt(0).toUpperCase() + day.slice(1,3) %>
+                                                        </label>
+                                                    </div>
+                                                    </div>
+                                                <% }); %>
+
+                                                <div class="row mt-2">
+                                                    <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Start Time</label>
+                                                        <input type="time" class="form-control" name="rows[<%= index %>][startTime]" value="<%= config.startTime ? config.startTime : '' %>">
+                                                    </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">End Time</label>
+                                                        <input type="time" class="form-control" name="rows[<%= index %>][endTime]" value="<%= config.endTime ? config.endTime : '' %>">
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                                    <div class="col-md-2 col-3 close_btn" >
+                                                            <div class="text-end" style="margin-top: 0px;">
+                                                                <button type="button" class="btn btn-danger removeFaqOption"><i class="ri-close-line"></i></button>
+                                                            </div>
+                                                        </div >
+                                                        <hr>
+                                                <!-- <hr class="mt-3 mb-3" /> -->
+                                                </div>
+                                            <% }); %>
+                                            <% } else { %>
+                                            <div class="row mb-3 faq-row">
+                                                <% ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].forEach(function(day) { %>
+                                                <input type="hidden" name="rows[0][<%= day %>]" value="no" />
+                                                <div class="col-md-3">
+                                                    <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" class="form-check-input"
+                                                        name="rows[0][<%= day %>]"
+                                                        value="yes" />
+                                                        <%= day.charAt(0).toUpperCase() + day.slice(1,3) %>
+                                                    </label>
+                                                    </div>
+                                                </div>
+                                                <% }); %>
+
+                                                <div class="row mt-2">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                    <label class="form-label">Start Time</label>
+                                                    <input type="time" class="form-control" name="rows[0][startTime]">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                    <label class="form-label">End Time</label>
+                                                    <input type="time" class="form-control" name="rows[0][endTime]">
+                                                    </div>
+                                                </div>
+                                                </div>
+                                                <div class="col-md-2 col-3 close_btn" >
+                                                    <div class="text-end" style="margin-top: 0px;">
+                                                        <button type="button" class="btn btn-danger removeFaqOption"><i class="ri-close-line"></i></button>
+                                                    </div>
+                                                </div >
+                                                <hr>
+                                            </div>
+                                            <% } %>
+
+                                            <div id="moreFaqOption"></div>
+                                        </div>
+                                        </div>
+
+                                    <!-- configurable banner end -->
+
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <input type="hidden" name="currentPage" value="<%= currentPage %>">
+                                    <button type="submit" id="update" class="btn btn-success w-sm"  onclick="abc()" >Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<!-- <script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script> -->
+<script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+<script>
+    let editor;
+    ClassicEditor
+        .create(document.querySelector('#description'), {
+            language: 'es', 
+            uiColor: '#F7B42C', 
+            toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+        })
+        .then(newEditor => {
+            editor = newEditor;
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    
+    function submitForm() {
+        const content = editor.getData();
+        const sanitizedContent = content.replace(/(<([^>]+)>)/gi, '');
+        document.querySelector('#description').value = sanitizedContent;         
+    }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+<script>     
+    $("#update").click(function () {
+        if (delete_homePageOffer_id > 0) {
+            $.ajax({
+                type: "POST",
+                url: "<%= adminbaseurl %>/homePageOffer/addOrUpdate",
+                data: {
+                    "id": delete_homePageOffer_id
+                },
+                dataType: "json",
+                success: function (resp) {
+                    resp = JSON.parse(JSON.stringify(resp));
+                    if (resp.success == true) {
+                        Swal.fire(
+                            resp.message,
+                            '',
+                            'success',
+                        ).then(function () {
+                            location.reload();
+                        })
+                    }
+                },
+                error: function (error) {
+                    console.log(error);
+                    if (error.success) {
+                        Swal.fire(
+                            error.message,
+                            '',
+                            'error',
+                        )
+                    }
+                }
+            });
+        }
+    });
+</script>
+<script type="text/javascript">
+    function preView() {
+    var fileInput = document.getElementById('image');
+    var filePath = fileInput.value;
+    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+    if (!allowedExtensions.exec(filePath)) {
+        fileInput.value = '';
+        return false;
+    } else {
+        if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            var output = document.getElementById('preview');
+            output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+        $("#icon-error").remove();
+        };
+    }
+    }
+</script>
+            
+<script type="text/javascript">
+    function preView3() {
+        var fileInput = document.getElementById('coverImage');
+        var filePath = fileInput.value;
+        var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+        if (!allowedExtensions.exec(filePath)) {
+        fileInput.value = '';
+        return false;
+        } else {
+        if (fileInput.files && fileInput.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function () {
+            var output = document.getElementById('preview3');
+            output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+            $("#icon-error").remove();
+        };
+        }
+    }
+</script>
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+
+</script>   
+
+<script type="text/javascript">
+function toggleFields() {
+    var productDuration = document.getElementById("productDuration").value;
+
+    window.location.href = `?productDuration=${productDuration}`
+}   
+</script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(() => {
+           if ($("#brand").length) {
+               $("#brand").select2({
+                   multiple: true,
+               });
+           }
+
+           if ($("#channels").length) {
+                $("#channels").select2({
+                    multiple: true,
+                });
+            }     
+   
+           $("#brand").on("change", function () {
+               var selectedValues = $(this).val();
+               var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+               console.log("Selected Brand: " + selectedBrand);
+           });
+       });
+   </script>
+   
+   <script>
+    $(document).ready(() => {
+        if ($("#brand").length) {
+            $("#brand").select2({
+                multiple: true,
+            });
+        }    
+       
+        $("#brand").on("change", function () {
+            var selectedValues = $(this).val();
+            var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+            console.log("Selected brands: " + selectedBrand);            
+            
+            $.ajax({
+                url: "<%= adminbaseurl %>homePageOffer/getCategories",
+                method: "GET",
+                data: { selectedBrand: selectedBrand },
+                success: function(response) {
+                    $("#categoryTitle").empty();
+                    $.each(response.dataList,                     
+                    function(index, category) {
+                        $("#categoryTitle").append($("<option>", {
+                            value: category.id,
+                            text: category.title
+                        }));
+                    });                    
+                   
+                    $("#categoryTitle").select2({
+                        multiple: true
+                    });
+                },
+                error: function(error) {
+                    console.error("Error fetching category list:", error);
+                }
+            });
+        });
+        
+        $("#categoryTitle").select2({
+            multiple: true
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(() => {
+        if ($("#categoryTitle").length) {
+            $("#categoryTitle").select2({
+                multiple: true,
+            });
+        }
+        
+        $("#categoryTitle").on("change", function () {
+            var selectedCategories = $(this).val(); 
+            console.log("Selected categories: " + selectedCategories);
+
+            $.ajax({
+                url: "<%= adminbaseurl %>homePageOffer/getProducts",
+                method: "GET",
+                data: { selectedCategory: selectedCategories.join(",") },
+                success: function (response) {
+                    $("#productTitle").empty();
+                    $.each(response.productList, function (index, product) {
+                        $("#productTitle").append($("<option>", {
+                            value: product.id,
+                            text: product.title
+                        }));
+                    });
+                    
+                    $("#productTitle").select2("destroy");
+                    $("#productTitle").select2({
+                        multiple: true
+                    });
+                },
+                error: function (error) {
+                    console.error("Error fetching product list:", error);
+                }
+            });
+        }); 
+        
+        if ($("#productTitle").length) {
+            $("#productTitle").select2({
+                multiple: true
+            });
+        }
+    });
+</script>
+
+<script>
+let faqIndex = 1;
+
+$("#addMoreFaq").click(function () {
+    const index = faqIndex++;
+
+    $("#moreFaqOption").append(`
+        <div class="faq-row row">
+            <hr>
+
+            ${['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].map(day => `
+                <input type="hidden" name="rows[${index}][${day}]" value="no" />
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="rows[${index}][${day}]" value="yes" />
+                            ${day.charAt(0).toUpperCase() + day.slice(1).substr(0, 2)}
+                        </label>
+                    </div>
+                </div>
+            `).join('')}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Start Time</label>
+                        <input type="time" class="form-control" name="rows[${index}][startTime]">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">End Time</label>
+                        <input type="time" class="form-control" name="rows[${index}][endTime]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-3 close_btn">
+                <div class="text-end">
+                    <button type="button" class="btn btn-danger removeFaqOption"><i class="ri-close-line"></i></button>
+                </div>
+            </div>
+        </div>
+    `);
+});
+
+$(document).on("click", ".removeFaqOption", function () {
+    $(this).closest(".faq-row").remove();
+});
+</script>
+
+
+<!-- <script>
+    $(document).ready(function () {
+        function toggleOfferDaysConfig() {
+            if ($('#allDays').is(':checked')) {
+                $(this).val('yes');
+                $("#offer_days_config").hide();
+                $("#offer_days_config .faq-card-body .faq-row").remove();
+            } else {
+                $(this).val('no');
+                $("#offer_days_config").show();
+            }
+        }
+        
+        toggleOfferDaysConfig();
+        
+        $('#allDays').change(function(){
+            $(this).val($(this).is(':checked') ? 'yes' : 'no');
+            toggleOfferDaysConfig();
+        });
+    });
+</script> -->
+
+<script>
+document.querySelector('form').addEventListener('submit', function () {
+  ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].forEach(day => {
+    let checkbox = document.getElementById(day);
+    if (!checkbox.checked) {
+      checkbox.checked = false;
+    }
+  });
+});
+</script>
+
+
+ <!-- <script>
+  $(document).ready(function () {
+    // On page load, show/hide based on checkbox state
+    toggleTimerDetails();
+
+    // On checkbox toggle
+    $('#timer').change(function () {
+      toggleTimerDetails();
+    });
+
+    function toggleTimerDetails() {
+      if ($('#timer').is(':checked')) {
+        $('#timerDetails').show();
+      } else {
+        $('#timerDetails').hide();
+        // Optional: clear the date/time fields when hiding
+        $('#startDate').val('');
+        $('#endDate').val('');
+        $('#startTime').val('');
+        $('#endTime').val('');
+      }
+    }
+  });
+</script> -->
+
+<script>
+  $(document).ready(function () {
+    function toggleTimerDetails() {
+      const isChecked = $('#timer').is(':checked');
+      const $timerFields = $('#startDate, #endDate, #startTime, #endTime');
+
+      if (isChecked) {
+        $('#timerDetails').slideDown();
+        $timerFields.prop('required', true); // Use .prop for boolean attributes
+        console.log("Timer is ON: Fields required");
+      } else {
+        $('#timerDetails').slideUp();
+        $timerFields.prop('required', false); // Remove required
+        $timerFields.val(''); // Clear input values
+        console.log("Timer is OFF: Fields cleared and not required");
+      }
+    }
+
+    toggleTimerDetails(); // On initial load
+    $('#timer').on('change', toggleTimerDetails); // When checkbox changes
+  });
+</script>
+
+

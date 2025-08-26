@@ -1,0 +1,383 @@
+<style>
+    .revenue_btn button {
+        background-color: #eaf1fe;
+        color: #3577f1;
+
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered {
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+        display: -webkit-box;
+    }
+
+    .splashImage img {
+        width: 140px !important;
+        height: auto !important;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include("../partials/headerlinks.html") %>
+    <%- include ../partials/header.html %>
+        <%- include ../partials/sidebar.html %>
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                    <h4 class="mb-sm-0">
+                                        <%= title %>
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item">
+                                                <a href="<%= adminbaseurl %>dashboard">Dashboard</a>
+                                            </li>
+                                            <li class="breadcrumb-item active">
+                                                <%= title %>
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Section -->
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate
+                                    method="post" enctype="multipart/form-data"
+                                    action="<%= adminbaseurl %>appOffer/addOrUpdate" onsubmit="return validateForm()">
+                                    <div class="row">
+                                        <div class="col-lg-8">
+
+
+                                            <!-- Hidden Fields -->
+                                            <input type="hidden" name="updateId"
+                                                value="<%= arrData ? arrData.id : '' %>" />
+                                            <input type="hidden" name="currentPage" value="<%= currentPage %>" />
+
+                                            <div class="card">                                               
+
+                                                <!-- Image Upload Section -->
+                                                <div class="card-body">
+                                                    <h5 class="fs-14 mb-1">Image</h5>
+                                                    <p class="text-muted">Add App Offer Screen.</p>
+                                                    <div>
+                                                        <input type="file" class="form-control" id="image" name="image"
+                                                            accept="image/*" onchange="preView()" <% if
+                                                            (!arrData?.image) { %> required="required" <% } %> />
+                                                            <input type="hidden" name="update_image"
+                                                                value="<%= arrData?.image || '' %>" />
+
+                                                            <div class="upload_img01 mt-2 splashImage">
+                                                                <% if (arrData?.image) { %>
+                                                                    <img id="preview"
+                                                                        src="<%= `${baseurl}admin/appOffer/${arrData.image}` %>"
+                                                                        class="img-thumbnail"
+                                                                        style="width: 140px; height: 120px;" />
+                                                                    <% } else { %>
+                                                                        <img id="preview"
+                                                                            src="<%= `${baseurl}admin/appOffer/noimage.jpg` %>"
+                                                                            class="img-thumbnail"
+                                                                            style="width: 140px; height: 120px;" />
+                                                                        <% } %>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            
+
+
+                                        </div>
+
+                                        <!-- Publish Section -->
+                                        <div class="col-lg-4">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5 class="card-title mb-0">Publish</h5>
+                                                </div>
+
+                                                <!-- Brand Selection -->
+                                                <div class="card-body">
+                                                    <div class="animate_form field mb-1 corporate_box">
+                                                        <label>Brand <span></span></label>
+                                                        <select name="brand" id="brand" class="form-control" multiple>
+                                                            <% brand.forEach(function(brandItem){ %>
+                                                                <option value="<%= brandItem.id %>" <% if
+                                                                    (Array.isArray(selectedBrand) &&
+                                                                    selectedBrand.includes(brandItem.id.toString())) {
+                                                                    %>
+                                                                    selected="selected"
+                                                                    <% } %>
+                                                                        ><%= brandItem.name %>
+                                                                </option>
+                                                                <% }) %>
+                                                        </select>
+                                                        <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                                        <div class="invalid-feedback">Please select a brand.</div>
+                                                    </div>
+                                                    <span class="text-danger font-weight-bold" id="brand_error"></span>
+                                                </div>
+
+                                                <div class="card-body">
+                                                    <div class="animate_form field mb-1 corporate_box">
+                                                        <label>City <span></span></label>
+                                                        <select name="city" id="city" class="form-control" multiple>
+                                                            <% city.forEach(function(cityItem){ %>
+                                                                <option value="<%= cityItem.city %>" <% if
+                                                                    (Array.isArray(selectedCity) && selectedCity.includes(cityItem.city)) {
+                                                                    %>
+                                                                    selected="selected"
+                                                                    <% } %>
+                                                                    ><%= cityItem.city %>
+                                                                </option>
+                                                            <% }) %>
+                                                        </select>
+                                                        <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                                        <div class="invalid-feedback">Please select a city.</div>
+                                                    </div>
+                                                    <span class="text-danger font-weight-bold" id="city_error"></span>
+                                                </div>
+                                                
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="page" class="form-label">Page</label>
+                                                        <select class="form-select mb-3" name="page">
+                                                            <option <% if(arrData?.page=='Home' ) { %>selected<% } %>
+                                                                    value="Home">Home</option>
+                                                            <option <% if(arrData?.page=='Menu' ) { %>selected<%
+                                                                    } %> value="Menu">Menu</option>
+                                                            <option <% if(arrData?.page=='Checkout' ) { %>selected<%
+                                                                    } %> value="Checkout">Checkout</option>
+                                                            <option <% if(arrData?.page=='Order' ) { %>selected<%
+                                                                    } %> value="Order">Order</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- User Type -->
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="userType" class="form-label">User Type</label>
+                                                        <select class="form-select mb-3" name="userType">
+                                                            <option <% if(arrData?.userType=='New' ) { %>selected<% } %>
+                                                                    value="New">New</option>
+                                                            <option <% if(arrData?.userType=='Existing' ) { %>selected<%
+                                                                    } %> value="Existing">Existing</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Status -->
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="status" class="form-label">Status</label>
+                                                        <select class="form-select mb-3" name="status">
+                                                            <option <% if(arrData?.status=='Yes' ) { %>selected<% } %>
+                                                                    value="Yes">Active</option>
+                                                            <option <% if(arrData?.status=='No' ) { %>selected<% } %>
+                                                                    value="No">Inactive</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Submit Button -->
+                                            <div class="text-end mb-3">
+                                                <button type="submit" id="update"
+                                                    class="btn btn-success w-sm">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            </div>
+
+            <!-- JavaScript for Form Validation -->
+            <script>
+                // function validateForm() {
+                //     let brandSelect = document.getElementById("brand");
+                //     let brandError = document.getElementById("brand_error");
+
+                //     if (!brandSelect.value) {
+                //         brandError.innerText = "Please select a brand.";
+                //         return false;
+                //     } else {
+                //         brandError.innerText = "";
+                //     }
+
+                //     return true;
+                // }
+
+                function preView() {
+                    var file = document.getElementById("image").files[0];
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        document.getElementById("preview").src = e.target.result;
+                    };
+
+                    if (file) {
+                        reader.readAsDataURL(file);
+                    }
+                }
+            </script>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+            <script src="https://code.jquery.com/jquery-3.7.0.slim.min.js"
+                integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+            <%- include("../partials/footerlinks.html") %>
+                <%- include ../partials/footer.html %>
+                    <script>
+
+                        $("#update").click(function () {
+                            alert(delete_splashScreen_id)
+                            if (delete_splashScreen_id > 0) {
+                                $.ajax({
+                                    type: "POST",
+                                    url: "<%= adminbaseurl %>/splashScreen/addOrUpdate",
+                                    data: {
+                                        "id": delete_splashScreen_id
+                                    },
+                                    dataType: "json",
+                                    success: function (resp) {
+                                        resp = JSON.parse(JSON.stringify(resp));
+                                        if (resp.success == true) {
+                                            Swal.fire(
+                                                resp.message,
+                                                '',
+                                                'success',
+                                            ).then(function () {
+                                                location.reload();
+                                            })
+                                        }
+                                    },
+                                    error: function (error) {
+                                        console.log(error);
+                                        if (error.success) {
+                                            Swal.fire(
+                                                error.message,
+                                                '',
+                                                'error',
+                                            )
+                                        }
+                                    }
+                                });
+                            }
+                        });            
+                    </script>
+                    <script>
+                        $(document).ready(() => {
+                            if ($("#brand").length) {
+                                $("#brand").select2({
+                                    multiple: true,
+                                });
+                            }
+
+                            $("#brand").on("change", function () {
+                                var selectedValues = $(this).val();
+                                var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+                                console.log("Selected products: " + selectedBrand);
+                            });
+                            if ($("#city").length) {
+                                $("#city").select2({
+                                    multiple: true,
+                                });
+                            }
+                        });
+                        
+                    </script>
+
+                    <script type="text/javascript">
+                        function preView() {
+                            var fileInput = document.getElementById('image');
+                            var filePath = fileInput.value;
+                            var allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif)$/i; // Added .gif support
+
+                            if (!allowedExtensions.exec(filePath)) {
+                                fileInput.value = '';
+                                alert("Invalid file type. Please upload an image file (jpg, jpeg, png, gif).");
+                                return false;
+                            } else {
+                                if (fileInput.files && fileInput.files[0]) {
+                                    var reader = new FileReader();
+                                    reader.onload = function (e) {
+                                        var output = document.getElementById('preview');
+                                        output.src = e.target.result;
+                                    };
+                                    reader.readAsDataURL(fileInput.files[0]); // Changed event.target to fileInput
+                                    $("#icon-error").remove();
+                                }
+                            }
+                        }
+                    </script>
+
+                    <script type="text/javascript">
+                        function display1() {
+                            var c = 0;
+                            var element = document.activeElement;
+                            while (c < 1) {
+                                responsiveVoice.speak(element.value, "Hindi Female");
+                                c++;
+                            }
+                        }
+                        window.onload = function () {
+                            document.getElementById("wel").focus();
+                        };
+                        function savetext() {
+                            var cookieValue = document.activeElement.innerHTML;
+                            responsiveVoice.speak(cookieValue, "Hindi Female");
+                        }
+
+                        function getval(cat) {
+                            window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                        }
+
+                    </script>
+                    <script src="https://code.jquery.com/jquery-3.7.0.min.js"
+                        integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+                        crossorigin="anonymous"></script>
+                    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                    <script type="text/javascript">
+                        function toggleFields() {
+                            var productDuration = document.getElementById("productDuration").value;
+
+                            window.location.href = `?productDuration=${productDuration}`
+                        }   
+                    </script>
+
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+                    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+                    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

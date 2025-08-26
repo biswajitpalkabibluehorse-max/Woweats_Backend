@@ -1,0 +1,246 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }   
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>user/list/1">User List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>user/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="username">User Name<span>*</span></label>
+                                                <input type="text" class="form-control" id="username" name="username" required="required" value="<%= arrData ? arrData.username : '' %>" placeholder="Enter user name">
+                                                <div class="invalid-feedback">Please Enter user name.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="password">Password<span>*</span></label>
+                                                <input type="text" class="form-control" id="password" name="password" required="required" value="<%= arrData ? arrData.password : '' %>" placeholder="Enter password">
+                                                <div class="invalid-feedback">Please Enter a store code.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="adminName">Admin Name <span></span></label>
+                                                <input type="text" class="form-control" id="adminName" name="adminName"  value="<%= arrData ? arrData.adminName : '' %>" placeholder="Enter admin name">
+                                                <div class="invalid-feedback">Please Enter a admin name.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="userProperty">User Property <span></span></label>
+                                                <input type="text" class="form-control" id="userProperty" name="userProperty"  value="<%= arrData ? arrData.userProperty : '' %>" placeholder="Enter user property">
+                                                <div class="invalid-feedback">Please Enter a user property.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Image Gallery</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image<span></span></h5>
+                                                <p class="text-muted">Add Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image" name="image" accept="image/*" onchange="preView()" <% if(arrData && arrData.image && arrData.image==''){ %> required="required" <% }%> />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image !='' && arrData.image != null){%>
+                                                        <img id="preview" src="<%= baseurl + 'admin/user/' + arrData.image%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/user/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Contact Details</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label" for="email">Email<span>*</span></label>
+                                                <input type="text" class="form-control" id="email" name="email" required="required" value="<%= arrData ? arrData.email : '' %>" placeholder="Enter store email">
+                                                <div class="invalid-feedback">Please Enter  email.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="mobile">Mobile<span>*</span></label>
+                                                <input type="text" class="form-control" id="mobile" name="mobile" required="required" value="<%= arrData ? arrData.mobile : '' %>" placeholder="Enter store mobile">
+                                                <div class="invalid-feedback">Please Enter  mobile.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="address">Address<span></span></label>
+                                                <input type="text" class="form-control" id="address" name="address"  value="<%= arrData ? arrData.address : '' %>" placeholder="Enter store address">
+                                                <div class="invalid-feedback">Please Enter  address.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end col -->
+
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>                                                                      
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="role" class="form-label">Role<span>*</span></label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="roleId"  id="roleId">
+                                                    <% rolesList.forEach(function(rol){%>
+                                                        <option required="required" value="<%=rol.id%>" <%
+                                                          if(arrData.roleId==rol.id){ %> selected="selected" <%
+                                                            }%>><%=rol.role; %>
+                                                        </option>
+                                                        <div class="invalid-feedback">Please Enter a Brand.</div>
+                                                    <% })%>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status<span>*</span></label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status" required="required">
+                                                    <option <% if(arrData.status=='active'){ %>selected="selected" <% }%> value="active">Active</option>
+                                                    <option <% if(arrData.status=='inactive'){ %>selected="selected" <% }%> value="inactive">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <input type="hidden" name="currentPage" value="<%= currentPage %>">
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include ../partials/footerlinks.html %>
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    function preView() {
+    var fileInput = document.getElementById('image');
+    var filePath = fileInput.value;
+    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+    if (!allowedExtensions.exec(filePath)) {
+        fileInput.value = '';
+        return false;
+    } else {
+        if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            var output = document.getElementById('preview');
+            output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+        $("#icon-error").remove();
+        };
+    }
+    }
+</script>
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+
+</script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>

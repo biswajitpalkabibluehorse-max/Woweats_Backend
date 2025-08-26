@@ -1,0 +1,1041 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+
+<style>
+    .content{
+        display: contents;
+    }
+    .content ul{
+        margin-bottom: 0;
+    }
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;width: 100%;}
+ .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+ .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+ .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+ .pagination_sec ul li a:hover{ background:#e8f0fe;}
+ .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+ .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+ .pagination_sec ul{
+     padding-left: 0rem;
+ }
+</style>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<%- include("../partials/headerlinks.html") %>
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">CUSTOMERS</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Customers</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card" id="orderList">
+                            <div class="card-header  border-0">
+                                <div class="d-flex align-items-center">
+                                    <h5 class="card-title mb-0 flex-grow-1">Customer List</h5>
+                                </div>
+                            </div>
+                            <div class="card-body border border-dashed border-end-0 border-start-0">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-xxl-4 col-sm-4">
+                                            <div class="search-box">
+                                                <input type="text" class="form-control search" id="searchdataList" onkeyup="customerChange()"
+                                                    placeholder="Search for customer name, mobile, customer status or something..." name="searchItem"
+                                                    value="">
+                                                <i class="ri-search-line search-icon"></i>
+                                            </div>
+                                        </div>
+                                
+                                        <!--end row-->
+                                
+                                        <div class="col-xxl-4 col-sm-4">
+                                            <input type="text" class="form-control flatpickr-input" id="dateRange" 
+                                                placeholder="Select date range" readonly="readonly">
+                                        </div>
+                                        
+                                    
+                                    <div class="col-xxl-4 col-sm-2">
+                                        <a class="btn btn-success add-btn" onclick="csvExport()" id="create-btn"><i
+                                                class="ri-add-line align-bottom me-1"></i> Export</a>
+                                    </div>
+                                </div>
+                                </form>                               
+                                
+                            </div>
+                            <div class="card-body pt-0">
+                                <div>
+                                    <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                    </ul>
+
+                                    <div class="table-responsive table-card mb-1">
+                                        <table class="table table-nowrap align-middle" id="orderTable">
+                                            <thead class="text-muted table-light">
+                                                <tr class="text-uppercase">
+                                                    <th scope="col" style="width: 25px;">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                        </div>
+                                                    </th>
+                                                    <th class="sort" data-sort="title">ID</th>
+                                                    <th class="sort" data-sort="title">Name</th>
+                                                    <th class="sort" data-sort="mobile">Phone No</th>
+                                                    <th class="sort" data-sort="email">Order Count</th>
+                                                    <th class="sort" data-sort="status">Status</th>
+                                                    <th class="sort" data-sort="action">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="list form-check-all" id = 'customerTableId'>
+                                                <% var i= 1;
+                                                    arrData.forEach(function(val) { %>
+                                                    <tr>
+                                                        <th scope="row">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                            </div>
+                                                        </th>
+                                                        <td class="customer_name"><%= val.id %></td>
+                                                        <td class="customer_name"><%= val.fullName %></td>
+                                                        <td class="customer_name"><%= val.mobile %></td>
+                                                        <td class="customer_name"><%= val.orderCount %></td>
+                                                        <td class="status">
+                                                            <% if (val.status == 'Yes' || val.status == 'yes') { %> 
+                                                                <span class="badge badge-soft-success text-uppercase">Active</span> <!-- Green for Active -->
+                                                            <% } else if (val.status == 'Blocked') { %> 
+                                                                <span class="badge badge-soft-danger text-uppercase">Blocked</span> <!-- Red for Blocked -->
+                                                            <% } else { %> 
+                                                                <span class="badge badge-soft-warning text-uppercase">Inactive</span> <!-- Grey for Inactive -->
+                                                            <% } %>
+                                                        </td>                                                       
+                                                        <td>
+                                                            <ul class="list-inline hstack gap-2 mb-0">
+                                                                <% if (checkRolePermission(rolePermissions, 1, 2 )|| role == 'superAdmin') { %>
+                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
+                                                                    <a href="<%= adminbaseurl%>customer/view/<%= val.id %>" class="text-primary d-inline-block edit-item-btn">
+                                                                        <i class="ri-pencil-fill fs-16"></i>
+                                                                    </a>
+                                                                </li> 
+                                                                <% } else { %>
+                                                                    <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                                                        <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                                                            <i class="ri-pencil-fill fs-16"></i>
+                                                                        </a>
+                                                                    </li>                                                                 
+                                                                <% } %>
+                                                                <% if (checkRolePermission(rolePermissions, 1, 3 )|| role == 'superAdmin') { %>
+                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%=val.id%>" data-bs-placement="top" title="Add Wallet Balance">
+                                                                    <a href="#showPointModal" data-bs-toggle="modal" id="edit-btn" class="text-primary d-inline-block edit-item-btn">
+                                                                        <i class="ri-add-circle-fill add-mloyal-point"></i>              
+                                                                    </a>
+                                                                </li>
+                                                                <% } else { %>
+                                                                    <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%= val.id %>" data-bs-placement="top" title="Don't Have Permission">
+                                                                        <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                                                            <i class="ri-add-circle-fill"></i>              
+                                                                        </a>
+                                                                    </li>
+                                                                    <% } %>
+                                                                    <% if (checkRolePermission(rolePermissions, 1, 3 )|| role == 'superAdmin') { %>
+                                                                        <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%=val.id%>" data-bs-placement="top" title="Remove Wallet Balance">
+                                                                            <a href="#showPointRemoveModal" data-bs-toggle="modal" id="edit-btn" class="text-primary d-inline-block edit-item-btn">
+                                                                                <i class="ri-indeterminate-circle-fill add-mloyal-point"></i>              
+                                                                            </a>
+                                                                        </li>
+                                                                    <% } else { %>
+                                                                        <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%= val.id %>" data-bs-placement="top" title="Don't Have Permission">
+                                                                            <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                                                                <i class="ri-indeterminate-circle-fill"></i>              
+                                                                            </a>
+                                                                        </li>
+                                                                    <% } %>
+                                                                    <% if (checkRolePermission(rolePermissions, 1, 4 )|| role == 'superAdmin') { %>
+                                                                <% if (val.fullName && val.fullName != 'null' && val.fullName != 'NULL') { %>
+                                                                    <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="View details">
+                                                                        <a href="<%= adminbaseurl%>customer/customerDetails/<%= val.id %>" class="text-primary d-inline-block edit-item-btn">
+                                                                            <i class="ri-eye-fill fs-16"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                <% } %>
+                                                                <% } else { %>
+                                                                    <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                                                        <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                                                            <i class="ri-eye-fill fs-16"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                    <% } %>
+                                                                <% if (val.useNewLoyality == 'No') { %>
+                                                                    <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Switch to wow loyality">
+                                                                        <a href="<%= adminbaseurl%>customer/switchToWowLoyality/<%= val.id %>" class="text-primary d-inline-block edit-item-btn">
+                                                                            <i class="ri-telegram-line fs-16"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                <% } %>
+                                                            </ul>
+                                                        </td>
+                                                        
+                                                        <input type="hidden" id="customerId" name="customerId" value="<%=val.id%>">
+                                                        <input type="hidden" id="customerName" name="customerName" value="<%=val.fullName%>">
+                                                        <input type="hidden" id="customerEmail" name="customerEmail" value="<%=val.email%>">
+                                                        <input type="hidden" id="customerStatus" name="customerStatus" value="<%=val.status%>">
+                                                    </tr>
+                                                <% i++; }) %>
+                                            </tbody>
+                                        </table>
+                                        <div class="noresult" style="display: none">
+                                            <div class="text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                <p class="text-muted">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--====================================== Pagination Start ======================================-->
+                                    <% if (listCount > 0) { %>
+                                        <div class="pagination_sec" id="productPagination">
+                                        <div class="table_info">
+                                            Showing
+                                            <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                            <%= listCount %>
+                                            <% } else { %>
+                                            <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                            <% } %>
+                                            of <%= listCount %> entries
+                                        </div>
+                                        <% if (currentPage > 1) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>customer/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        <% for (var i = 1; i <= pageCount; i++) { %>
+                                            <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                            <ul>
+                                                <% if (currentPage == i) { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>customer/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active"><%= i %></a>
+                                                </li>
+                                                <% } else { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>customer/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class=""><%= i %></a>
+                                                </li>
+                                                <% } %>
+                                            </ul>
+                                            <% } %>
+                                        <% } %>
+                                        <% if (currentPage < pageCount) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>customer/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        </div>
+                                    <% } %>
+                               <!--====================================== Pagination End ======================================-->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--end col-->
+                </div>
+                <!-- <div class="modal fade" id="showModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-light p-3">
+                                <h5 class="modal-title" id="exampleModalLabel">Edit Customer</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                            </div>
+                            <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>customer/updateDetails" name="model_form" novalidate>
+                                <div class="modal-body">
+                                    <input type="hidden" id="updateId" name="updateId" />
+
+                                    <div class="mb-3">
+                                        <label for="customerName" class="form-label">Customer Name <span class="requiredField">*</span></label>
+                                        <input type="text" id="customerName" class="form-control" name="customerName" placeholder="Enter customer ame" required />
+                                        <div class="invalid-feedback">This field is required!</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="customerEmail" class="form-label">Email</label>
+                                        <input type="text" id="customerEmail" class="form-control" name="customerEmail" placeholder="Enter email" />
+                                    </div>
+                                    <div>
+                                        <label for="status_field" class="form-label">Status</label>
+                                        <select class="form-control" name="status_field" id="status_field">
+                                            <option value="">Status</option>
+                                            <option value="Yes">Active</option>
+                                            <option value="No">Inactive</option>
+                                            <option value="Blocked">Blocked</option>
+                                        </select>
+                                    </div>
+                                </div>   
+                                <div class="modal-footer">
+                                    <div class="hstack gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success" id="edit-btn">Submit</button>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="modal fade" id="showPointModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-light p-3">
+                            <h5 class="modal-title" id="exampleModalLabel">Add Mloyal Points</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                        </div>
+                        <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>customer/addMloyalPoints" name="model_form" novalidate>
+                            <div class="modal-body">
+                                <input type="hidden" id="updateId" name="updateId" value/>
+
+                                <div class="mb-3">
+                                    <label for="points" class="form-label">Value</label>
+                                    <input type="number" pattern="^\d+$" id="points" class="form-control" name="points" placeholder="Enter Amount" required />
+                                    <div class="invalid-feedback">This field is required!</div>
+                                </div>
+                                <div class="invalid-feedback">This field is required!</div>
+                                <div class="mb-3">
+                                    <label for="test-dropdown" class="form-label">Type</label>
+                                    <select id="test-dropdown" class="form-select" name="transactionType" required>
+                                    <option value="">
+                                        Select Type
+                                    </option>
+                                    <% type.forEach(t => { %>
+                                        <option value="<%= t.transactionType %>">
+                                        <%= t.transactionType %>
+                                        </option>
+                                    <% }) %>
+                                    </select>
+                                <div class="invalid-feedback">This field is required!</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reason" class="form-label">Reason</label>
+                                    <input type="text" id="reason" class="form-control" name="reason" placeholder="Enter Reason" required />
+                                    <div class="invalid-feedback">This field is required!</div>
+                                </div>
+                                <div class="invalid-feedback">This field is required!</div>
+                            </div>   
+                            <div class="modal-footer">
+                                <div class="hstack gap-2 justify-content-end">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-success" id="edit-btn">
+                                    <span class="btn-text">Submit</span>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="showPointRemoveModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-light p-3">
+                            <h5 class="modal-title">Remove Wallet Balance</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form id="form_rule_r" class="needs-validation" method="post" enctype="multipart/form-data"
+                            action="<%= adminbaseurl %>customer/removeMloyalPoints" novalidate>
+                            <div class="modal-body">
+                                <input type="hidden" id="updateId" name="updateId" value/>
+
+                                <div class="mb-3">
+                                    <label for="points" class="form-label">Value</label>
+                                    <input type="text" id="points" class="form-control" name="points"
+                                        placeholder="Enter Amount" required
+                                        title="Only numbers 0-9 are allowed"
+                                        onkeypress="if (event.charCode == 46 && this.value.includes('.')) return false;
+                                                    return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13 || event.charCode == 46)
+                                                        ? true
+                                                        : (event.charCode >= 48 && event.charCode <= 57)"/>
+                                    <div class="invalid-feedback">Only numbers are allowed!</div>
+                                    <div id="wallet-error" class="text-danger small mt-1" style="display:none;"></div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="reason" class="form-label">Reason</label>
+                                    <input type="text" id="reason" class="form-control" name="reason" placeholder="Enter Reason" required />
+                                    <div class="invalid-feedback">This field is required!</div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <div class="hstack gap-2 justify-content-end">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-success" id="submit-remove-points">
+                                        <span class="btn-text">Submit</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+                <!-- End Page-content -->
+            </div>
+            <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mt-2 text-center">
+                                <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                                <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                    <h4>Are you sure ?</h4>
+                                    <p class="text-muted mx-4 mb-0">Are you sure you want to remove this record ?</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes, Delete It!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- container-fluid -->
+        </div>
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+
+</script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+<script>
+    let searchValue = '';
+    let dateRange = '';
+
+    flatpickr("#dateRange", {
+        mode: "range",
+        dateFormat: "Y-m-d", // Backend-friendly format
+        onClose: function (selectedDates, dateStr, instance) {
+            dateRange = dateStr; // Store selected date range
+            customerChange(1); // Trigger search on date selection
+        }
+    });
+
+    function customerChange(page = 1) {
+    let searchValue = $('#searchdataList').val();
+    let dateRange = $('#dateRange').val(); // ✅ Get selected date range
+
+    $.ajax({
+        type: "GET",
+        url: `<%= adminbaseurl %>customer/customerAjaxList/${page}`,
+        data: { searchText: searchValue, dateRange: dateRange, page: page},
+        dataType: "json",
+        success: function (resp) {
+            console.log(resp);
+            $('#customerTableId').empty();
+            $('#productPagination').empty();
+
+            updateCustomerTable(resp);
+            updatePagination(resp);
+        },
+        error: function (error) {
+            console.log('Error loading data:', error);
+        }
+    });
+}   
+    
+    function updateCustomerTable(resp) {
+        const tbody = $('#customerTableId');
+        const adminbaseurl = resp.dataList.adminbaseurl;
+        const role = resp.dataList.role;
+        const updateCustomer = resp.dataList.updateCustomer;
+        const addWallet = resp.dataList.addWallet;
+        const removeWallet = resp.dataList.removeWallet;
+        const viewDetails = resp.dataList.viewDetails;
+        console.log("updateCustomer:", updateCustomer);
+        console.log("addWallet:", addWallet);
+        console.log("removeWallet:", removeWallet);
+        console.log("viewDetails:", viewDetails);
+    
+        resp.dataList.arrData.forEach(val => {
+            const newRow = `
+                <tr>
+                    <td class="checkbox_cell"></td>
+                    <td>${val.id}</td>
+                    <td>${val.fullName}</td>
+                    <td>${val.mobile}</td>
+                    <td>${val.orderCount}</td>                            
+                    <td class="status">
+                        ${val.status === 'Yes' || val.status === 'yes' 
+                            ? '<span class="badge bg-success-subtle text-success text-uppercase">Active</span>' 
+                            : val.status === 'Blocked' 
+                            ? '<span class="badge bg-danger-subtle text-danger text-uppercase">Blocked</span>' 
+                            : '<span class="badge bg-warning-subtle text-warning text-uppercase">Inactive</span>'}
+                    </td>
+                    <td>
+                        <ul class="list-inline hstack gap-2 mb-0">
+                            ${updateCustomer ? `
+                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
+                                    <a href="${adminbaseurl}customer/view/${val.id}" class="text-primary d-inline-block edit-item-btn">
+                                        <i class="ri-pencil-fill fs-16"></i>
+                                    </a>
+                                </li>
+                            ` : `
+                                <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                    <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                        <i class="ri-pencil-fill fs-16"></i>
+                                    </a>
+                                </li>
+                            `}
+                            ${addWallet ? `
+                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="${val.id}" data-bs-placement="top" title="Add Mloyal Points">
+                                    <a href="#showPointModal" data-bs-toggle="modal" id="edit-btn" class="text-primary d-inline-block edit-item-btn" onclick="walletAdd(${val.id})">
+                                        <i class="ri-add-circle-fill"></i>              
+                                    </a>
+                                </li>
+                            ` : `
+                                <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                    <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                        <i class="ri-add-circle-fill"></i>
+                                    </a>
+                                </li>
+                            `}
+                                ${removeWallet ? `
+                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="${val.id}" data-bs-placement="top" title="Remove Wallet Balance">
+                                    <a href="#showPointRemoveModal" data-bs-toggle="modal" id="edit-btn" class="text-primary d-inline-block edit-item-btn" onclick="walletRemove(${val.id})">
+                                        <i class="ri-indeterminate-circle-fill"></i>              
+                                    </a>
+                                </li>
+                            ` : `
+                                <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                    <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                        <i class="ri-indeterminate-circle-fill"></i>
+                                    </a>
+                                </li>
+                            `}
+                            
+                            ${viewDetails && val.fullName && val.fullName !== 'null' && val.fullName !== 'NULL' ? `
+                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="View details">
+                                    <a href="${adminbaseurl}customer/customerDetails/${val.id}" class="text-primary d-inline-block edit-item-btn">
+                                        <i class="ri-eye-fill fs-16"></i>
+                                    </a>
+                                </li>
+                            ` : `
+                                <li class="list-inline-item edit disabled" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Don't Have Permission">
+                                    <a href="javascript:void(0);" class="text-secondary d-inline-block disabled" style="pointer-events: none; opacity: 0.5;">
+                                        <i class="ri-eye-fill fs-16"></i>
+                                    </a>
+                                </li>
+                            `}
+
+                           
+                            ${val.useNewLoyality == 'No' ? `
+                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Switch to wow loyality">
+                                    <a href="${adminbaseurl}customer/switchToWowLoyality/${val.id}" class="text-primary d-inline-block edit-item-btn">
+                                        <i class="ri-telegram-line fs-16"></i>
+                                    </a>
+                                </li>
+                            ` : ''}
+                        </ul>
+                    </td>
+                </tr>
+            `;
+            tbody.append(newRow);
+        });
+    
+        $('[data-bs-toggle="tooltip"]').tooltip();
+    }
+    
+    function updatePagination(resp) {
+        const pagiPro = $('#productPagination');
+        let searchQuery = searchValue ? `&search=${searchValue}` : '';
+    
+        let listCountData = '';
+        let toData = ((resp.dataList.currentPage - 1) * resp.dataList.pageSize) + 1;
+        let ofData = resp.dataList.currentPage * resp.dataList.pageSize;
+        if (resp.dataList.currentPage == resp.dataList.pageCount) {
+            ofData = resp.dataList.listCount;
+        }
+        listCountData = `Showing ${toData} to ${ofData} of ${resp.dataList.listCount} entries`;
+    
+        let firstUlData = `
+            <ul>
+                <li>
+                    <a href="javascript:void(0)" class="disable">Prev</a>
+                </li>
+            </ul>`;
+        if (resp.dataList.currentPage > 1) {
+            firstUlData = `
+                <ul>
+                    <li>
+                        <a href="javascript:void(0)" onclick="customerChange(${resp.dataList.currentPage - 1})">Prev</a>
+                    </li>
+                </ul>`;
+        }
+    
+        let secondUlData = '';
+        for (let i = 1; i <= resp.dataList.pageCount; i++) {
+            if (i >= resp.dataList.currentPage - 2 && i <= resp.dataList.currentPage + 2) {
+                secondUlData += `
+                    <ul>
+                        ${resp.dataList.currentPage == i ?
+                            `<li>
+                                <a href="javascript:void(0)" class="active">${i}</a>
+                            </li>`
+                            :
+                            `<li>
+                                <a href="javascript:void(0)" onclick="customerChange(${i})">${i}</a>
+                            </li>`
+                        }
+                    </ul>`;
+            }
+        }
+    
+        let thirdUlData = `
+            <ul>
+                <li>
+                    <a href="javascript:void(0)" class="disable">Next</a>
+                </li>
+            </ul>`;
+        if (resp.dataList.currentPage < resp.dataList.pageCount) {
+            thirdUlData = `
+                <ul>
+                    <li>
+                        <a href="javascript:void(0)" onclick="customerChange(${resp.dataList.currentPage + 1})">Next</a>
+                    </li>
+                </ul>`;
+        }
+    
+        let paginationSection = `
+            <div class="pagination_sec customListClassPagination">
+                <div class="table_info">
+                    ${listCountData}
+                </div>                        
+                <div class="content"> 
+                    ${firstUlData}
+                    ${secondUlData}
+                    ${thirdUlData}
+                </div>
+            </div>`;
+    
+        pagiPro.append(paginationSection);
+    }
+    
+    $(document).ready(function () {
+        $('#searchdataList').on('input', function () {
+            customerChange(1);
+        });
+    });
+    </script>
+    
+
+
+<!-- <script>
+    let searchTimeout;
+
+    function searchItem() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function () {
+            const searchText = document.getElementById('searchInput').value;
+            const newUrl = `<%= baseurl%>customer/list/1?searchText=${encodeURIComponent(searchText)}`;
+            window.location.href = newUrl;
+        }, 500);
+    }
+
+    // Retain search value in the input field after page reload
+    function retainSearchValue() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchValue = urlParams.get("searchText");
+        if (searchValue) {
+            document.getElementById('searchInput').value = searchValue;
+        }
+    }
+
+    // Run on page load
+    window.onload = retainSearchValue;
+</script> -->
+<script type="text/javascript">
+    $(document).ready(function() {
+        // $(".edit-icon").click(function (e) {
+        //     e.preventDefault();
+        //     const id = $(this).closest('li').attr('id');
+        //     $.ajax({
+        //         url: "<%= adminbaseurl %>customer/details",
+        //         type: "POST",
+        //         data: { id: id },
+        //         success: function (response) {
+        //             var data = JSON.parse(JSON.stringify(response));
+        //             console.log(data.customerDetails);
+        //             $(".modal #updateId").val(data.customerDetails.id);
+        //             $(".modal #customerName").val(data.customerDetails.fullName);
+        //             $(".modal #customerEmail").val(data.customerDetails.email);
+        //             $(".modal select[name='status_field']").val(data.customerDetails.status).trigger('change');
+        //         },
+        //         error: function (e) {
+        //             console.log("ERROR:", e);
+        //         },
+        //     });
+        //     $(".modal #id").val($("." + cls + " #customerId").val());
+        //     $(".modal #customerName").val($("." + cls + " #customerName").val());
+        //     $(".modal #customerEmail").val($("." + cls + " #customerEmail").val());
+        // });
+
+        $(".add-mloyal-point").click(function (e) {
+            e.preventDefault();
+            const id = $(this).closest('li').attr('id');
+            $(".modal #updateId").val(id);
+            $(".modal #id").val($("." + cls + " #customerId").val());
+        });
+
+        var delete_rule_id = null;
+        $(".delete-icon").click(function () {
+            delete_rule_id = $(this).attr('id');
+        });
+
+
+        $("#delete-record").click(function () {
+            if (delete_rule_id > 0) {
+                $.ajax({
+                    type: "POST",
+                    url: "<%= adminbaseurl %>subscriptionPlan/ruleDelete/",
+                    data: {
+                        "id": delete_rule_id
+                    },
+                    dataType: "json",
+                    success: function (resp) {
+                        resp = JSON.parse(JSON.stringify(resp));
+                        console.log("11111111111" + resp)
+                        console.log("32222222" + resp.success);
+                        if (resp.success == true) {
+                            Swal.fire(
+                                resp.message,
+                                '',
+                                'success',
+                            ).then(function () {
+                                location.reload();
+                            })
+                        }
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        if (error.success) {
+                            Swal.fire(
+                                error.message,
+                                '',
+                                'error',
+                            )
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>
+<script>
+    function walletAdd(id) {
+        $(".modal #updateId").val(id);
+        $(".modal #id").val($("." + cls + " #customerId").val());
+    }
+</script>
+<script>
+    function walletRemove(id) {
+        $(".modal #updateId").val(id);
+        $(".modal #id").val($("." + cls + " #customerId").val());
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    flatpickr("#dateRange", {
+        mode: "range",
+        dateFormat: "Y-m-d",
+        onClose: function (selectedDates, dateStr, instance) {
+            customerChange(); // Auto-update customer list
+        }
+    });
+});
+    
+    // 🔥 Function to Fetch Filtered Customers
+    function fetchCustomerList(dateRange) {
+        let searchText = document.getElementById("searchdataList").value;
+        let url = `/admin/customers/list?searchText=${searchText}&dateRange=${dateRange}`;
+        
+        fetch(url)
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("customerTable").innerHTML = html; // Update customer list
+            })
+            .catch(error => console.error("Error fetching data:", error));
+    }
+    </script>
+<script>
+function csvExport() {
+    const searchText = $('#searchItem').val() || ''; // Ensure correct search input selector
+    const dateRange = $('#dateRange').val() || '';   // Get the Flatpickr date range    
+
+    // Debugging logs
+    console.log("Search Text:", searchText);
+    console.log("Date Range:", dateRange);
+
+    // Construct the export URL
+    const exportUrl = `<%= adminbaseurl%>customer/exportCsv/1?searchText=${encodeURIComponent(searchText)}&dateRange=${encodeURIComponent(dateRange)}`;
+    
+    // Trigger CSV download
+    window.location.href = exportUrl;
+}
+</script>
+
+<script>
+$(document).ready(function () {
+  var isSubmitting = false;  // <-- Add a submission lock variable
+
+  // Form submit handler
+  $('#form_rule').on('submit', function (e) {
+    e.preventDefault();
+
+    var form = this;
+
+    // Prevent multiple clicks while submitting
+    if (isSubmitting) {
+      console.log('Already submitting, ignoring further clicks.');
+      return;
+    }
+
+    // If form is invalid, prevent submission
+    if (form.checkValidity() === false) {
+      e.stopPropagation();
+      form.classList.add('was-validated');
+      return;
+    }
+
+    form.classList.add('was-validated');
+
+    // Disable button and show spinner
+    $('#edit-btn').prop('disabled', true);
+    $('#edit-btn .btn-text').html(
+      `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...`
+    );
+
+    isSubmitting = true;  // lock submission
+
+    var formData = new FormData(form);
+
+    $.ajax({
+      type: 'POST',
+      url: $(form).attr('action'),
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        // Show success toast
+        showToast('Points added successfully!', 'success');
+
+        // Reset form and validation state
+        form.reset();
+        form.classList.remove('was-validated');
+
+        // Cleanly close modal
+        closeModalCleanly('#showPointModal');
+
+        // Re-enable button and reset text
+        $('#edit-btn').prop('disabled', false);
+        $('#edit-btn .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+
+        // Reload page after a short delay (1.5 seconds)
+        setTimeout(function () {
+          location.reload();
+        }, 1500);
+      },
+      error: function (xhr) {
+        // Show error toast
+        showToast('Something went wrong. Please try again.', 'danger');
+
+        // Re-enable button and reset text
+        $('#edit-btn').prop('disabled', false);
+        $('#edit-btn .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+      }
+    });
+  });
+
+  // Toast function
+  function showToast(message, type) {
+    var toastHtml = `
+      <div class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>`;
+    var $toast = $(toastHtml);
+    $('#toastContainer').append($toast);
+    var toast = new bootstrap.Toast($toast[0]);
+    toast.show();
+  }
+
+  // Cleanly close modal, remove backdrop and fix focus
+  function closeModalCleanly(modalId) {
+    // Blur active element to avoid ARIA warning
+    document.activeElement.blur();
+
+    // Hide modal
+    $(modalId).modal('hide');
+
+    // Remove any lingering backdrop and modal-open class
+    $('.modal-backdrop').remove();
+    $('body').removeClass('modal-open');
+  }
+});
+
+</script>
+
+<script>
+$(document).ready(function () {
+    var isSubmitting = false;
+
+    $('#form_rule_r').on('submit', function (e) {
+        e.preventDefault();
+        var form = this;
+
+        if (isSubmitting) return;
+
+        // Clear previous error
+        $('#wallet-error').hide().text('');
+
+        if (form.checkValidity() === false) {
+            e.stopPropagation();
+            form.classList.add('was-validated');
+            return;
+        }
+
+        form.classList.add('was-validated');
+        $('#submit-remove-points').prop('disabled', true);
+        $('#submit-remove-points .btn-text').html(
+            `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...`
+        );
+        isSubmitting = true;
+
+        var formData = new FormData(form);
+
+        $.ajax({
+            type: 'POST',
+            url: $(form).attr('action'),
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                // Show success inside modal
+                $('#wallet-error').removeClass('text-danger').addClass('text-success').text(response.message).show();
+
+                // Reset form
+                form.reset();
+                form.classList.remove('was-validated');
+
+                // Close modal after delay
+                setTimeout(function () {
+                    closeModalCleanly('#showPointRemoveModal');
+                    location.reload();
+                }, 1500);
+
+                $('#submit-remove-points').prop('disabled', false);
+                $('#submit-remove-points .btn-text').text('Submit');
+                isSubmitting = false;
+            },
+            error: function (xhr) {
+                let msg = 'Something went wrong. Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    msg = xhr.responseJSON.message;
+                }
+
+                // Show error in modal
+                $('#wallet-error').removeClass('text-success').addClass('text-danger').text(msg).show();
+
+                $('#submit-remove-points').prop('disabled', false);
+                $('#submit-remove-points .btn-text').text('Submit');
+                isSubmitting = false;
+            }
+        });
+    });
+
+    function closeModalCleanly(modalId) {
+        document.activeElement.blur();
+        $(modalId).modal('hide');
+        $('.modal-backdrop').remove();
+        $('body').removeClass('modal-open');
+    }
+});
+</script>
+
+<script>
+document.getElementById('points').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, ''); // remove everything except digits
+});
+</script>

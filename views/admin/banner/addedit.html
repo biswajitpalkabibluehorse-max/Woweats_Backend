@@ -1,0 +1,457 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }   
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>banner/list/1">Banner List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>banner/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Title <span>*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter banner title" required>
+                                                <div class="invalid-feedback">Please Enter a banner title.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="type">Banner Type</label>
+                                                <input type="text" class="form-control" id="type" name="type" value="<%= arrData ? arrData.type : '' %>" placeholder="Enter banner type">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        
+
+
+
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Banner Gallery</h5>
+                                        </div>
+                                      <div class="card-body">
+                                        <div>
+                                                <h5 class="fs-14 mb-1">Banner Image</h5>
+                                                <p class="text-muted">Add Banner Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image" name="image" accept="image/*" onchange="preView()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image !='' && arrData.image != null){%>
+                                                        <img id="preview" src="<%=arrData.image%>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/banner/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>                                            
+                                    </div>
+                                    </div>
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>                                     
+                                            
+                                            <div class="card-body">
+                                                <div class="animate_form field mb-1 corporate_box">
+                                                  <label>Brand <span>*</span><span class="text-danger"></span></label>
+                                                <select name="brand" id="brand" class="form-control" onclick="brandChange()" multiple required>
+                                                    <% brand.forEach(function(brand){ %>
+                                                        <option value="<%=brand.id%>" 
+                                                            <% if (arrData.brandIds && arrData.brandIds.includes(brand.id.toString())) { %> 
+                                                                selected="selected" 
+                                                            <% } %>
+                                                        ><%=brand.name %></option>
+                
+                                                    <% }) %>
+                                                </select>
+                                                <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                                <div class="invalid-feedback">Please Select a brand.</div>
+                                                </div>
+                                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                            </div>
+                                        
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Yes'){ %>selected="selected" <% }%> value="Yes">YES</option>
+                                                    <option <% if(arrData.status=='No'){ %>selected="selected" <% }%> value="No">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="sequence" class="form-label">Sequence <span>*</span></label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter banner sequence" required>
+                                                <div class="invalid-feedback">Please Enter a Sequence.</div>
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Related Category</h5>
+                                        </div>
+                                        <div class="card-body">                                            
+                                            <p class="text-muted mb-2">Select Category</p>
+                                            <select id="categoryTitle" name="categoryTitle" class="form-control"  multiple>                                                
+                                                <% categoryList.forEach(function(cat){ %>
+                                                    <option value="<%=cat.id%>" 
+                                                        <% if (arrData.categoryIds && arrData.categoryIds.split(`,`).includes(cat.id.toString())) { %> 
+                                                            selected="selected" 
+                                                        <% } %>
+                                                    ><%=cat.title %></option>            
+                                                <% }) %>
+                                            </select>
+                                            
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Related Product</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <p class="text-muted mb-2">Select product</p>
+                                            <select id="productTitle" name="productTitle" class="form-control" multiple> 
+                                                <% productList.forEach(function(prod){ %>
+                                                    <option value="<%=prod.masterProduct.id%>" 
+                                                        <% if (arrData.productIds && arrData.productIds.split(`,`).includes(prod.masterProduct.id.toString())) { %> 
+                                                            selected="selected" 
+                                                        <% } %>
+                                                    ><%=prod.masterProduct.title %></option>            
+                                                <% }) %>
+                                            </select>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <input type="hidden" name="currentPage" value="<%= currentPage %>">
+                                    <button type="submit" id="update" class="btn btn-success w-sm"  onclick="abc()" >Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include("../partials/footerlinks.html") %>
+        <%- include ../partials/footer.html %>
+        <script>
+            
+                $("#update").click(function () {
+                    alert(delete_banner_id)
+            if (delete_banner_id > 0) {
+                $.ajax({
+                    type: "POST",
+                    url: "<%= adminbaseurl %>/banner/addOrUpdate",
+                    data: {
+                        "id": delete_banner_id
+                    },
+                    dataType: "json",
+                    success: function (resp) {
+                        resp = JSON.parse(JSON.stringify(resp));
+                        if (resp.success == true) {
+                            Swal.fire(
+                                resp.message,
+                                '',
+                                'success',
+                            ).then(function () {
+                                location.reload();
+                            })
+                        }
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        if (error.success) {
+                            Swal.fire(
+                                error.message,
+                                '',
+                                'error',
+                            )
+                        }
+                    }
+                });
+            }
+        });
+    
+    
+    
+    
+            
+        </script>
+            <script type="text/javascript">
+                function preView() {
+                var fileInput = document.getElementById('image');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+            
+            <script type="text/javascript">
+                function preView3() {
+                    var fileInput = document.getElementById('coverImage');
+                    var filePath = fileInput.value;
+                    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                    if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                    } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function () {
+                        var output = document.getElementById('preview3');
+                        output.src = reader.result;
+                        };
+                        reader.readAsDataURL(event.target.files[0]);
+                        $("#icon-error").remove();
+                    };
+                    }
+                }
+            </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+  function toggleFields() {
+      var productDuration = document.getElementById("productDuration").value;
+
+      window.location.href = `?productDuration=${productDuration}`
+  }   
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+ $(document).ready(() => {
+        if ($("#brand").length) {
+            $("#brand").select2({
+                multiple: true,
+            });
+        }
+
+        $("#brand").on("change", function () {
+            var selectedValues = $(this).val();
+            var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+            console.log("Selected products: " + selectedBrand);
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(() => {
+        // Initialize Select2 for brand dropdown
+        if ($("#brand").length) {
+            $("#brand").select2({
+                multiple: true,
+            });
+        }
+    
+        // Event handler for brand dropdown change
+        $("#brand").on("change", function () {
+            var selectedValues = $(this).val();
+            var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+            console.log("Selected brands: " + selectedBrand);
+            
+            // Make an AJAX request to fetch category list based on selected brands
+            $.ajax({
+                url: "<%= adminbaseurl %>banner/getCategories",
+                method: "GET",
+                data: { selectedBrand: selectedBrand },
+                success: function(response) {
+                    // Update the options in the category select dropdown
+                    $("#categoryTitle").empty();
+                    $.each(response.dataList,                     
+                    function(index, category) {
+                        $("#categoryTitle").append($("<option>", {
+                            value: category.id,
+                            text: category.title
+                        }));
+                    });
+                    
+                    // Initialize Select2 for category dropdown after updating options
+                    $("#categoryTitle").select2({
+                        multiple: true
+                    });
+                },
+                error: function(error) {
+                    console.error("Error fetching category list:", error);
+                }
+            });
+        });
+
+        // Initialize Select2 for category dropdown outside of the change event
+        $("#categoryTitle").select2({
+            multiple: true
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(() => {
+        // Initialize Select2 for category dropdown
+        if ($("#categoryTitle").length) {
+            $("#categoryTitle").select2({
+                multiple: true,
+            });
+        }
+
+        // Event handler for category dropdown change
+        $("#categoryTitle").on("change", function () {
+            var selectedCategories = $(this).val(); // Retrieve selected category titles
+            console.log("Selected categories: " + selectedCategories);
+
+            // Make an AJAX request to fetch product list based on selected categories
+            $.ajax({
+                url: "<%= adminbaseurl %>banner/getProducts",
+                method: "GET",
+                data: { selectedCategory: selectedCategories.join(",") }, // Send selected category IDs
+                success: function (response) {
+                    // Update the options in the product select dropdown
+                    $("#productTitle").empty();
+                    $.each(response.productList, function (index, product) {
+                        $("#productTitle").append($("<option>", {
+                            value: product.id, // Ensure you're using product ID as the value
+                            text: product.title
+                        }));
+                    });
+
+                    // Destroy any existing Select2 instance
+                    $("#productTitle").select2("destroy");
+
+                    // Initialize Select2 for product dropdown after updating options
+                    $("#productTitle").select2({
+                        multiple: true
+                    });
+                },
+                error: function (error) {
+                    console.error("Error fetching product list:", error);
+                }
+            });
+        }); 
+
+        // Initialize Select2 for product dropdown outside of the change event
+        if ($("#productTitle").length) {
+            $("#productTitle").select2({
+                multiple: true
+            });
+        }
+    });
+</script>

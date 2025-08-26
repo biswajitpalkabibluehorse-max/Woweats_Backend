@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Orders</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            /* background-color: #0b5d92; */
+            color: #ffffff;
+            /* padding: 20px; */
+            text-align: center;
+        }
+
+        .header img {
+            width: 16%;
+        }
+
+        .content {
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        .content_box {
+            display: inline-flex;
+        }
+        .content ul{
+            list-style: none;
+            margin-left: -38px;
+            line-height: 24px;
+            margin-top: -5px;
+            margin-bottom: -20px;
+        }
+        .content ul li{
+            font-size: 14px;
+        }
+        .content ul li span{
+            font-weight: 600;
+        }
+        .content_box img {
+            width: 17%;
+        }
+
+        .content_box p {
+            padding-top: 18px;
+        }
+        .content_title{
+            margin-left: 20px;
+        }
+        .content_title h6 {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            margin-left: 15px;
+        }
+        .content_text{
+            margin-left: 20px;
+        }
+        .content_text p{
+            font-size: 14px;
+        }
+        .grid_container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+       .grid_section li small{
+        width: 20px;
+        font-weight: bold;
+       }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://staging.wowmomo.com:3311/logo.png" alt="">
+        </div>
+        <div class="row">
+            <div class="content_title">
+                <h6>Dear Team,</h6>
+            </div>
+
+            <div class="content col-md-12">               
+                <div class="content_box">                    
+                    <p>We have received an order via mobile app. Please check the order status.</p>
+                </div>
+
+                <div class="grid_container">
+                    <ul class="grid_section">
+                        <li><span>Customer Name        </span>     <small>:</small> {{customerName}}</li>
+                        <li><span>Customer Number      </span>     <small>:</small> {{customerMobile}}</li>
+                        <li><span>Customer Email        </span>     <small>:</small> {{customerEmail}}</li>
+                        <li><span>Points     </span>     <small>:</small> {{points}}</li> 
+                    </ul>
+                </div>
+                           
+            </div>  
+ 
+            <div class="content_text">
+                <p>Regards,<br> Team Support @ Wow! Momo</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

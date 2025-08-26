@@ -1,0 +1,392 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .listOrder ::after{
+    display: none;
+    }
+    .listOrder th::before{
+        display: none;
+    }
+    .scrollable-div {
+    max-height: 200px; 
+    overflow-y: auto;
+    }
+    .list_search_box{
+    display: flex;
+    }
+    .list_search_box input{
+        padding-left: 10px !important;
+    }
+    .list_search_btn{
+        background-color: transparent !important;
+        border: none !important;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    .list_search_btn i:hover{
+        color: #364574;
+    }
+</style>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<style type="text/css">
+    .img{margin: 0;display: flex;flex-direction: row;overflow: scroll;height: 6em;width: 230px;overflow: auto;display: -webkit-inline-box;}
+    .onoffswitch {position: relative; width: 90px;-webkit-user-select:none; -moz-user-select:none; -ms-user-select: none;}
+    .onoffswitch-checkbox {position: absolute;opacity: 0;pointer-events: none;}
+    .onoffswitch-label {display: block; overflow: hidden; cursor: pointer;border: 2px solid #999999; border-radius: 20px;}
+    .onoffswitch-inner {display: block; width: 200%; margin-left: -100%;transition: margin 0.3s ease-in 0s;}
+    .onoffswitch-inner:before, .onoffswitch-inner:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner:before {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner:after {content: "OFF";padding-right: 10px;background-color: #EEEEEE; color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-inner1:b                efore, .onoffswitch-inner1:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner1:after {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner1:before {content: "OFF";padding-right: 10px;background-color: #EEEEEE;color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner1 {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {right: 0px;}
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem; 
+    }  
+</style>
+  
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">CATEGORY</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Category</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4">
+                        <div class="card">
+                            <div class="accordion accordion-flush filter-accordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="flush-headingBrands">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseBrands" aria-expanded="true" aria-controls="flush-collapseBrands">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Brands</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+
+                                    <div id="flush-collapseBrands" class="accordion-collapse collapse show" aria-labelledby="flush-headingBrands">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check">
+                                                <% brandList.forEach(function(brand){ %>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" value="<%=brand.id%>" name="brands" id="<%=brand.id%>" onclick="onBrandChange()" 
+                                                        <% if(selectedBrand.length > 0){%>
+                                                            <% for(var k=0; k < selectedBrand.length; k++){ %>
+                                                                <% if(selectedBrand[k] == brand.id){%>
+                                                                    checked="checked"  
+                                                                <% } %>
+                                                            <% } %>
+                                                        <% } %>>
+                                                    <label class="form-check-label" for="<%=brand.name%>"><%=brand.name%></label>
+                                                </div>
+                                                <% })%>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h2 class="accordion-header" id="flush-headingStores">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseStores" aria-expanded="true" aria-controls="flush-collapseStores">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Stores</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+
+                                    <div id="flush-collapseStores" class="accordion-collapse collapse show" aria-labelledby="flush-headingStores">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="search-box search-box-sm list_search_box">
+                                                <input type="text" class="form-control bg-light border-0"  placeholder="Search Stores..." name="searchStore" value="" >
+                                                <button type="button" class="btn btn-primary list_search_btn" onclick="searchStore()">  <i class="ri-search-line search-icon"></i></button>
+                                            </div>
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check scrollable-div">
+                                                <% if(storeDetails.length > 0){%>
+                                                    <% storeDetails.forEach(function(store){ %>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="<%=store.id%>" name="stores" id="<%=store.id%>" onclick="storeChange()"
+                                                            <% if(selectedStore.length > 0){%>
+                                                                <% for(var l=0; l < selectedStore.length; l++){ %>
+                                                                    <% if(selectedStore[l] == store.id){%>
+                                                                        checked="checked"  
+                                                                    <% } %>
+                                                                <% } %>
+                                                            <% } %>>
+                                                            <label class="form-check-label" for="<%=store.storeName%>"><%=store.storeName%></label>
+                                                        </div>
+                                                    <% })%>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end accordion-item -->
+                            </div>
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+
+                    <div class="col-xl-9 col-lg-8">
+                        <div>
+                            <div class="card">
+                                <div class="card-header border-0">
+                                    <div class="row g-4">
+                                        <div class="col-sm">
+                                            <div class="d-flex justify-content-sm-end">
+                                                <div class="search-box ms-2">
+                                                    <input type="text" class="form-control" id="searchProductList" placeholder="Search Products..." value="<%=searchItem %>">
+                                                    <i class="ri-search-line search-icon" onclick="searchProduct()"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card-body pt-0">
+                                    <div>
+                                        <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                        </ul>
+    
+                                        <div class="table-responsive table-card mb-1">
+                                            <table class="table table-nowrap align-middle" id="orderTable">
+                                                <thead class="text-muted table-light">
+                                                    <tr class="text-uppercase">
+                                                        <th>Id</th>
+                                                        <th>Store name</th>
+                                                        <th>Title</th>
+                                                        <th>Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <% if(arrData.length > 0){%>
+                                                    <tbody class="list form-check-all">
+                                                        <% var i=1; arrData.forEach(function(val) { %>
+                                                            <tr>
+                                                                <td> <%= val.id %></td>
+                                                                <td> <%= val.store ? val.store.storeName : 'N/A' %></td>
+                                                                <td> <%= val.title %></td>                                                                
+                                                                <td class="status">
+                                                                    <%if(val.status=='Yes' || val.status=='yes') {%> <span class="badge badge-soft-warning text-uppercase">Active</span><% } else {%> <span class="badge badge-soft-warning text-uppercase">Inactive</span> <% } %>
+                                                                </td>
+                                                                <td>
+                                                                    <ul class="list-inline hstack gap-2 mb-0">
+                                                                        <% if (checkRolePermission(rolePermissions, 6, 25 ) || role == 'superAdmin') { %>
+                                                                        <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
+                                                                            <a class="text-danger d-inline-block remove-item-btn" data-bs-toggle="modal" href="#deleteOrder">
+                                                                                <i class="ri-delete-bin-5-fill fs-16"></i>
+                                                                            </a>
+                                                                        </li>
+                                                                        <% } else{ %>
+                                                                            
+                                                                            <% } %>
+                                                                    </ul>
+                                                                </td>
+                                                            </tr>
+                                                          <% i++; }) %>
+                                                    </tbody>
+                                                <% } %> 
+                                            </table>
+                                            <% if(arrData.length <= 0){%>
+                                                <div class="noresult">
+                                                    <div class="text-center">
+                                                        <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                        <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                    </div>
+                                                </div>
+                                            <% } %> 
+                                        </div>
+                                        <!--====================================== Pagination Start ======================================-->
+                                        <% if (listCount > 0) { %>
+                                            <div class="pagination_sec">
+                                                <div class="table_info">
+                                                    Showing
+                                                    <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                                        <%= listCount %>
+                                                    <% } else { %>
+                                                        <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                                    <% } %>
+                                                    of <%= listCount %> entries
+                                                </div>
+                                                <% if (currentPage > 1) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>category/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>" value="<%= searchItem %>">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } %>
+                                                <% for (var i = 1; i <= pageCount; i++) { %>
+                                                    <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                                        <ul>
+                                                            <% if (currentPage == i) { %>
+                                                                <li>
+                                                                    <a href="<%= adminbaseurl %>category/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>" class="active"><%= i %></a>
+                                                                </li>
+                                                            <% } else { %>
+                                                                <li>
+                                                                    <a href="<%= adminbaseurl %>category/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>" class=""><%= i %></a>
+                                                                </li>
+                                                            <% } %>
+                                                        </ul>
+                                                    <% } %>
+                                                <% } %>
+                                                <% if (currentPage < pageCount) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>category/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>" >Next</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } %>
+                                            </div>
+                                        <% } %>   
+                                        
+                                   <!--====================================== Pagination End ======================================-->
+                                    </div>
+                                </div>
+                                <!-- end card header -->
+                                <div class="card-body">
+
+                                    <div class="tab-content text-muted">
+                                        <div class="tab-pane active" id="productnav-all" role="tabpanel">
+                                            <div id="table-product-list-all" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-published" role="tabpanel">
+                                            <div id="table-product-list-published" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-draft" role="tabpanel">
+                                            <div class="py-4 text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:72px;height:72px">
+                                                </lord-icon>
+                                                <h5 class="mt-4">Sorry! No Result Found</h5>
+                                            </div>
+                                        </div>
+                                        <!-- end tab pane -->
+                                    </div>
+                                    <!-- end tab content -->
+
+                                </div>
+                                <!-- end card body -->
+                            </div>
+                            <!-- end card -->
+                        </div>
+                    </div>
+                    <!-- end col -->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footer.html %>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>
+    function onBrandChange() {
+        const selectedValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>category/list/1/?brandIds=`+selectedValues
+    };
+</script>
+
+<script>
+    function storeChange() {
+        const selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>category/list/1/?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}`
+    };
+    
+</script>
+
+<script>
+    document.getElementById('searchProductList').addEventListener('keyup', function(event) {
+        if (event.key === 'Enter') {
+            searchProduct();
+        }
+    });
+
+    function searchProduct(){
+        let searchValue = $('#searchProductList').val();
+        let url = `<%= adminbaseurl %>category/list/1?pagesize=<%= pageSize %>&searchText=${searchValue}<% if(selectedBrand) {%>&brandIds=<%= selectedBrand %><%}%><% if(selectedStore) {%>&storeIds=<%= selectedStore %><%}%>`;
+        window.location.href = url;
+    }
+</script>

@@ -1,0 +1,470 @@
+<style>
+    .revenue_btn button {
+        background-color: #eaf1fe;
+        color: #3577f1;
+    }
+
+    .datefil{
+        float: right;
+    }
+
+    #order-chart {
+        margin-top: 20px;
+        width: 100%;
+        height: 100%;
+
+    }
+    #yearly-bar-chart {
+        width: 100% !important;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+    #dateRange {
+    appearance: none; /* Removes default arrow */
+    background: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="feather feather-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 10px center;
+    background-size: 16px;
+    padding-right: 30px; /* Space for arrow */
+  }
+</style>
+<%- include ../partials/header.html %>
+    <%- include ../partials/sidebar.html %>
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">DASHBOARD</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboards</a></li>                                    
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Date Range Filter -->
+                <div class="row" style="justify-content: flex-end;">    
+                    
+                    <div class="col-xxl-2 col-sm-6 mb-4">
+                          <label class="form-label" for="fromDate">From Date<span></span></label>                      
+                        <input type="text" class="form-control flatpickr-input" id="fromDate" placeholder="From Date" readonly>
+                    </div>
+                    <div class="col-xxl-2 col-sm-6 mb-4">
+                        <label class="form-label" for="toDate">To Date<span></span></label>                        
+                        <input type="text" class="form-control flatpickr-input" id="toDate" placeholder="To Date" readonly>
+                    </div> 
+                    </div>
+                    <div class="row"> 
+                    <!-- Order Summary Cards -->
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= totalOrdersToday %>">
+                                                <%= totalOrdersToday %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Success Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= successOrdersToday %>">
+                                                <%= successOrdersToday %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+    
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">In
+                                            Process Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= inProcessOrdersToday %>">
+                                                <%= inProcessOrdersToday %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+    
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Cancelled DELIVERY Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= cancelDelOrdersToday %>">
+                                                <%= cancelDelOrdersToday %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Cancelled DITA Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= cancelDitaOrdersToday %>">
+                                                <%= cancelDitaOrdersToday %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">DITA Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= dineinOrderCount %>">
+                                                <%= dineinOrderCount %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>dineinOrder/list/1"
+                                            class="text-decoration-underline">View yesterday DITA orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Delivery Orders</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= deliveryOrderCount %>">
+                                                <%= deliveryOrderCount %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>dineinOrder/list/1"
+                                            class="text-decoration-underline">View yesterday Delivery orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Revenue</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= totalOrderAmount %>">
+                                                <%= totalOrderAmount %>
+                                            </span></h4>
+                                        <a href="<%= adminbaseurl %>productorders/list/1"
+                                            class="text-decoration-underline">View all orders</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>     
+                    <div class="col-xl-3 col-md-4">
+                        <!-- card -->
+                        <div class="card card-animate">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Customer Registration</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <h5 class="text-danger fs-14 mb-0">
+
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-end justify-content-between mt-4">
+                                    <div>
+                                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span class="counter-value"
+                                                data-target="<%= customersCount %>">
+                                                <%= customersCount %>
+                                            </span></h4>
+                                         <a href="<%= adminbaseurl %>customerReg/list/1"
+                                            class="text-decoration-underline">View yesterday customer Reg</a>
+                                    </div>
+                                    <div class="avatar-sm flex-shrink-0">
+                                        <span class="avatar-title bg-info-subtle rounded fs-3">
+                                            <i class=" ri-shopping-bag-fill"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div>                
+                </div>
+    
+                <!-- Chart Section -->
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="card">
+                            <div class="card-header border-0 align-items-center d-flex">
+                                <p class="text-uppercase fw-medium text-muted">Orders Count</p>
+                            </div>
+                            <div id="order-chart"></div>
+                        </div>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.28.0/dist/apexcharts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        $(document).ready(function () {
+            const seriesData = <%- JSON.stringify(chartData.seriesData) %>;
+            const categories = <%- JSON.stringify(chartData.categories) %>;
+    
+            // Handle null client names by replacing them with 'Unknown'
+            const sanitizedSeriesData = seriesData.map(item => ({
+                name: item.name || 'Unknown',
+                data: item.data,
+            }));
+    
+            const labels = sanitizedSeriesData.map(item => item.name);
+    
+            const orderChartOptions = {
+                series: sanitizedSeriesData.map(item => item.data.reduce((a, b) => a + b, 0)),
+                chart: {
+                    type: 'donut',
+                    height: 350,
+                },
+                labels: labels,
+                colors: ['#00E396', '#FEB019', '#FF4560', '#775DD0', '#546E7A', '#26A69A', '#D10CE8', '#FFCA28', '#5E35B1'],
+                legend: {
+                    position: 'top',
+                    horizontalAlign: 'center',
+                },
+                tooltip: {
+                    shared: true,
+                    intersect: false,
+                },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: '60%',
+                        },
+                    },
+                },
+            };
+    
+            const orderChart = new ApexCharts(document.querySelector("#order-chart"), orderChartOptions);
+            orderChart.render();
+        });
+
+           function getToday() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const today = getToday();
+
+            flatpickr("#fromDate", {
+                dateFormat: "Y-m-d",
+                maxDate: today,
+                defaultDate: getUrlParam("fromDate") || today,
+                onChange: onDateChange
+            });
+
+            flatpickr("#toDate", {
+                dateFormat: "Y-m-d",
+                maxDate: today,
+                defaultDate: getUrlParam("toDate") || today,
+                onChange: onDateChange
+            });
+
+            // ✅ If no fromDate and toDate in URL, set them and reload
+            if (!getUrlParam("fromDate") || !getUrlParam("toDate")) {
+                const urlParams = new URLSearchParams(window.location.search);
+                urlParams.set("fromDate", today);
+                urlParams.set("toDate", today);
+                window.location.search = urlParams.toString();
+            }
+        });
+
+        function getUrlParam(key) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(key);
+        }
+
+        function onDateChange() {
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+
+            if (fromDate && toDate) {
+                const urlParams = new URLSearchParams(window.location.search);
+                urlParams.set("fromDate", fromDate);
+                urlParams.set("toDate", toDate);
+                window.location.search = urlParams.toString();
+            }
+        }
+    </script>
+            
+    <%- include ../partials/footer.html %>

@@ -1,0 +1,226 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove{
+        background-color: unset !important;
+        border: unset !important;
+    }
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display{
+        padding-left: unset !important;
+    }
+    .select2-container .select2-search--inline .select2-search__field{
+        display: none !important;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">Add Refer And Earn</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>referAndEarn/list/1">Refer and Earn List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>referAndEarn/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Title <span>*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter Title" required >
+                                                <div class="invalid-feedback">Please Enter a title.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="cashbackValue">Cashback Value <span>*</span></label>
+                                                <input type="text" class="form-control" id="cashbackValue" name="cashbackValue" value="<%= arrData ? arrData.cashbackValue : '' %>" placeholder="Enter cashback Value" required onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57">
+                                                <div class="invalid-feedback">Please Enter a cashback value.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="minReferelLimit">Minimum Referel Limit <span></span></label>
+                                                <input type="text" class="form-control" id="minReferelLimit" name="minReferelLimit" value="<%= arrData ? arrData.minReferelLimit : '' %>" placeholder="Enter Minimum Referel Limit" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57">
+                                                <div class="invalid-feedback">Please Enter a Minimum Referel Limit.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Yes'){ %>selected="selected" <% }%> value="Yes">YES</option>
+                                                    <option <% if(arrData.status=='No'){ %>selected="selected" <% }%> value="No">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="sequence" class="form-label">Sequence</label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter sequence" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57">
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <button type="submit" id="update" class="btn btn-success w-sm"  onclick="abc()" >Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.editorConfig = function (config) {
+        // Customize CKEditor configuration options
+        config.language = 'es'; // Set the language to Spanish
+        config.uiColor = '#F7B42C'; // Set the UI color to a specific value
+        config.height = 300; // Set the editor height to 300 pixels
+        config.toolbarCanCollapse = true; // Enable toolbar collapsing
+    };
+    
+    // Replace the textarea with CKEditor
+    var editor = CKEDITOR.replace('description');
+    
+    // Remove HTML tags from the editor content
+    function removeHtmlTags() {
+        var content = editor.getData(); // Get the content from the editor
+        var sanitizedContent = content.replace(/(<([^>]+)>)/gi, ''); // Remove all HTML tags from the content
+        editor.setData(sanitizedContent); // Set the sanitized content back to the editor
+    }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+<script>     
+    $("#update").click(function () {
+        if (delete_homePageOffer_id > 0) {
+            $.ajax({
+                type: "POST",
+                url: "<%= adminbaseurl %>/homePageOffer/addOrUpdate",
+                data: {
+                    "id": delete_homePageOffer_id
+                },
+                dataType: "json",
+                success: function (resp) {
+                    resp = JSON.parse(JSON.stringify(resp));
+                    if (resp.success == true) {
+                        Swal.fire(
+                            resp.message,
+                            '',
+                            'success',
+                        ).then(function () {
+                            location.reload();
+                        })
+                    }
+                },
+                error: function (error) {
+                    console.log(error);
+                    if (error.success) {
+                        Swal.fire(
+                            error.message,
+                            '',
+                            'error',
+                        )
+                    }
+                }
+            });
+        }
+    });
+</script>  
+
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+
+</script>   
+
+<script type="text/javascript">
+function toggleFields() {
+    var productDuration = document.getElementById("productDuration").value;
+
+    window.location.href = `?productDuration=${productDuration}`
+}   
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+ $(document).ready(() => {
+        if ($("#brand").length) {
+            $("#brand").select2({
+                multiple: true,
+            });
+        }
+
+        $("#brand").on("change", function () {
+            var selectedValues = $(this).val();
+            var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+            console.log("Selected products: " + selectedBrand);
+        });
+    });
+</script>

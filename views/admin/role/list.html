@@ -1,0 +1,177 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    .sidebar {
+        min-height: 100%;
+        border-right: 1px solid #dee2e6;
+    }
+
+    .role-btn {
+        width: 100%;
+        text-align: left;
+        padding: 8px 16px;
+        margin: 4px 0;
+        border: none;
+        background: transparent;
+    }
+
+    .role-btn.active {
+        background-color: #e9ecef;
+        border-radius: 4px;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .section-header {
+        background-color: #f8f9fa;
+        font-weight: bold;
+    }
+    .group-label {
+    font-weight: bold;
+    display: block;
+    margin: 5px 0;
+}
+</style>
+
+<%- include("../partials/headerlinks.html") %>
+    <%- include ../partials/header.html %>
+        <%- include ../partials/sidebar.html %>
+
+
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- Sidebar for Roles -->
+                        <div class="col-md-3 col-lg-2 sidebar card p-3">
+                            <h4 class="mb-4">Role</h4>
+                            <div class="d-flex flex-column">
+                                <% if (roleData.length > 0) { %>
+                                    <% roleData.forEach(function(role) { %>
+                                        <% if (role.id != 1) { %>
+                                            <a href="/admin/role/list?roleId=<%= role.id %>">
+                                                <button class="role-btn <%= roleId == role.id && 'active' %>" data-role-id="<%= role.id %>">
+                                                    <%= role.role %>
+                                                </button>
+                                            </a>
+                                        <% } %>
+                                    <% }); %>
+                                <% } else { %>
+                                    <p class="text-muted">No roles found</p>
+                                <% } %>
+                            </div>
+                        </div>
+        
+                        <!-- Main Content -->
+                        <div class="col-md-9 col-lg-10">
+                            <div class="card">
+                                <!-- Header -->
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Admin Wow Eats</h5>
+                                    <button type="button" class="btn btn-primary add-btn" 
+                                            data-bs-toggle="modal" id="create-btn" data-bs-target="#createmodal">
+                                        <i class="ri-add-line align-bottom me-1"></i> Add
+                                    </button>
+                                </div>
+        
+                                <!-- Role Permissions Section -->
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="mt-4">
+                                                <h5 class="fs-14 mb-1">Module Permission</h5>
+                                                <form method="post" action="/admin/role/updatePermission?roleId=<%= roleId %>">
+                                                    <select multiple="multiple" name="module_permissions" id="multiselect-optiongroup">
+                                                        <% if (moduleList.length > 0) { %>
+                                                            <% moduleList.forEach(function(module) { %>
+                                                                <optgroup label="<%= module.moduleName %>">
+                                                                    <% module.permissionAttributes.forEach(function(attr) { %>
+                                                                        <option value="<%= `${module.id}-${attr.id}` %>" <%= rolepermission.some(role => role.moduleId == module.id && role.permissionId == attr.id) && "selected" %> ><%= attr.title %></option>
+                                                                    <% }); %>
+                                                                </optgroup>
+                                                            <% }); %>
+                                                        <% } else { %>
+                                                            <option disabled>No modules available</option>
+                                                        <% } %>
+                                                    </select>
+                                                    <div class="text-end mb-4 mt-4">
+                                                        <button id="send" type="submit" class="btn btn-primary">Submit</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <!-- end col -->
+                                    </div>
+                                </div> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div>
+        </div>
+        
+
+            <%- include("../partials/footerlinks.html") %>
+            <%- include ../partials/footer.html %>
+
+
+                    <!--////////////////////////// role Create Modal Start //////////////////////////-->
+                    <div class="modal fade" id="createmodal" tabindex="-1" role="dialog" aria-labelledby="modalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3 class="modal-title text-dark" id="modalLabel" style="font-size: 20px;">Create
+                                        Role</h3>
+                                    <button type="button" class="close modal_close_btn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <form class="form-horizontal form-label-left Create_new" method="post"
+                                        action="/admin/role/addOrUpdate">
+                                        <div class="mb-4">
+                                            <div class="animate_form field mb-1">
+                                                <span>Role Name <span class="text-danger">*</span></span>
+                                                <input id="role" class="form-control" name="role" type="text" required>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="name_err"></span>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div class="animate_form field mb-1">
+                                                <span>Sequence <span class="text-danger"></span></span>
+                                                <input id="sequence" class="form-control" name="sequence" type="number">
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="sequence_error"></span>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div class="animate_form field mb-1">
+                                                <span>Description <span class="text-danger"></span></span>
+                                                <input id="description" class="form-control" name="description"
+                                                    type="text">
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="description_err"></span>
+                                        </div>
+
+                                        <div class="btn_right mb-4">
+                                            <button id="send" type="submit" class="submit_btn btn btn-primary">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--////////////////////////// role Create Modal Start //////////////////////////-->
+
+                    <script>
+                      
+ 
+                    </script>
+                        
+
+
+                    </html>

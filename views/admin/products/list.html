@@ -1,0 +1,709 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .listOrder ::after{
+    display: none;
+    }
+    .listOrder th::before{
+        display: none;
+    }
+    .scrollable-div {
+    max-height: 200px; 
+    overflow-y: auto;
+    }
+    .list_search_box{
+    display: flex;
+    }
+    .list_search_box input{
+        padding-left: 10px !important;
+    }
+    .list_search_btn{
+        background-color: transparent !important;
+        border: none !important;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    .list_search_btn i:hover{
+        color: #364574;
+    }
+    .animate_form{
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    #gen-info{
+        width: 45%;
+        background-color: #eee;
+        padding: 15px 15px;
+        border: 1px solid #999;
+        margin-top: 50px;
+        margin-left: 10px;
+    }
+    @media (max-width:1562px){
+    #gen-info{
+    width:60%;
+    }
+    }
+    @media (min-width:1024px) and (max-width:1136px){
+    #gen-info{
+    width:70%;
+    }
+    }
+
+    @media (max-width:405px){
+    #gen-info{
+    width:75%;
+    }
+    }
+    @media (max-width:575px){
+        .searchDiv{
+            width:100%;
+    }
+    }
+</style>
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<style type="text/css">
+    .img{margin: 0;display: flex;flex-direction: row;overflow: scroll;height: 6em;width: 230px;overflow: auto;display: -webkit-inline-box;}
+    .onoffswitch {position: relative; width: 90px;-webkit-user-select:none; -moz-user-select:none; -ms-user-select: none;}
+    .onoffswitch-checkbox {position: absolute;opacity: 0;pointer-events: none;}
+    .onoffswitch-label {display: block; overflow: hidden; cursor: pointer;border: 2px solid #999999; border-radius: 20px;}
+    .onoffswitch-inner {display: block; width: 200%; margin-left: -100%;transition: margin 0.3s ease-in 0s;}
+    .onoffswitch-inner:before, .onoffswitch-inner:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner:before {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner:after {content: "OFF";padding-right: 10px;background-color: #EEEEEE; color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-inner1:b                efore, .onoffswitch-inner1:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner1:after {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner1:before {content: "OFF";padding-right: 10px;background-color: #EEEEEE;color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner1 {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {right: 0px;}
+     .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+ .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+ .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+ .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+ .pagination_sec ul li a:hover{ background:#e8f0fe;}
+ .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+ .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+ .pagination_sec ul{
+     padding-left: 0rem; 
+ }  
+ .csv_box{
+    margin-top: 10px;
+ }
+ .csv_box button:nth-child(1){
+    padding: 3px 10px;
+    border-radius: 5px;
+    background-color: #0ab39c;
+    color: #fff;
+    border: none;
+ }
+ .csv_box button:nth-child(2){
+    border: none;
+    float: right;
+ }
+ a.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+  </style>
+  
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">PRODUCTS</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Products</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                       
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4">
+                        <div class="card">
+                            <div class="accordion accordion-flush filter-accordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="flush-headingBrands">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseBrands" aria-expanded="true" aria-controls="flush-collapseBrands">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Brands</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+
+                                    <div id="flush-collapseBrands" class="accordion-collapse collapse show" aria-labelledby="flush-headingBrands">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check">
+                                                <% brandList.forEach(function(brand){ %>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" value="<%=brand.id%>" name="brands" id="<%=brand.id%>" onclick="brandChange()" 
+                                                        <% if(selectedBrand.length > 0){%>
+                                                            <% for(var k=0; k < selectedBrand.length; k++){ %>
+                                                                <% if(selectedBrand[k] == brand.id){%>
+                                                                    checked="checked"  
+                                                                <% } %>
+                                                            <% } %>
+                                                        <% } %>>
+                                                    <label class="form-check-label" for="<%=brand.name%>"><%=brand.name%></label>
+                                                </div>
+                                                <% })%>
+                                            </div>
+                                        </div>
+                                    </div>                                   
+                                    
+
+                                    <h2 class="accordion-header" id="flush-headingStores">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseStores" aria-expanded="true" aria-controls="flush-collapseStores">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Stores</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+
+                                    <div id="flush-collapseStores" class="accordion-collapse collapse show" aria-labelledby="flush-headingStores">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="search-box search-box-sm list_search_box">
+                                                <input type="text" class="form-control bg-light border-0"  placeholder="Search Stores..." name="searchStore" value="<%= searchStore %>" >
+                                                <button type="button" class="btn btn-primary list_search_btn" onclick="searchStore()">  <i class="ri-search-line search-icon"></i></button>
+                                            </div>
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check scrollable-div">
+                                                <% if(storeDetails.length > 0){%>
+                                                    <% storeDetails.forEach(function(store){ %>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="<%=store.id%>" name="stores" id="<%=store.id%>" onclick="storeChange()"
+                                                            <% if(selectedStore.length > 0){%>
+                                                                <% for(var l=0; l < selectedStore.length; l++){ %>
+                                                                    <% if(selectedStore[l] == store.id){%>
+                                                                        checked="checked"  
+                                                                    <% } %>
+                                                                <% } %>
+                                                            <% } %>>
+                                                            <label class="form-check-label" for="<%=store.storeName%>"><%=store.storeName%></label>
+                                                        </div>
+                                                    <% })%>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h2 class="accordion-header" id="flush-headingStores">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseStores" aria-expanded="true" aria-controls="flush-collapseStores">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Category</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+
+                                    <div id="flush-collapseStores" class="accordion-collapse collapse show" aria-labelledby="flush-headingStores">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="search-box search-box-sm list_search_box">
+                                                <input type="text" class="form-control bg-light border-0"  placeholder="Search Category..." name="searchCategory" value="<%= searchCategory %>" >
+                                                <button type="button" class="btn btn-primary list_search_btn" onclick="searchCategory()">  <i class="ri-search-line search-icon"></i></button>
+                                            </div>                                            
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check scrollable-div"> 
+                                                <% if(categoryList.length > 0){%>                                               
+                                                    <% categoryList.forEach(function(cat){ %>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="<%=cat.id%>" name="category" id="<%=cat.id%>" onclick="categoryChange()" 
+                                                                <% if(selectedCategory.length > 0){%>
+                                                                    <% for(var m=0; m < selectedCategory.length; m++){ %>
+                                                                        <% if(selectedCategory[m] == cat.id){%>
+                                                                            checked="checked"  
+                                                                        <% } %>
+                                                                    <% } %>
+                                                                <% } %>>
+                                                            <label class="form-check-label" for="<%=cat.title%>"><%=cat.title%></label>
+                                                        </div>
+                                                    <% })%> 
+                                                    <% } %>                                               
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end accordion-item -->
+                            </div>
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+
+                    <div class="col-xl-9 col-lg-8">
+                        <div>
+                            <div class="card">
+                                <div class="card-header border-0">
+                                    <div class="row g-4">
+                                        <div class= "searchDiv" style="width:64%">
+                                            <div class="search-box ms-2">
+                                                <input type="text" class="form-control" id="searchProductList" placeholder="Search Products..." value="<%=arrSearchData%>">
+                                                <i class="ri-search-line search-icon" onclick="applySearch()"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm">
+                                            <form id="category-info" name="forms" class="form-horizontal form-label-left" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>product-upload/add">
+                                                <div class="row g-3">
+                                                <div id="gen-info" class="tab-pane fade in active show">
+                                                    
+                                                    <div class="animate_form field">
+                                                        <label >Import CSV file : </label>
+                                                        <input type="file" id="product_upload" name="product_upload"  value=""  class="" accept=".csv"   />
+                                                    </div>
+                                                    <div class="csv_box">
+                                                        <button>Import</button>
+                                                        <button>
+                                                            <a href="<%= adminbaseurl %>ProductUploadTemp.csv" download><i class="fa fa-download"></i> Download sample csv for import.</a>
+                                                        </button>
+                                                        
+                                                   </div>
+                                                </div>
+                                            </div>
+                                            <!--end row-->
+                                        </form>                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card-body pt-0">
+                                    <div>
+                                        <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                        </ul>
+    
+                                        <div class="table-responsive table-card mb-1">
+                                            <table class="table table-nowrap align-middle" id="orderTable">
+                                                <thead class="text-muted table-light">
+                                                    <tr class="text-uppercase">
+                                                        <th scope="col" style="width: 25px;">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                            </div>
+                                                        </th>
+                                                        <th class="sort" data-sort="id"><span class="me-3">Store Ref Id</span></th>
+                                                        <th class="sort" data-sort="id"><span class="me-3">Store Name</span></th>
+                                                        <th class="sort text-wrap" data-sort="title"><span class="me-3">Title</span></th>
+                                                        <th class="sort" data-sort="category"><span class="me-3">Category</span></th>
+                                                        <th class="sort" data-sort="price"><span class="me-3">Price</span></th>
+                                                        <th class="sort" data-sort="stocks"><span class="me-3">Stocks</span></th>
+                                                        <th class="sort" data-sort="action"><span class="me-3">Action</span></th>
+                                                    </tr>
+                                                </thead>
+                                                <% if(arrData.length > 0){%>
+                                                    <tbody class="list form-check-all">
+                                                        <% if(arrData!=''){ %>
+                                                            <% var i= startingNumber ? startingNumber : 1;
+                                                            arrData.forEach(function(val) { %>
+                                                                <tr>
+                                                                    <th scope="row">
+                                                                        <div class="form-check">
+                                                                            <input class="form-check-input" type="checkbox" name="checkAll" value="<%= val.id %>">
+                                                                        </div>
+                                                                    </th>
+                                                                    <td><%= val.storeRefId %></td>
+                                                                    <td><%= val.store ? val.store.storeName : 'N/A' %></td>
+                                                                    <td style="width:250px" class="text-wrap"><%= val.title %></td>
+                                                                    
+                                                                    <% if(arrCatFilter !=''){
+                                                                        if(arrProductCategory){
+                                                                            var allCatTitle = '';
+                                                                            var categoryTitle =[];
+                                                                            arrProductCategory.forEach(function(proCat){ 
+                                                                                if(proCat.productId==val.product.id) {
+                                                                                    catTitle = proCat.category.title+', ';
+                                                                                } else {
+                                                                                    catTitle = '';
+                                                                                } 
+                                                                                categoryTitle.push({
+                                                                                    "catTitle":catTitle
+                                                                                });                                                   
+                                                                            });
+                                                                        }
+                                                                        for(var j=0; j < categoryTitle.length; j++){
+                                                                            allCatTitle += categoryTitle[j].catTitle
+                                                                        } 
+                                                                    } else {
+                            
+                                                                        if(arrProductCategory){
+                                                                            var allCatTitle = '';
+                                                                            var categoryTitle =[];
+                                                                            arrProductCategory.forEach(function(proCat){ 
+                                                                                if(proCat.productId==val.id) {
+                                                                                    catTitle = proCat.category.title+', ';
+                                                                                } else {
+                                                                                    catTitle = '';
+                                                                                } 
+                                                                                categoryTitle.push({
+                                                                                    "catTitle":catTitle
+                                                                                });                                                   
+                                                                            });
+                                                                        }
+                                                                        for(var j=0; j < categoryTitle.length; j++){
+                                                                            allCatTitle += categoryTitle[j].catTitle
+                                                                        } 
+                            
+                                                                    } %>
+                                                                    <td class="text-wrap"> <%= allCatTitle.slice(0,-2) %>  </td>
+                            
+                                                                    <td><%= val.price %>  </td> 
+                            
+                                                                    <% if(arrCatFilter !=''){ %>
+                                                                        <% if(val.product.inStock == 0){ %>
+                                                                            <td>No</td>
+                                                                        <% } else { %>
+                                                                            <td>Yes</td>
+                                                                        <% } %>
+                                                                    <% } else { %>
+                                                                        <% if(val.inStock == 0){ %>
+                                                                            <td>No</td>
+                                                                        <% } else { %>
+                                                                            <td>Yes</td>
+                                                                        <% } %>
+                                                                    <% } %>
+                                                                    <td>
+                                                                        <ul class="list-inline hstack gap-2 mb-0">
+                                                                            <% if (checkRolePermission(rolePermissions, 7, 27 ) || role == 'superAdmin') { %>
+                                                                            <li class="list-inline-item edit" data-bs-toggle="tooltip" style="text-align: center;" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
+                                                                                <a onclick="editProduct(`<%= val.id %>`)" class="text-primary d-inline-block edit-item-btn">
+                                                                                    <i class="ri-pencil-fill fs-16"></i>
+                                                                                </a>
+                                                                            </li>
+                                                                            <% }else{ %>
+
+                                                                            <%} %>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                            <% i++; }) %>
+                                                        <% } %>
+                                                    </tbody>
+                                                    <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                                        <div class="modal-dialog modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <div class="mt-2 text-center">
+                                                                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                                                                        <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                                            <h4>Are you sure ?</h4>
+                                                                            <p class="text-muted mx-4 mb-0">Are you sure you want to remove this record ?</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                                        <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                                                                        <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes, Delete It!</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                <% } %> 
+                                            </table>
+                                            <% if(arrData.length <= 0){%>
+                                                <div class="noresult">
+                                                    <div class="text-center">
+                                                        <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                        <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                    </div>
+                                                </div>
+                                            <% } %> 
+                                        </div>
+                                        <!--====================================== Pagination Start ======================================-->
+                                        <% if (itemCount > 0) { %>
+                                            <div class="pagination_sec">
+                                                <div class="table_info">
+                                                    Showing
+                                                    <% if (((currentPage - 1) * pageSize) + 1 == itemCount) { %>
+                                                        <%= itemCount %>
+                                                    <% } else { %>
+                                                        <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? itemCount : (currentPage * pageSize) %>
+                                                    <% } %>
+                                                    of <%= itemCount %> entries
+                                                </div>
+                                                <% if (currentPage > 1) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>products/?page=<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (arrSearchData) { %>&search=<%= arrSearchData %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&categoryIds=<%= selectedCategory %>" value="<%= arrSearchData %>">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } %>
+                                                <% for (var i = 1; i <= pageCount; i++) { %>
+                                                    <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                                        <ul>
+                                                            <% if (currentPage == i) { %>
+                                                                <li>
+                                                                    <a href="<%= adminbaseurl %>products/?page=<%= i %>&pagesize=<%= pageSize %><% if (arrSearchData) { %>&search=<%= arrSearchData %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&categoryIds=<%= selectedCategory %>" class="active"><%= i %></a>
+                                                                </li>
+                                                            <% } else { %>
+                                                                <li>
+                                                                    <a href="<%= adminbaseurl %>products/?page=<%= i %>&pagesize=<%= pageSize %><% if (arrSearchData) { %>&search=<%= arrSearchData %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&categoryIds=<%= selectedCategory %>" class=""><%= i %></a>
+                                                                </li>
+                                                            <% } %>
+                                                        </ul>
+                                                    <% } %>
+                                                <% } %>
+                                                <% if (currentPage < pageCount) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>products/?page=<%= currentPage + 1 %>&pagesize=<%= pageSize %><% if (arrSearchData) { %>&search=<%= arrSearchData %><% } %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&categoryIds=<%= selectedCategory %>" >Next</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                                        </li>
+                                                    </ul>
+                                                <% } %>
+                                            </div>
+                                        <% } %>   
+                                        
+                                   <!--====================================== Pagination End ======================================-->
+                                    </div>
+                                </div>
+                                <!-- end card header -->
+                                <div class="card-body">
+
+                                    <div class="tab-content text-muted">
+                                        <div class="tab-pane active" id="productnav-all" role="tabpanel">
+                                            <div id="table-product-list-all" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-published" role="tabpanel">
+                                            <div id="table-product-list-published" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-draft" role="tabpanel">
+                                            <div class="py-4 text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:72px;height:72px">
+                                                </lord-icon>
+                                                <h5 class="mt-4">Sorry! No Result Found</h5>
+                                            </div>
+                                        </div>
+                                        <!-- end tab pane -->
+                                    </div>
+                                    <!-- end tab content -->
+
+                                </div>
+                                <!-- end card body -->
+                            </div>
+                            <!-- end card -->
+                        </div>
+                    </div>
+                    <!-- end col -->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footer.html %>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                var delete_product_id = null;
+                var delete_product_storeId = null;
+                $(".delete-icon").click(function () {
+                    delete_product_id = $(this).attr('id');
+                    delete_product_storeId = $(this).attr('storeId');
+                    
+                });
+                const selectedBrands = $('input[name="brands"]:checked').map(function() {
+                            return $(this).val();
+                        }).get();
+                        const selectedStores = $('input[name="stores"]:checked').map(function() {
+                            return $(this).val();
+                        }).get();
+                $("#delete-record").click(function () {
+                    if (delete_product_id > 0) {
+                        console.log(delete_product_id, " delete_product_id")
+                       
+                        $.ajax({
+                            type: "POST",
+                            url: "<%= adminbaseurl %>/products/delete",
+                            data: {
+                                "id": delete_product_id,
+                                "storeId": delete_product_storeId
+                            },
+                            dataType: "json",
+                            success: function (resp) {
+                                resp1 = JSON.parse(JSON.stringify(resp));
+                                if (resp1.success == true) {
+                                    Swal.fire(
+                                        resp.message,
+                                        '',
+                                        'success',
+                                    ).then(function () {
+                                        location.reload();
+                                    })
+                                }
+                            },
+                            error: function (error) {
+                                console.log(error);
+                                if (error.success) {
+                                    Swal.fire(
+                                        error.message,
+                                        '',
+                                        'error',
+                                    )
+                                }
+                            }
+                        });
+                    }
+                });
+            
+            
+            
+            
+            });
+        </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>
+let selectedBrandValues =[]
+let selectedCategoryValues =[]
+let selectedStoreValues =[]
+    function brandChange() {
+        const selectedValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedBrandValues = selectedValues
+        window.location.href = `<%= adminbaseurl%>products/?brandIds=`+selectedValues
+    };    
+
+    function storeChange() {
+         selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();        
+         selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>products?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}`
+    };
+    function categoryChange() {
+        selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedCategoryValues = $('input[name="category"]:checked').map(function() {
+        return $(this).val();
+        }).get();        
+        window.location.href = `<%= adminbaseurl%>products?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}&categoryIds=${selectedCategoryValues}`
+    };
+    const editProduct = (id) => {
+         selectedBrands = $('input[name="brands"]:checked').map(function() {
+            return $(this).val();
+            }).get();
+         selectedStores = $('input[name="stores"]:checked').map(function() {
+            return $(this).val();
+            }).get();
+         selectedCategoryValues = $('input[name="category"]:checked').map(function() {
+        return $(this).val();
+        }).get(); 
+        window.location.href = `<%= adminbaseurl%>products/addedit/${id}?brandIds=${selectedBrands}&storeIds=${selectedStores}&categoryIds=${selectedCategoryValues}`
+    }
+
+    function searchStore() {
+        selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const searchStore = $('input[name="searchStore"]').map(function() {
+        return $(this).val();
+        }).get();
+         selectedCategoryValues = $('input[name="category"]:checked').map(function() {
+        return $(this).val();
+        }).get(); 
+        window.location.href = `<%= adminbaseurl%>products?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}&storeSearchText=${searchStore}&categoryIds=${selectedCategoryValues}`
+        
+    };
+
+    function searchCategory() {
+        selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const searchCategory = $('input[name="searchCategory"]').map(function() {
+        return $(this).val();
+        }).get();
+         selectedCategoryValues = $('input[name="category"]:checked').map(function() {
+        return $(this).val();
+        }).get(); 
+        window.location.href = `<%= adminbaseurl%>products?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}&categorySearchText=${searchCategory}&categoryIds=${selectedCategoryValues}`
+        
+    };
+    
+</script>
+
+<script>
+    document.getElementById('searchProductList').addEventListener('keyup', function(event) {
+        if (event.key === 'Enter') {
+            applySearch();
+        }
+    });
+
+    function applySearch(){
+        let searchValue = $('#searchProductList').val();
+        let url = `<%= adminbaseurl%>products?brandIds=<%=selectedBrand %>&storeIds=<%=selectedStore %>&search=${searchValue}`;
+        window.location.href = url;
+    }
+</script>

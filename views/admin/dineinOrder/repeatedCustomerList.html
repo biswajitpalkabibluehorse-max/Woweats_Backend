@@ -1,0 +1,637 @@
+<%- include("../partials/headerlinks.html") %>
+<%- include("../partials/header.html") %>
+<%- include("../partials/sidebar.html") %>
+
+<!-- External Styles -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Custom Styles -->
+<style>
+    .revenue_btn button { background-color: #eaf1fe; color: #3577f1; }
+    .pagination_sec { display: flex; flex-wrap: wrap; align-items: center; padding: 40px 20px; }
+    .pagination_sec .table_info { margin-right: auto; font-size: 15px; }
+    .pagination_sec ul { padding-left: 0; }
+    .pagination_sec ul li { display: inline-block; margin: 0 3px; }
+    .pagination_sec ul li a {
+        display: block; padding: 0 11px; line-height: 30px;
+        font-size: 14px; text-transform: uppercase; border-radius: 30px;
+        color: #607188; transition: 0.4s; font-weight: 500;
+    }
+    .pagination_sec ul li a:hover { background: #e8f0fe; }
+    .pagination_sec ul li a.active {
+        background: #42a4f4; color: #fff; box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.4);
+    }
+    .pagination_sec ul li a.disable { background: none; color: #c3ccd9; cursor: default; }
+    a.disabled { pointer-events: none; opacity: 0.5; }
+    #resultSection { margin-top: 20px; }
+</style>
+
+<!-- Flash Messages -->
+<% if (messages != '') { %>
+<div class="alert alert-secondary alert-dismissible fade show" role="alert">
+    <strong>Success</strong> - <%= messages %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<% } %>
+<% if (errors != '') { %>
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>Error</strong> - <%= errors %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<% } %>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <!-- Page Title & Breadcrumb -->
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0">REPORT LIST</h4>
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Report list</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Filter Form -->
+            <div class="card">
+                <div class="card-body border border-dashed">
+                    <div class="row g-3 mb-3">
+                        <div class="col-xxl-2 col-sm-6">
+                            <label class="form-label">Type <span class="text-danger">*</span></label>
+                            <select class="form-select" id="type" required>
+                                <option class="disabled" value="">Select Type</option>
+                                <option value="RepeatCustomer">Repeat Customer</option>
+                                <option value="RepeatSale">Repeat Sale</option>
+                                <option value="CustomerReg">Customer Registration</option>
+                                <option value="Orders">Orders List</option>
+                                <option value="DITA">DITA Orders</option>
+                                <option value="Delivery">Delivery Orders</option>
+                                <option value="storeWiseOrders">Store Wise Orders</option>
+                            </select>
+                        </div>
+                        <div class="col-xxl-2 col-sm-6">
+                            <label class="form-label">From Date</label>
+                            <input type="text" class="form-control" id="fromDate" placeholder="From Date" readonly>
+                        </div>
+                        <div class="col-xxl-2 col-sm-6">
+                            <label class="form-label">To Date</label>
+                            <input type="text" class="form-control" id="toDate" placeholder="To Date" readonly>
+                        </div>
+                        <div class="col-auto align-self-end">
+                            <button type="button" id="submitFilter" class="btn btn-primary">Search</button>
+                        </div>
+                        <div class="col-auto align-self-end">
+                            <button type="button" id="clearFilter" class="btn btn-light">Clear</button>
+                        </div>
+                        <div class="col-xxl-4 col-sm-2" style="margin-top: auto;">
+                            <a class="btn btn-success add-btn" onclick="csvExport()">
+                                <i class="ri-add-line align-bottom me-1"></i> Export
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Result Section -->
+                    <div id="resultSection">
+                        <p>Filter and click search to view repeated customer orders.</p>
+                    </div>
+                    <div class="row" id="countsSection" style="margin-top: 20px;"></div>
+                    <div id="filterMessage" class="mt-2"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include("../partials/footerlinks.html") %>
+<%- include("../partials/footer.html") %>
+
+<!-- External JS -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<!-- Custom JS -->
+<script>
+$(document).ready(function () {
+    flatpickr("#fromDate");
+    flatpickr("#toDate");
+    $("#type").select2();
+
+    $("#submitFilter").click(handleSearch);
+    $("#clearFilter").click(clearFilters);
+});
+
+function handleSearch() {
+    const fromDate = $("#fromDate").val();
+    const toDate = $("#toDate").val();
+    const type = $("#type").val();
+
+    // clear previous message
+    $("#filterMessage").html("");
+
+    if (!type) {
+        showMessage("Please select a type.");
+        return;
+    }
+    if (!fromDate || !toDate) {
+        showMessage("Please select both dates.");
+        return;
+    }
+    if (new Date(fromDate) > new Date(toDate)) {
+        showMessage("From Date cannot be after To Date.");
+        return;
+    }
+
+    $("#submitFilter").prop("disabled", true);
+
+    $("#resultSection").html(`
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2">Loading data...</p>
+        </div>
+    `);
+
+    const { backendType, showRepeatedCustomers, showOrdersList } = mapTypeFlags(type);
+
+    $.ajax({
+        url: "<%= adminbaseurl %>repeatedCustomer/list/1",
+        type: "GET",
+        data: { fromDate, toDate, type: backendType },
+        dataType: "json",
+        success: function (response) {
+            renderResults(response, type);
+            $("#submitFilter").prop("disabled", false);
+        },
+        error: function () {
+            $("#resultSection").html('<p class="text-danger">Failed to fetch data. Please try again.</p>');
+            $("#submitFilter").prop("disabled", false);
+        }
+    });
+}
+
+function showMessage(message) {
+    $("#filterMessage").html(`
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `);
+}
+
+function mapTypeFlags(type) {
+    let backendType = null;
+    if (type === "DITA" || type === "Delivery") backendType = type;
+    return { backendType };
+}
+
+function renderResults(response, type) {
+    let html = "";
+    let countsHtml = "";
+
+    $("#countsSection").html("");
+
+    if (type === "RepeatCustomer" || type === "RepeatSale") {
+        if (!response.customers || response.customers.length === 0) {
+            html += "<p>No repeated customers found for the selected range.</p>";
+        } else {            
+            if (type === "RepeatCustomer") {
+                html +=`<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Repeated Customers</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.repeatedCustomerCount}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-user-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;
+            } else if (type === "RepeatSale") {
+                html +=`<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Repeated Sales</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ₹${response.formattedTotal}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-safe-2-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;
+            }           
+
+           response.customers.forEach(cust => {
+            html += `<div class="card mb-4">
+                <div class="card-body">
+                    <h5><strong>Customer Name:</strong> ${cust.customerName}</h5>
+                    <h6><strong>Mobile No.:</strong> ${cust.customerMobile}</h6>
+
+                    <table class="table table-bordered table-hover mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order No</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                                <th>Store Name</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+            cust.orders.forEach(order => {
+                html += `<tr>
+                    <td>${order.orderNo}</td>
+                    <td>${order.orderType}</td>
+                    <td>${order.orderStatus}</td>
+                    <td>₹${order.amountPaid}</td>
+                    <td>${order.storeName}</td>
+                    <td>${formatDate(order.createdAt)}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table></div></div>`;
+        });
+        }
+    }
+    if (type === "CustomerReg") {
+        if (!response.customerList || response.customerList.length === 0) {
+            html = "<p>No customer registrations found for the selected range.</p>";
+        } else {
+            html += `<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Customer Registrations</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.customersCount || 0}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-account-box-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;
+
+            html += `
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Customer Name</th>
+                            <th>Mobile Number</th>
+                            <th>Full Address</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Pin Code</th>
+                            <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            response.customerList.forEach(cust => {
+                html += `
+                <tr>
+                    <td>${cust.name || ''}</td>
+                    <td>${cust.mobile || ''}</td>
+                    <td>${cust.fullAddress || ''}</td>
+                    <td>${cust.latitude || ''}</td>
+                    <td>${cust.longitude || ''}</td>
+                    <td>${cust.city || ''}</td>
+                    <td>${cust.state || ''}</td>
+                    <td>${cust.pinCode || ''}</td>
+                    <td>${formatDate(cust.createdAt)}</td>
+                </tr>`;
+            });
+            html += "</tbody></table>";
+        }
+    }
+
+    if (type === "Orders") {
+        if (!response.listData || response.listData.length === 0) {
+            html = "<p>No customer registrations found for the selected range.</p>";
+        } else {
+            html += `<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Revenue</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.totalOrderAmount || 0}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-safe-2-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;
+
+            html += `
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order No</th>
+                        <th>Store Code</th>
+                        <th>Store Name</th>
+                        <th>Order Status</th>
+                        <th>Amount Paid</th>
+                        <th>Customer Name</th>
+                        <th>Customer Mobile</th>
+                        <th>Order Type</th>
+                        <th>Order Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            response.listData.forEach(ord => {
+                html += `
+                <tr>
+                    <td>${ ord.orderNo }</td>
+                    <td>${ ord.storeCode }</td>
+                    <td>${ ord.storeName }</td>                                                        
+                    <td>${ ord.orderStatus }</td>                                                        
+                    <td>${ ord.amountPaid }</td>                                                        
+                    <td>${ ord.customerName }</td>
+                    <td>${ ord.customerMobile }</td>
+                    <td>${ ord.orderType }</td>
+                    <td>${formatDate(ord.createdAt)}</td>
+                </tr>`;
+            });
+            html += "</tbody></table>";
+        }
+    }
+            
+    if (type === "DITA" || type === "Delivery") {
+        if (!response.orders || response.orders.length === 0) {
+            html += "<p>No orders found for the selected range and type.</p>";
+        } else {
+            if (type === "DITA") {
+                html +=`<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total DITA Orders</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.dineinOrderCount}</h4>
+                            <a href="#" class="text-decoration-underline">View</a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-shopping-bag-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;               
+            } else if (type === "Delivery") {
+                html +=`<div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Delivery Orders</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.deliveryOrderCount}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-shopping-bag-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`;
+            }           
+            
+            html += `<table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Order No</th>
+                        <th>Customer Name</th>
+                        <th>Mobile</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                        <th>Store</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            response.orders.forEach(order => {
+                html += `<tr>
+                    <td>${order.orderNo}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.customerMobile}</td>
+                    <td>${order.orderType}</td>
+                    <td>${order.orderStatus}</td>
+                    <td>₹${order.amountPaid}</td>
+                    <td>${order["store.storeName"] || order.storeName || ''}</td>
+                    <td>${formatDate(order.createdAt)}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table>`;
+        }
+    }
+    if (type === "storeWiseOrders") {
+        if (!response.storeOrderStats || response.storeOrderStats.length === 0) {
+            html = "<p>No store-wise orders found for the selected range.</p>";
+        } else {
+            html += `<div class="row">
+            <div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Store Wise Orders</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.totalOrderCount}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-store-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total DITA Orders</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.totalDitaCount}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-store-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-xl-3 col-md-4">
+                    <div class="card card-animate">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 overflow-hidden">
+                            <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Delivery Orders</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                            <h5 class="text-danger fs-14 mb-0"></h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-end justify-content-between mt-4">
+                            <div>
+                            <h4 class="fs-22 fw-semibold ff-secondary mb-4"> ${response.totalDeliveryCount}</h4>
+                            <a href="#" class="text-decoration-underline"></a>
+                            </div>
+                            <div class="avatar-sm flex-shrink-0">
+                            <span class="avatar-title bg-info-subtle rounded fs-3">
+                                <i class="ri-store-fill"></i>
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    </div>`;
+
+            html += `<table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Store Code</th>
+                        <th>Delivery Orders</th>
+                        <th>DITA Orders</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            response.storeOrderStats.forEach(store => {
+                html += `<tr>
+                    <td>${store.storeCode}</td>
+                    <td>${store.deliveryCount}</td>
+                    <td>${store.ditaCount}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table>`;
+        }
+    }
+
+    $("#countsSection").html(countsHtml);
+    $("#resultSection").html(html);
+}
+
+function formatDate(dateString) {
+    return new Date(dateString).toLocaleString("en-IN", {
+        year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+}
+
+function clearFilters() {
+    $("#type").val("").trigger("change");
+    $("#fromDate, #toDate").val("");
+    $("#resultSection").html('<p>Filter and click search to view repeated customer orders.</p>');
+    $("#countsSection").html("");
+}
+
+function csvExport() {
+  const type = $('#type').val();
+  const fromDate = $('#fromDate').val();
+  const toDate = $('#toDate').val();
+  const url = `<%= adminbaseurl %>repeatedCustomer/downloadCsv?type=${type}&fromDate=${fromDate}&toDate=${toDate}`;
+  window.location.href = url;
+}
+</script>
+

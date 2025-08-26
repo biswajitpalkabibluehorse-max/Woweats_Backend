@@ -1,0 +1,186 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+  </style>
+  
+  <style>
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+  .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+  .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+  .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+  .pagination_sec ul li a:hover{ background:#e8f0fe;}
+  .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+  .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+  .pagination_sec ul{
+     padding-left: 0rem;
+  }
+  </style>
+  
+  <%- include("../partials/headerlinks.html") %>
+  <%- include ../partials/header.html %>
+  <%- include ../partials/sidebar.html %>
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+  
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">THIRD PARTY INTEGRATION</h4>
+  
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Integration List</li>
+                                </ol>
+                            </div>
+  
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card" id="orderList">
+                            <div class="card-header  border-0">
+                            </div>
+                            <div class="card-body pt-0">
+                                <div>
+                                    <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                    </ul>
+  
+                                    <div class="table-responsive table-card mb-1">
+                                        <table class="table table-nowrap align-middle" id="orderTable">
+                                            <thead class="text-muted table-light">
+                                                <tr class="text-uppercase">
+                                                    <th scope="col" style="width: 25px;">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                        </div>
+                                                    </th>
+                                                    <th class="sort" data-sort="id">Sl No</th>
+                                                    <th class="sort" data-sort="title">Integration Partner</th>
+                                                    <th class="sort" data-sort="status">Active</th>
+                                                </tr>
+                                            </thead>
+                                           <tbody>
+                                            <% var i= 1;
+                                            arrData.forEach(function(val) { %>
+                                            <tr>
+                                                <th scope="row">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                    </div>
+                                                </th>
+                                                <td class="id"><a class="fw-medium link-primary "><%= i %></a></td>
+                                                <td class="name"><%= val.title %> </td>
+                                                <td class="status">
+                                                    <%if(val.status=='Active ' || val.status=='Active') {%> 
+                                                        <div class="form-check form-switch form-switch-lg" dir="ltr">
+                                                            <input type="checkbox" class="form-check-input" onchange="statusChange('<%= val.id %>')" id="customSwitchsizelg_<%= val.id %>" checked="">
+                                                        </div>
+                                                    <% } else {%> 
+                                                        <div class="form-check form-switch form-switch-lg" dir="ltr">
+                                                            <input type="checkbox" class="form-check-input" onchange="statusChange('<%= val.id %>')" id="customSwitchsizelg_<%= val.id %>">
+                                                        </div>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                            <% i++; }) %>
+                                           </tbody>
+                                        </table>
+                                      <!--end modal -->
+                                    </div>
+                                    <!--====================================== Pagination Start ======================================-->
+                                    <% if (listCount > 0) { %>
+                                        <div class="pagination_sec">
+                                        <div class="table_info">
+                                            Showing
+                                            <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                            <%= listCount %>
+                                            <% } else { %>
+                                            <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                            <% } %>
+                                            of <%= listCount %> entries
+                                        </div>
+                                        <% if (currentPage > 1) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>integration/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %>" value="">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        <% for (var i = 1; i <= pageCount; i++) { %>
+                                            <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                            <ul>
+                                                <% if (currentPage == i) { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>integration/list/<%= i %>?pagesize=<%= pageSize %>" class="active"><%= i %></a>
+                                                </li>
+                                                <% } else { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>integration/list/<%= i %>?pagesize=<%= pageSize %>" class=""><%= i %></a>
+                                                </li>
+                                                <% } %>
+                                            </ul>
+                                            <% } %>
+                                        <% } %>
+                                        <% if (currentPage < pageCount) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>integration/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %>" >Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        </div>
+                                    <% } %>
+                               <!--====================================== Pagination End ======================================-->
+                            </div>
+                        </div>
+                    </div>
+  
+                </div>
+                    <!--end col-->
+            </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+        </div>
+            <!-- container-fluid -->
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function statusChange(id){
+      let isChecked = $('#customSwitchsizelg_'+id).is(":checked");
+      let currentData = isChecked==true ? 'Active' : 'Inactive';
+      $.ajax({ 
+        url: "<%= adminbaseurl %>integration/statusChange/"+id+'/'+currentData,
+        type:'GET',        
+        success:function(response){
+          console.log(response)
+        }, error: function (e) {
+          console.log("ERROR : ", e);
+        }            
+      });
+    }
+</script>
+  

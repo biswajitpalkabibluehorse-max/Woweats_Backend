@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"
+        integrity="sha384-Gr6Lu2Ajx28mzwyVR8CFkULdCU7kMlZ9UthllibdOSo6qAiN+yXNHqtgdTvFXMT4"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        #Main_section {
+            background-color: #f6f6f6;
+        }
+
+        .warp_div {
+            width: 25%;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .warp_div p {
+            text-align: center;
+        }
+
+        .process_div {
+            background-color: #22222e;
+            padding: 5px;
+            color: white;
+        }
+
+        .process_div p {
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .upi_warp ul {
+            padding-left: unset !important;
+            display: grid;
+            grid-template-columns: repeat(5, 2fr);
+            text-align: center;
+            gap: 10px;
+        }
+
+        .upi_warp ul li {
+            list-style: none;
+            display: contents;
+        }
+
+        .upi_warp ul li a img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .upi_warp ul li a {
+            display: inline-block;
+            /* border: 1px solid grey; */
+            box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+        }
+
+        .otp-countdown {
+            display: inline-block;
+            margin: 0 auto;
+            padding: 8px 30px;
+            border-radius: 50px;
+            color: #000000;
+        }
+
+        .text_c {
+            text-align: center;
+            position: relative;
+        }
+
+        .text_c i {
+            position: absolute;
+            left: 33%;
+        }
+
+        .reming {
+            text-align: center;
+            font-size: 16px;
+            margin: unset;
+        }
+
+        .main_rem {
+            border-top: 1px solid #d7d7d7;
+            border-bottom: 1px solid #d7d7d7;
+            padding: 6px;
+            margin-top: 25px;
+        }
+
+        .qr_section a img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .qr_section {
+            margin-top: 20px;
+        }
+
+        #progressBar {
+            width: 90%;
+            margin: 10px auto;
+            height: 22px;
+            background-color: #B8C3C3;
+        }
+
+        #progressBar div {
+            height: 100%;
+            text-align: center;
+            width: 0;
+            background-color: #4B5863;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="Main_section">
+        <div class="process_div">
+            <p>Processing Payment</p>
+        </div>
+        <div class="warp_div">
+            <p>Please Wait While Your patment is Being Processed</p>
+            <input type="hidden" name="orderId" id="orderId" value="<%=orderId %>" />
+
+            <div id="progressBar">
+                <div class="bar"></div>
+            </div>
+            <p>Scan The Qr Code form One Of the below-mentioned suported UPI apps. Pay before it time out!</p>
+
+            <div class="upi_warp">
+                <ul>
+                    <li><a href="#"><img src="<%= baseurl+ 'admin/phonepay.png' %>" alt=""></a></li>
+                    <li><a href="#"><img src="https://cdn.iconscout.com/icon/free/png-256/free-paytm-226448.png?f=webp"
+                                alt=""></a></li>
+                    <li><a href="#"><img src="https://cdn.iconscout.com/icon/free/png-256/free-bhim-3-69845.png"
+                                alt=""></a></li>
+                    <li><a href="#"><img src="<%= baseurl+ 'admin/amazon.png' %>" alt=""></a></li>
+                    <li><a href=""><img src="<%= baseurl+ 'admin/gpay.png' %>" alt=""></a></li>
+                </ul>
+            </div>
+            <div class="main_rem">
+                <h6 class="reming">Time Remaining</h6>
+                <div class="time_reming">
+                    <div class="text_c">
+                        <i class="fa fa-clock-o" aria-hidden="true"></i>
+                        <p><span id='timer'></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="qr_section">
+                <a href="#"><img src="<%= baseurl+ 'admin/qrCode/'+ fileName %>" alt=""></a>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    // ANIMATE PROGRESS BAR FILL
+    $(".meter > span").each(function () {
+        $(this)
+            .data("origWidth", $(this).width())
+            .width(0)
+            .animate({
+                width: $(this).data("origWidth")
+            }, 1200);
+    });
+</script>
+
+<script>
+    function progress(timeleft, timetotal, $element) {
+        var progressBarWidth = timeleft * $element.width() / timetotal;
+        $element.find('div.bar').animate({ width: progressBarWidth }, timeleft == timetotal ? 0 : 1000, "linear");
+        if (timeleft > 0) {
+            setTimeout(function () {
+                progress(timeleft - 1, timetotal, $element);
+            }, 1000);
+        }
+
+        var date = new Date(null);
+        date.setSeconds(timeleft);
+        var timeString = date.toISOString().substr(11, 8);
+        var newtimeleft = timeString;
+
+        $('#timer').text(newtimeleft);
+    };
+
+    progress(300, 300, $('#progressBar'));
+
+</script>
+
+<script>
+    const socket = io('https://staging.wowmomo.com:3311');
+    socket.addEventListener('qrResponse', (event) => {
+        let orderId = document.getElementById('orderId').value;
+        window.location.href = event.url;
+    });
+</script>
+
+</html>

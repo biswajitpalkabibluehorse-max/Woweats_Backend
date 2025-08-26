@@ -1,0 +1,729 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .img_round{
+        max-width: 100%;
+        height: 64px;
+    }
+    /* .products_box{
+        white-space: pre-line;
+    } */
+    .allbtn{
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    justify-content: end;
+    }
+    .store_address{
+    height: 45px !important;
+    width: 45px !important;
+    }
+    .st_name{
+        align-items: center !important;
+        display: flex !important;
+    }
+     .st_name .storeN{
+        margin-bottom: 0;
+    }
+    .store_address a img{
+        height: 45px;
+        border-radius: 4px;
+        width: 45px;
+    }
+    .map_icon{
+        margin-bottom: 35px;
+    }
+    .map_icon::before{
+        font-size: 32px;
+        color: #1186ad !important;
+    }
+    .location_text_box{
+        gap: 12px;
+        align-items:center;
+    }
+    .status_gap h6{
+      line-height: 20px;
+    }
+    .location_text_box .flex-shrink-0{
+        margin-top: 20px;
+    }
+    @media(max-width:1400px){
+        .map_icon{
+            margin-bottom: 65px;
+        } 
+    }
+    
+</style>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">ORDER DETAILS</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>productorders/list/1">Orders List</a></li>
+                                    <li class="breadcrumb-item active">Order Details</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-xl-9">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex align-items-center">
+                                    <h5 class="card-title flex-grow-1 mb-0">Order #<%= arrData.orderNo %></h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive table-card">
+                                    <table class="table table-nowrap align-middle table-borderless mb-0">
+                                        <thead class="table-light text-muted">
+                                            <tr>
+                                                <th scope="col">Product Details</th>
+                                                <th scope="col">Brand Name</th>
+                                                <th scope="col">Item Price</th>
+                                                <th scope="col">Quantity</th>
+                                                <th scope="col" class="text-end">Total Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% var i=1; productsArr.forEach(function(val) { %>
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex">
+                                                            <div class="flex-shrink-0 avatar-md bg-light rounded p-1">
+                                                                <% if(val.productImageDetails !='' && val.productImageDetails != null){%>
+                                                                    <a href="<%= val.productImageDetails %>"><img src="<%= val.productImageDetails %>" alt="<%= val.productImageDetails %>" class="img_round d-block" ></a>
+                                                                <% }else{ %>
+                                                                    <a href="<%= baseurl+ 'admin/products/no_image.jpg' %>"><img src="<%= baseurl+ 'admin/products/no_image.jpg' %>" class="img_round d-block" ></a>
+                                                                <% } %>
+                                                            </div>
+                                                            <div class="flex-grow-1 ms-3">
+                                                                <h5 class="fs-15">
+                                                                    <a class="link-primary products_box">
+                                                                        <% 
+                                                                            var words = val.name.split(" "); 
+                                                                            for (var i = 0; i < Math.min(words.length, 5); i++) { 
+                                                                                %>
+                                                                                <%= words[i] %><br>
+                                                                        <% } %>
+                                                                    </a>
+                                                                </h5>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td><%= val.brandName %></td>
+                                                    <td>₹<%= val.price %></td>
+                                                    <td style="text-align: center;"><%= val.qty %></td>
+                                                    <td style="text-align: right;" >₹ <%= (val.price * val.qty) %></td>
+                                                </tr>
+                                            <% i++; }) %>
+                                                <tr class="border-top border-top-dashed">
+                                                    <td colspan="3"></td>
+                                                    <td colspan="2" class="fw-medium p-0">
+                                                        <table class="table table-borderless mb-0">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Sub Total :</td>
+                                                                    <td class="text-end"><%= arrData.total %></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Shipping Charge :</td>
+                                                                    <td class="text-end"><%= arrData.shippingAmount == null ? 0 : arrData.shippingAmount%></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Estimated Tax :</td>
+                                                                    <td class="text-end"><%= arrData.tax == null ? 0 : arrData.tax%></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Packaging Charges :</td>
+                                                                    <td class="text-end"><%= arrData.charge == null ? 0 : arrData.charge%></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Discount <span class="text-muted">(<%= arrData.couponCode %>)</span> :</td>
+                                                                    <td class="text-end">-<%= arrData.couponAmount == null ? 0 : arrData.couponAmount%></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Wallet Payment <span class="text-muted"></span> :</td>
+                                                                    <td class="text-end">-<%= mloyalApplyPoints%></td>
+                                                                </tr>
+                                                                <tr class="border-top border-top-dashed">
+                                                                    <th scope="row">Total :</th>
+                                                                    <th class="text-end"><%= arrData.grandTotal%></th>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-sm-flex align-items-center">
+                                    <h5 class="card-title flex-grow-1 mb-0">Order Status</h5>
+                                    <div class="flex-shrink-0 mt-2 mt-sm-0">
+                                        <% if(arrData.orderType == 'Delivery' && arrData.paymentStatus == 'Done' && arrData.orderStatus !='Order Delivered' && arrData.orderStatus != 'Cancelled') {%>
+                                        <a class="btn btn-soft-info material-shadow-none btn-sm mt-2 mt-sm-0" href="#showOrderModal" data-bs-toggle="modal" data-order-id="<%= productsArr.id %>" id="rider-push-btn">
+                                            <i class="ri-telegram-line"></i> Rider Push
+                                        </a>
+                                        <%}%>
+                                        <% if(arrData.orderStatus != 'dispatched' && arrData.orderStatus != 'completed' && arrData.orderStatus !='Order Delivered') {%>
+                                        <a class="btn btn-soft-danger material-shadow-none btn-sm mt-2 mt-sm-0" href="#showModal" data-bs-toggle="modal" id="cancel-order-btn">
+                                            <i class="mdi mdi-archive-remove-outline align-middle me-1"></i> Cancel Order
+                                        </a>
+                                        <%}%>
+                                    </div>
+                                </div>
+                            </div>
+                        <div class="card-body">
+                            <div class="profile-timeline">
+                                <div class="accordion accordion-flush" id="accordionFlushExample">
+                                    <% deliveryStatusArr.forEach(function(order, index) { %>
+                                    <div class="accordion-item border-0">
+                                        <div class="accordion-header" id="heading<%= index %>">
+                                            <a class="accordion-button p-2 shadow-none" data-bs-toggle="collapse" href="#collapse<%= index %>" aria-expanded="true" aria-controls="collapse<%= index %>">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0 avatar-xs">
+                                                        <div class="avatar-title bg-success rounded-circle material-shadow">
+                                                            <i class="ri-shopping-basket-fill"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-3">
+                                                        <h6 class="fs-15 mb-0 fw-semibold">
+                                                            <%= order.status %> - <span class="fw-normal"><%= moment(order.date).format('MMMM D, YYYY, h:mm A') %></span>
+                                                        </h6>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div id="collapse<%= index %>" class="accordion-collapse collapse show" aria-labelledby="heading<%= index %>" data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body ms-2 ps-5 pt-0 status_gap">
+                                                <% if (Array.isArray(order.deliveryStatus) && order.deliveryStatus.length > 0) { %>
+                                                    <% order.deliveryStatus.forEach(function(status) { %>
+                                                        <h6><%= status.currentStatus %> - <span class="fw-normal"><%= moment(status.updatedAt).format('MMMM D, YYYY, h:mm A') %></span></h6>
+                                                        <% if (status.runnerName && status.runnerPhoneNumber) { %>
+                                                            <p class="text-muted">Rider Name - <%= status.runnerName %> (<%= status.runnerPhoneNumber %>)</p>
+                                                        <% } %>                                                        
+                                                    <% }); %>
+                                                <% } else if (order.deliveryStatus && order.deliveryStatus.currentStatus) { %>
+                                                    <h6><%= order.deliveryStatus.currentStatus %> - <span class="fw-normal"><%= moment(order.deliveryStatus.updatedAt).format('MMMM D, YYYY, h:mm A') %></span></h6>
+                                                    <% if (order.deliveryStatus.runnerName && order.deliveryStatus.runnerPhoneNumber) { %>
+                                                        <p class="text-muted">Rider Name - <%= order.deliveryStatus.runnerName %> (<%= order.deliveryStatus.runnerPhoneNumber %>)</p>
+                                                    <% } %>                                                    
+                                                <% } else { %>
+                                                    <p class="text-muted"></p>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }); %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        
+                        <div class="text-end mb-3 allbtn">
+                            <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                            <% if(arrData && arrData.paymentStatus=='Pending' ) {%>
+                                <form action="<%= adminbaseurl %>/productorders/updatePaymentStatus" method="POST" style="margin: unset;">
+                                    <input type="hidden" class="form-control" id="updateId" name="updateId" value="<%= arrData.id %>">
+                                    <button type="submit" class="btn btn-success w-sm">Process Order</button>
+                                </form> 
+                            <%}%>
+                        </div>
+                        <!--end card-->
+                    </div>
+                    <!--end col-->
+                    <div class="col-xl-3">
+                        <div class="card">
+                            
+                            <div class="card-header">
+                                <div class="d-flex">
+                                    <i class="ri-user-3-fill align-middle me-1 text-muted"></i>
+                                    <h5 class="card-title flex-grow-1 mb-0">Customer Details</h5>
+                                    <div class="flex-shrink-0">
+                                        <a href="<%= adminbaseurl%>customer/customerDetails/<%= arrData.customerId %>" class="link-secondary">View Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0 vstack gap-3">
+                                    <li>
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <% if(customerImage !='' && customerImage != null){%>
+                                                <img src="<%= baseurl+ 'admin/customers/'+ customerImage %>" alt="" class="avatar-sm rounded">
+                                                <% }else{ %>
+                                                <img src="<%= baseurl+ 'admin/customers/user.png' %>" alt="" class="avatar-sm rounded">
+                                                <% } %>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                <h6 class="fs-14 mb-1"><%= arrData.customerName %></h6>
+                                                <p class="text-muted mb-0">Customer</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li><i class="ri-phone-line me-2 align-middle text-muted fs-16"></i><%= arrData.customerMobile %></li>
+                                    <% if(arrData.customerEmail !='' && arrData.customerEmail != null){%>
+                                    <li><i class="ri-mail-line me-2 align-middle text-muted fs-16"></i><%= arrData.customerEmail %></li> 
+                                    <% }else{ %> 
+                                        <li>
+
+                                        </li>
+                                    <% } %>                                  
+                                </ul>
+                            </div>
+                        </div>
+                        <!--end card-->
+                        <% if(arrData.orderType == 'Delivery'){%>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex">
+                                    <i class="ri-map-pin-line align-middle me-1 text-muted"></i>
+                                    <h5 class="card-title flex-grow-1 mb-0">Delivery Address</h5>
+                                    <div class="flex-shrink-0">
+                                        <a href="#" class="text-primary d-inline-block edit-address" data-id="<%= arrData.id %>">
+                                            <i class=" ri-edit-2-fill">Edit</i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">Address:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.shippingAddress %></h6>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">City:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.shippingCity %></h6>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">State:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.shippingState %></h6>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">Pin:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.shippingPin %></h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% }else{ %>
+                            <div>
+
+                            </div>
+                        <% } %>
+                        <!--end card-->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex">
+                                    <h5 class="card-title flex-grow-1 mb-0"><i class="ri-store-3-fill align-middle me-1 text-muted"></i>Store Details</h5>
+                                    <div class="flex-shrink-0">
+                                        <a href="<%= adminbaseurl%>store/view/<%= arrData.storeId %>" class="link-secondary">View Store</a>
+                                    </div>
+                                </div>                                
+                            </div>
+                            
+                            <div class="card-body">
+                                <!-- Store Image and Name -->
+                                <div class="d-flex mb-2">
+                                    <div class="flex-shrink-0 avatar-md bg-light rounded store_address">
+                                        <% if(storeImages !='' && storeImages != null){%>
+                                            <a href="<%= baseurl + 'admin/stores/' + arrData.store.logo%>"><img src="<%= baseurl + 'admin/stores/' + arrData.store.logo%>" alt="<%= baseurl + 'admin/stores/' + arrData.store.logo%>" class="product_img" height="50px" ></a>
+                                        <% }else{ %>
+                                            <a href="<%= baseurl+ 'admin/stores/no_image.jpg' %>"><img src="<%= baseurl + 'admin/stores/no_image.jpg' %>" class="product_img" height="50px" width="50px" ></a>
+                                        <% } %>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2 st_name">
+                                        <h5 class="fs-15 storeN">
+                                            <a class="link-primary products_box">
+                                                <%= arrData.store.storeName %> (<%= arrData.store.storeCode %>)
+                                            </a>
+                                        </h5>
+                                    </div>
+                                </div>
+                        
+                                <!-- Brand Image and Name -->
+                                <div class="d-flex mb-2">
+                                    <div class="flex-shrink-0 avatar-md bg-light rounded store_address">                                        
+                                        <% if(brandImage !='' && brandImage != null){%>
+                                            <a href="<%=brandImage%>"><img src="<%=brandImage%>" alt="<%= brandImage %>" class="product_img" height="50px" ></a>
+                                        <% }else{ %>
+                                            <a href="<%= baseurl+ 'admin/client/no_image.jpg' %>"><img src="<%= baseurl + 'admin/client/no_image.jpg' %>" class="product_img" height="50px" width="50px" ></a>
+                                        <% } %>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2 st_name">
+                                        <h5 class="fs-15 storeN">
+                                            <a class="link-primary products_box">
+                                                <%= arrData.store.client.name %>
+                                            </a>
+                                        </h5>
+                                    </div>
+                                </div>
+                        
+                                <!-- Store Address -->
+                                <div class="d-flex mb-2 location_text_box">
+                                    <div class="flex-shrink-0">
+                                        <p class="ri-map-pin-fill text-muted map_icon"></p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.store.address %></h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="ri-secure-payment-line align-bottom me-1 text-muted"></i> Payment Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">Payment Status:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.paymentStatus %></h6>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">Payment Method:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0"><%= arrData.paymentMethod %></h6>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <p class="text-muted mb-0">Total Amount:</p>
+                                    </div>
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0">₹<%= arrData.grandTotal %></h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end card-->
+                        <div class="modal fade" id="showModal" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header bg-light p-3">
+                                        <h5 class="modal-title" id="exampleModalLabel">Cancel Order</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                                    </div>
+                                    <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>productorders/cancelOrder" name="model_form" novalidate>
+                                        <div class="modal-body">
+                                            <input type="hidden" id="updateId" name="updateId">
+        
+                                            <div class="mb-3">
+                                                <label for="cancleReason" class="form-label">Reason <span class="requiredField">*</span></label>
+                                                <input type="text" id="cancleReason" class="form-control" name="cancleReason" placeholder="Enter order cancel reason" required />
+                                                <div class="invalid-feedback">This field is required!</div>
+                                            </div>   
+                                        </div>   
+                                        <div class="modal-footer">
+                                            <div class="hstack gap-2 justify-content-end">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-success" id="edit-btn">Submit</button>
+                                            </div>
+                                        </div>
+        
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="showOrderModal" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header bg-light p-3">
+                                        <h5 class="modal-title" id="exampleModalLabel">Rider Push</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"
+                                          action="<%= adminbaseurl %>/productorders/pushOrderToRider" name="model_form" novalidate>
+                                        <div class="modal-body">
+                                            <input type="hidden" class="form-control" id="orderId" name="orderId" >
+                        
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="radio" name="deliveryPartnerName" value="Adloggs"
+                                                       id="deliveryPartnerNameAdloggs" />
+                                                <label class="form-check-label" for="deliveryPartnerNameAdloggs">
+                                                    Adloggs
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="radio" name="deliveryPartnerName" value="Pidge"
+                                                       id="deliveryPartnerNamePidge" />
+                                                <label class="form-check-label" for="deliveryPartnerNamePidge">
+                                                    Pidge
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <div class="hstack gap-2 justify-content-end">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                                                    Close
+                                                </button>
+                                                <button type="submit" class="btn btn-success">
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <form id="updateAddressForm" method="POST">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="updateModalLabel">Edit Shipping Address</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <input type="hidden" id="orderId" name="orderId">
+                                            <div class="mb-3">
+                                                <label for="address" class="form-label">Address</label>
+                                                <input type="text" class="form-control" id="address" name="shippingAddress" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="city" class="form-label">City</label>
+                                                <input type="text" class="form-control" id="city" name="shippingCity" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="state" class="form-label">State</label>
+                                                <input type="text" class="form-control" id="state" name="shippingState" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="pin" class="form-label">PIN</label>
+                                                <input type="text" class="form-control" id="pin" name="shippingPin" required>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-primary">Update</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end col-->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+                
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footer.html %>
+            <script type="text/javascript">
+                function preView() {
+                var fileInput = document.getElementById('image');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+            
+            <script type="text/javascript">
+                function preView2() {
+                    var fileInput = document.getElementById('coverImage');
+                    var filePath = fileInput.value;
+                    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                    if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                    } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function () {
+                        var output = document.getElementById('preview2');
+                        output.src = reader.result;
+                        };
+                        reader.readAsDataURL(event.target.files[0]);
+                        $("#icon-error").remove();
+                    };
+                    }
+                }
+            </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const updateStatusBtn = document.getElementById('updateStatusBtn');
+
+    updateStatusBtn.addEventListener('click', async function(event) {
+        event.preventDefault(); // Prevent the default form submission
+        try {
+            const response = await post('/productorders/updatePaymentStatus', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ /* Add any required data here */ })
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                // Handle successful response, if needed
+                console.log(result);
+            } else {
+                // Handle error response
+                console.error('Error:', response.statusText);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+        // Open modal and fill form
+        $(".edit-address").click(function (e) {
+            e.preventDefault();
+            const id = $(this).data("id");
+
+            if (!id) {
+                Swal.fire("Order ID missing!");
+                return;
+            }
+
+            $.ajax({
+                url: "<%= adminbaseurl %>productorders/getCustomerAddress",
+                type: "GET",
+                data: { id },
+                success: function (response) {
+                    if (!response.arrData) {
+                        Swal.fire("Customer address details missing in response!");
+                        return;
+                    }
+
+                    const data = response.arrData;
+                    $("#orderId").val(data.id);
+                    $("#address").val(data.shippingAddress);
+                    $("#city").val(data.shippingCity);
+                    $("#state").val(data.shippingState);
+                    $("#pin").val(data.shippingPin);
+
+                    const modal = new bootstrap.Modal(document.getElementById("updateModal"));
+                    modal.show();
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    Swal.fire("Failed to fetch address.");
+                }
+            });
+        });
+
+        // Handle update form submit
+        $('#updateAddressForm').on('submit', function (e) {
+            e.preventDefault();
+
+            const data = {
+                orderId: $('#orderId').val(),
+                shippingAddress: $('#address').val(),
+                shippingCity: $('#city').val(),
+                shippingState: $('#state').val(),
+                shippingPin: $('#pin').val()
+            };
+
+            $.post("<%= adminbaseurl %>productorders/updateAddress", data, function (res) {
+                if (res.success) {
+                    Swal.fire(res.message);
+                    $('#updateModal').modal('hide');
+                    location.reload();
+                } else {
+                    Swal.fire("Update failed: " + res.message);
+                }
+            }).fail(function (xhr) {
+                console.error(xhr.responseText);
+                Swal.fire("Server error occurred.");
+            });
+        });
+    });
+</script>
+

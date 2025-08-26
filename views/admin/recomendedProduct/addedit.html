@@ -1,0 +1,409 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .date_box input{
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+</style>
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">ADD Recomended Product</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>recomendedProduct/list/1">Recomended Product List</a></li>
+                                    <li class="breadcrumb-item active">Recomended product</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>recomendedProduct/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Title <span>*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter title" required>
+                                                <div class="invalid-feedback">Please Enter Recomended Product title.</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Short Description</label>
+                                                <input type="text" class="form-control" id="shortDescription" name="shortDescription" value="<%= arrData ? arrData.shortDescription : '' %>" placeholder="Enter Short Description" >
+                                                <div class="invalid-feedback">Please Enter  Recomended Product Short Description.</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Description</label>
+                                                <input type="text" class="form-control" id="description" name="description" value="<%= arrData ? arrData.description : '' %>" placeholder="Enter description" >
+                                                <div class="invalid-feedback">Please Enter  Recomended Product Description</div>
+                                            </div>
+                                            <% if (arrData) { %>
+                                            <div class="mb-3">
+                                                <label class="form-label" style="margin-right: 2%;">Food Type</label>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="checkbox" value="yes" id="vegCheckbox" name="vegOnly" <% if (arrData && arrData.vegOnly === 'yes') { %>checked<% } %>>
+                                                    <label class="form-check-label" for="vegCheckbox">Veg</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="checkbox" value="no" id="nonVegCheckbox" name="vegOnly" <% if (arrData && arrData.vegOnly === 'no') { %>checked<% } %>>
+                                                    <label class="form-check-label" for="nonVegCheckbox">Non-Veg</label>
+                                                </div>
+                                            </div>
+                                            <% } else { %>
+                                                <div class="mb-3">
+                                                    <label class="form-label" style="margin-right: 2%;">Food Type</label>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="yes" id="vegCheckbox" name="vegOnly" checked >
+                                                        <label class="form-check-label" for="vegCheckbox">Veg</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="no" id="nonVegCheckbox" name="vegOnly" >
+                                                        <label class="form-check-label" for="nonVegCheckbox">Non-Veg</label>
+                                                    </div>
+                                                </div>
+                                                <% } %>
+                                            <div class="mb-2 row">
+                                                <div class="col-md-6">
+                                                    <label for="inStock" class="form-label">Price</label>
+                                                <input type="number" class="form-control" id="price" name="price" value="<%= arrData ? arrData.price : '' %>" placeholder="Enter price" >
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="inStock" class="form-label">Special Price</label>
+                                                <input type="number" class="form-control" id="specialPrice" name="specialPrice" value="<%= arrData ? arrData.specialPrice : '' %>" placeholder="Enter Special Price" >
+                                                </div>
+                                                <div class="col-md-6 date_box">
+                                                    <label for="inStock" class="form-label">Special Price Form</label>
+                                                <input type="date" id="specialPriceFrom" name="specialPriceFrom" value="<%= arrData ? arrData.specialPriceFrom : '' %>">
+                                                </div>
+                                                <div class="col-md-6 date_box">
+                                                    <label for="inStock" class="form-label">Special Price To</label>
+                                                <input type="date" id="specialPriceTo" name="specialPriceTo" value="<%= arrData ? arrData.specialPriceTo : '' %>"  >
+                                                </div>
+                                                
+                                               
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    <!-- end card -->
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Recomended Product Gallery</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Web Image</h5>
+                                                <p class="text-muted">Add Recomended Product Web Image.</p>
+                            
+                                                <div class="dropzone">
+                                                    <div class="fallback">
+                                                        <input type="file" multiple="multiple" id="webImage" name="webImage" value="<%= arrData ? arrData.webImage : '' %>">
+                                                    </div>
+                                                    <div class="dz-message needsclick">
+                                                        <div class="mb-3">
+                                                            <i class="display-4 text-muted ri-upload-cloud-2-fill"></i>
+                                                        </div>
+                            
+                                                        <h5>Drop files here or click to upload.</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Mobile Image</h5>
+                                                <p class="text-muted">Add Recomended Product Mobile Image.</p>
+                            
+                                                <div class="dropzone">
+                                                    <div class="fallback">
+                                                        <input type="file" multiple="multiple" id="appImage" name="appImage" value="<%= arrData ? arrData.appImage : '' %>">
+                                                    </div>
+                                                    <div class="dz-message needsclick">
+                                                        <div class="mb-3">
+                                                            <i class="display-4 text-muted ri-upload-cloud-2-fill"></i>
+                                                        </div>
+                            
+                                                        <h5>Drop files here or click to upload.</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                       
+                                        <div class="card-body">
+                                            <div class="mb-2">
+                                                <label for="sequence" class="form-label">Sequence <span>*</span></label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter sequence" required>
+                                                <div class="invalid-feedback">Please Enter Sequence.</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Active'){ %>selected="selected" <% }%> value="Active">Active</option>
+                                                    <option <% if(arrData.status=='Inactive'){ %>selected="selected" <% }%> value="Inactive">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Other Information</h5>
+                                        </div>
+                                       
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="bestSellers" class="form-label">In Stock</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="inStock">
+                                                    <option value="yes">YES</option>
+                                                    <option value="no">NO</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    
+
+                                        <div class="card-body row">
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="bestSellers" class="form-check-input" name="bestSellers" value="yes" <% if(arrData.bestSellers=='yes'){ %>checked="checked"<% } %> />
+                                                        Best Sellers
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="newArrivals" class="form-check-input" name="newArrivals" value="yes" <% if(arrData.newArrivals=='yes'){ %>checked="checked"<% } %> />
+                                                        New Arrivals
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="spicey" class="form-check-input" name="spicey" value="yes" <% if(arrData.spicey=='yes'){ %>checked="checked"<% } %> />
+                                                        Spicey
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="featured" class="form-check-input" name="featured" value="yes" <% if(arrData.featured=='yes'){ %>checked="checked"<% } %> />
+                                                        Featured
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="isAddon" class="form-check-input" name="isAddon" value="yes" <% if(arrData.isAddon=='yes'){ %>checked="checked"<% } %> />
+                                                        Is Addon
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        <!-- end card body -->
+                                    </div>
+                                </div>
+                                
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+    <%- include ../partials/footerlinks.html %>
+        <%- include ../partials/footer.html %>
+            <script type="text/javascript">
+                function preView() {
+                var fileInput = document.getElementById('image');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+            
+            <script type="text/javascript">
+                function preView2() {
+                    var fileInput = document.getElementById('coverImage');
+                    var filePath = fileInput.value;
+                    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                    if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                    } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function () {
+                        var output = document.getElementById('preview2');
+                        output.src = reader.result;
+                        };
+                        reader.readAsDataURL(event.target.files[0]);
+                        $("#icon-error").remove();
+                    };
+                    }
+                }
+            </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        const radioButtons = $('input[name="vegOnly"]');
+        
+        radioButtons.change(function () {
+            if ($(this).is(':checked')) {
+                radioButtons.not(this).prop('checked', false);
+                'Selected: ' + $(this).val();
+            } else {
+                'Deselected: ' + $(this).val();
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+    $('#bestSellers').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#newArrivals').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#spicey').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#featured').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#isAddon').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>

@@ -1,0 +1,1184 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .listOrder ::after{
+    display: none;
+    }
+    .listOrder th::before{
+        display: none;
+    }
+    .scrollable-div {
+    max-height: 200px; 
+    overflow-y: auto;
+    }
+    .scrollable-div .form-check label{
+     font-size: 12px;
+    font-family: var(--vz-headings-font-family);
+    line-height: 1.2;
+    color: #495057;
+    }
+    .list_search_box{
+    display: flex;
+    }
+    .list_search_box input{
+        padding-left: 10px !important;
+    }
+    .list_search_btn{
+        background-color: transparent !important;
+        border: none !important;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    .list_search_btn i:hover{
+        color: #364574;
+    }
+    .customListClass tr td p{
+        font-size: 13px;
+    }
+    .customListClass tr td{
+        font-size: 13px;
+        font-weight: 400;
+    }
+    .customListClassTh tr th{
+        font-size: 13px;
+        text-transform: capitalize;
+    }
+    .customListClassPagination .table_info {
+        font-size: 13px !important;
+    }
+    .customListClassPagination ul{
+        margin-bottom: 0px !important;
+    }
+    .customListClassTh td, .table-nowrap th{
+        padding: 1rem 0.6rem !important;
+    }
+    .action_box li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+  .Order_history_table{
+    height: 100%;
+    max-height: 450px;
+  }
+  
+</style>
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<style type="text/css">
+    .img{margin: 0;display: flex;flex-direction: row;overflow: scroll;height: 6em;width: 230px;overflow: auto;display: -webkit-inline-box;}
+    .onoffswitch {position: relative; width: 90px;-webkit-user-select:none; -moz-user-select:none; -ms-user-select: none;}
+    .onoffswitch-checkbox {position: absolute;opacity: 0;pointer-events: none;}
+    .onoffswitch-label {display: block; overflow: hidden; cursor: pointer;border: 2px solid #999999; border-radius: 20px;}
+    .onoffswitch-inner {display: block; width: 200%; margin-left: -100%;transition: margin 0.3s ease-in 0s;}
+    .onoffswitch-inner:before, .onoffswitch-inner:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner:before {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner:after {content: "OFF";padding-right: 10px;background-color: #EEEEEE; color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-inner1:before, .onoffswitch-inner1:after {display: block; float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;box-sizing: border-box;}
+    .onoffswitch-inner1:after {content: "ON";padding-left: 10px;background-color: #34A7C1; color: #FFFFFF;}
+    .onoffswitch-inner1:before {content: "OFF";padding-right: 10px;background-color: #EEEEEE;color: #999999;text-align: right;}
+    .onoffswitch-switch {display: block; width: 18px; margin: 6px;background: #FFFFFF;position: absolute; top: 0; bottom: 0;right: 56px;border: 2px solid #999999; border-radius: 20px;transition: all 0.3s ease-in 0s;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner1 {margin-left: 0;}
+    .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {right: 0px;}
+    .pagination_sec{ display:flex; flex-wrap:wrap;  padding:12px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    /* .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);} */
+    .pagination_sec ul li a.active {
+        background-color: var(--vz-primary);
+        color: #fff;
+        border-color: var(--vz-primary);
+        font-weight: var(--vz-font-weight-medium);
+        border-radius: .25rem !important;
+        border: 1px solid;
+    }
+    .pagination_sec ul li a{
+        border-radius: .25rem !important;
+        border: 1px solid var(--vz-border-color);
+        background-color: var(--vz-secondary-bg);
+        color: var(--vz-link-color);
+    }
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem; 
+    }  
+</style>
+  
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">ORDERS</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Orders</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4">
+                        <div class="card">
+                            <div class="accordion accordion-flush filter-accordion">
+                                <div class="accordion-item">
+                                                                
+                                    <h2 class="accordion-header" id="flush-headingBrands">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseBrands" aria-expanded="true" aria-controls="flush-collapseBrands">
+                                          <span class="text-muted text-uppercase fs-12 fw-medium">Brands</span> <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                      </h2>
+                      
+                                      <div id="flush-collapseBrands" class="accordion-collapse collapse show" aria-labelledby="flush-headingBrands">
+                                        <div class="accordion-body text-body pt-0">
+                                          <div class="d-flex flex-column gap-2 mt-3 filter-check">
+                                            <% brandList.forEach(function(brand){ %>
+                                            <div class="form-check">
+                                              <input class="form-check-input" type="checkbox" value="<%=brand.id%>" name="brands" id="<%=brand.id%>" onclick="storeChange()" <% if(selectedBrand.length > 0){%> <% for(var k=0; k < selectedBrand.length; k++){ %> <% if(selectedBrand[k] == brand.id){%> checked="checked" <% } %> <% } %> <% } %>>
+                                              <label class="form-check-label" for="<%=brand.name%>"><%=brand.name%></label>
+                                            </div>
+                                            <% })%>
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                      <h2 class="accordion-header" id="flush-headingOrderType">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOrderType" aria-expanded="true" aria-controls="flush-collapseOrderType">
+                                            <span class="text-muted text-uppercase fs-12 fw-medium">Order Type</span>
+                                            <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                    </h2>
+                                    
+                                    <div id="flush-collapseOrderType" class="accordion-collapse collapse show" aria-labelledby="flush-headingOrderType">
+                                        <div class="accordion-body text-body pt-0">
+                                            <div class="d-flex flex-column gap-2 mt-3 filter-check">
+                                                <% const orderTypes = [
+                                                    { id: 'Delivery', name: 'Delivery' },
+                                                    { id: 'Dinein', name: 'Dinein' },
+                                                    { id: 'Take-Away', name: 'Take-Away' }
+                                                ];
+                                                orderTypes.forEach(function(type) { %>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" value="<%= type.id %>" id="typeData_<%= type.id %>" name="orderType" onchange="storeChange()">
+                                                    <label class="form-check-label" for="typeData_<%= type.id %>"><%= type.name %></label>
+                                                </div>
+                                                <% }); %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+                                      <h2 class="accordion-header" id="flush-headingOrderStatus">
+                                        <button class="accordion-button bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOrderStatus" aria-expanded="true" aria-controls="flush-collapseOrderStatus">
+                                          <span class="text-muted text-uppercase fs-12 fw-medium">Order Status</span>
+                                          <span class="badge bg-success rounded-pill align-middle ms-1 filter-badge"></span>
+                                        </button>
+                                      </h2>
+                                      
+                                      <div id="flush-collapseOrderStatus" class="accordion-collapse collapse show" aria-labelledby="flush-headingOrderStatus">
+                                        <div class="accordion-body text-body pt-0">
+                                          <div class="d-flex flex-column gap-2 mt-3 filter-check">
+                                            <% const orderStatuses = [
+                                                { id: 'successOrder', name: 'Success Orders' },
+                                                { id: 'All', name: 'All Orders' },
+                                                { id: 'placed', name: 'Placed' },
+                                                { id: 'Acknowledged', name: 'Acknowledged' },
+                                                { id: 'Order Delivered', name: 'Delivered' },
+                                                { id: 'Cancelled', name: 'Cancelled' }
+                                              ];
+                                              orderStatuses.forEach(function(status) { 
+                                            %>
+                                            <div class="form-check">
+                                              <input class="form-check-input" type="radio" value="<%= status.id %>" id="tabListData" name="orderStatuses"
+                                                onclick="storeChange('<%= status.id %>')" <% if(selectedOrderStatus == status.id){%> checked="checked" <% } %>>
+                                              <label class="form-check-label" for="<%= status.id %>"><%= status.name %></label>
+                                            </div>
+                                            <% }) %>
+                                          </div>
+                                        </div>
+                                    </div>                  
+                                      
+                                </div>
+                                <!-- end accordion-item -->
+                            </div>
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+
+                    <div class="col-xl-9 col-lg-8">
+                        <div>
+                            <div class="card">
+                                <div class="card-header  border-0">
+                                    <div class="card-header  border-0">
+                                <div class="d-flex align-items-center">
+                                    <h5 class="card-title mb-0 flex-grow-1">Order History</h5>
+                                    <div class="flex-shrink-0">
+                                        <a class="btn btn-success add-btn" onclick="csvExport()" id="create-btn"><i class="ri-add-line align-bottom me-1"></i> Export</a>
+                                    </div>
+                                </div>
+                            </div>
+                                  
+                                  <div class="card-body border border-dashed border-end-0 border-start-0">
+                                        <!-- <div class="col-sm-4 col-lg-4">
+                                            <div class="col-sm">
+                                                <div class="d-flex">
+                                                    <div class="search-box ms-2">
+                                                        <input type="text" class="form-control" id="searchdataList" onkeyup ="storeChange()" placeholder="Search Orders..." name="searchItem" value="">
+                                                        <i class="ri-search-line search-icon"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div> -->
+                                        
+                                            <div class="row g-3 pb-4">
+                                              <div class="col-xxl-5 col-sm-6">
+                                                <div class="search-box">
+                                                  <input type="text" class="form-control" id="searchdataList" onkeyup="storeChange()"
+                                                    placeholder="Search for order ID, customer, order status or something..." name="searchItem" value="">
+                                                  <i class="ri-search-line search-icon"></i>
+                                                </div>
+                                              </div>
+                                              <!--end col-->                                              
+                                                <div class="col-xxl-5 col-sm-6">
+                                                    <select class="form-control" id="dateRange" name="dateRange" onchange="storeChange()">
+                                                        <option <% if(dateRange =='today'){ %>selected="selected" <% }%> value="today">Today </option>
+                                                        <option <% if(dateRange =='yesterday'){ %>selected="selected" <% }%> value="yesterday">Yesterday</option>
+                                                        <option <% if(dateRange =='this week'){ %>selected="selected" <% }%> value="this week">This Week</option>
+                                                        <option <% if(dateRange =='last week'){ %>selected="selected" <% }%> value="last week">Last Week</option>
+                                                        <option <% if(dateRange =='this month'){ %>selected="selected" <% }%> value="this month">This Month</option>
+                                                        <option <% if(dateRange =='last month'){ %>selected="selected" <% }%> value="last month">Last Month</option>
+                                                    </select>
+                                                </div>
+                                                
+                                              <!--end col-->
+                                            </div>
+                                            <!--end row-->
+                                </div>
+                                
+                                <div class="card-body pt-0">
+                                    <div>
+                                        
+    
+                                        <div class="table-responsive table-card mb-1 Order_history_table">
+                                            <table class="table table-nowrap align-middle customListClassTh" id="orderTable">
+                                                <thead class="text-muted table-light" style="position: sticky; top: 0;">
+                                                    <tr class="text-uppercase">
+                                                        <th scope="col" style="width: 25px;">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                            </div>
+                                                        </th>
+                                                        <th class="sort" data-sort="id"><span class="me-3">Order ID</span></th>
+                                                        <th class="sort" data-sort="order_no"><span class="me-3">Order NO</span></th>
+                                                        <th class="sort" data-sort="customer_name"><span class="me-3">Customer</span></th>
+                                                        <th class="sort" data-sort="customer_mobile"><span class="me-3">Mobile</span></th>
+                                                        <th class="sort" data-sort="platform"><span class="me-3">Platform</span></th>
+                                                        <th class="sort" data-sort="date"><span class="me-3">Order Date & Time</span></th>
+                                                        <th class="sort" data-sort="amount"><span class="me-3">Amount</span></th>
+                                                        <th class="sort" data-sort="payment"><span class="me-3">Payment Method</span></th>
+                                                        <th class="sort" data-sort="payment"><span class="me-3">Order Type</span></th>
+                                                        <th class="sort" data-sort="status"><span class="me-3">Order Status</span></th>
+                                                        <th class="sort" data-sort="status"><span class="me-3">Payment Status</span></th>
+                                                        <th class="sort" data-sort="status"><span class="me-3">Delivery Status</span></th>                          
+                                                        <th class="sort" data-sort="city"><span class="me-3">Action</span></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="list form-check-all customListClass" id = 'productTableId'>
+                                                    <% if(arrData!=''){ %>
+                                                        <% var i= 1;
+                                                        arrData.forEach(function(val) { %>
+                                                        <tr>
+                                                          <td class="checkbox_cell"></td>
+                                                          <td><%= val.id %></td>
+                                                          <td><%= val.orderNo %></td>
+                                                          <td><%= val.customerName %></td>
+                                                          <td><%= val.customerMobile %></td>
+                                                          <td><span class="badge badge-soft-warning text-uppercase"><%= val.platform %></span>
+                                                          <td><%= val.createdAt ? val.createdAt : ''%></td>
+                                                          <td><%= val.grandTotal %></td>
+                                                          <td><%= val.paymentMethod %></td>
+                                                          <td><%= val.orderType %></td>
+                                                          <td class="orderStatus"><span class="badge badge-soft-warning text-uppercase"><%= val.orderStatus %></span>
+                                                          <td class="paymentStatus"><%if(val.paymentStatus=='Done' || val.paymentStatus=='done') {%> <span class="badge bg-success-subtle text-success text-uppercase">Success</span><% } else {%> <span class="badge bg-danger-subtle text-danger text-uppercase">Failed</span> <% } %></td>
+                                                          <td class="orderStatus"><span class="badge badge-soft-warning text-uppercase"><%= val.currentStatus %></span>
+                                                            <td>
+                                                                <span>
+                                                                    <div class="dropdown">
+                                                                    <button class="btn btn-soft-secondary btn-sm dropdown" type="button"
+                                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        <i class="ri-more-fill"></i>
+                                                                    </button>
+                                                                    <ul class="dropdown-menu dropdown-menu-end action_box"
+                                                                        style="position: absolute; inset: 0px 0px auto auto; margin: 0px;">
+                                                                        <% if (checkRolePermission(rolePermissions, 2, 5 ) || role == 'superAdmin') { %>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list" href="<%= adminbaseurl %>productorders/vieworderdetails/<%= val.id %>">
+                                                                                    <i class="ri-eye-line"></i>View Details
+                                                                                </a>
+                                                                            </li>
+                                                                        <% } else { %>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="No permission">
+                                                                                    <i class="ri-eye-line"></i>View Details
+                                                                                </a>
+                                                                            </li>
+                                                                        <% } %>
+                                                                        
+                                                                        <% if (checkRolePermission(rolePermissions, 2, 6 ) || role == 'superAdmin') { %>
+                                                                            <% if(val.orderType == 'Delivery') { %>
+                                                                                <li class="dropdown-divider"></li>
+                                                                                <li>
+                                                                                    <a class="dropdown-item edit-list" href="<%= adminbaseurl %>productorders/viewstatusdetails/<%= val.id %>/<%= val.orderNo %>">
+                                                                                        <i class="ri-computer-line"></i>Rider Status
+                                                                                    </a>
+                                                                                </li>
+                                                                            <% } else { %>
+                                                                                <li class="dropdown-divider"></li>
+                                                                                <li>
+                                                                                    <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Only for Delivery Orders">
+                                                                                        <i class="ri-computer-line"></i>Rider Status
+                                                                                    </a>
+                                                                                </li>
+                                                                            <% } %>
+                                                                        <% } else { %>
+                                                                            <li class="dropdown-divider"></li>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="No permission">
+                                                                                    <i class="ri-computer-line"></i>Rider Status
+                                                                                </a>
+                                                                            </li>
+                                                                        <% } %>
+                                                                        
+                                                                        <% if (checkRolePermission(rolePermissions, 2, 7) || role == 'superAdmin') { %>
+                                                                            <li class="dropdown-divider"></li>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list" href="#showModal" data-bs-toggle="modal" data-update-id="<%= val.id %>" id="edit-btn">
+                                                                                    <i class="ri-delete-back-2-line edit-icon"></i>Cancel Order
+                                                                                </a>
+                                                                            </li>
+                                                                        <% } else { %>
+                                                                            <li class="dropdown-divider"></li>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="No permission">
+                                                                                    <i class="ri-delete-back-2-line edit-icon"></i>Cancel Order
+                                                                                </a>
+                                                                            </li>
+                                                                        <% } %>
+                                                                         
+                                                                        <% if (checkRolePermission(rolePermissions, 2, 8) || role == 'superAdmin') { %>
+                                                                            <% if (val.orderType == 'Delivery' && val.paymentStatus == 'Done' && val.orderStatus != 'Order Delivered' && val.orderStatus != 'Cancelled') { %>
+                                                                                <li class="dropdown-divider"></li>
+                                                                                <li id="<%= val.id %>">
+                                                                                    <a class="dropdown-item edit-list" href="#showOrderModal" data-bs-toggle="modal" data-order-id="<%= val.id %>" id="edit-btn">
+                                                                                        <i class="ri-telegram-line"></i>Rider Push</a>
+                                                                                </li>
+                                                                            <% } else { %>
+                                                                                <li class="dropdown-divider"></li>
+                                                                                <li>
+                                                                                    <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Unavailable for this order">
+                                                                                        <i class="ri-telegram-line"></i>Rider Push</a>
+                                                                                </li>
+                                                                            <% } %>
+                                                                        <% } else { %>
+                                                                            <li class="dropdown-divider"></li>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="No permission">
+                                                                                    <i class="ri-telegram-line"></i>Rider Push</a>
+                                                                            </li>
+                                                                        <% } %>
+                                                                        
+                                                                            <% if (checkRolePermission(rolePermissions, 2, 9 )|| role == 'superAdmin') { %>                                                                      
+                                                                        <% if( val.paymentStatus == 'Done') {%>
+                                                                            <li class="dropdown-divider"></li>
+                                                                            <li>
+                                                                                <a class="dropdown-item edit-list" href="<%= adminbaseurl%>productorders/insertBillingData/<%= val.id %>">
+                                                                                    <i class="ri-pushpin-fill"></i>Push Billing Data</a>
+                                                                            </li>
+                                                                            <%}%>
+                                                                            <% } else { %>
+                                                                                <li class="dropdown-divider"></li>
+                                                                                    <li>
+                                                                                        <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;">
+                                                                                            <i class="ri-pushpin-fill"></i>Push Billing Data</a>
+                                                                                    </li>
+                                                                                <% } %>
+                                                                                <% if (checkRolePermission(rolePermissions, 2, 9) || role == 'superAdmin') { %>
+                                                                                    <% if (val.invoiceNo && val.invoiceNo != null && val.invoiceNo != '') { %>                                                                     
+                                                                                        <li class="dropdown-divider"></li>
+                                                                                        <li>
+                                                                                            <a class="dropdown-item edit-list" href="<%= baseurl %>admin/pdf/<%= val.invoiceNo %>">
+                                                                                                <i class="ri-download-line"></i>Invoice</a>
+                                                                                        </li>
+                                                                                    <% } else { %>                                                                     
+                                                                                        <li class="dropdown-divider"></li>
+                                                                                        <li>
+                                                                                            <a class="dropdown-item edit-list" href="<%= adminbaseurl %>productorders/createInvoice/<%= val.id %>">
+                                                                                                <i class="ri-download-line"></i>Invoice</a>
+                                                                                        </li>
+                                                                                    <% } %>
+                                                                                <% } else { %>
+                                                                                    <li class="dropdown-divider"></li>
+                                                                                    <li>
+                                                                                        <a class="dropdown-item edit-list disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="No permission">
+                                                                                            <i class="ri-download-line"></i>Invoice</a>
+                                                                                    </li>
+                                                                                <% } %>
+                                                                                                                                              
+                                                                    </ul>
+                                                                    </div>
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <% i++; }) %>
+                                                        <% } %>
+                                                </tbody>
+                                                <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                                    <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <div class="mt-2 text-center">
+                                                                    <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                                                                    <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                                        <h4>Are you sure ?</h4>
+                                                                        <p class="text-muted mx-4 mb-0">Are you sure you want to remove this record ?</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                                    <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                                                                    <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes, Delete It!</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </table>
+                                        </div>
+                                        <!--====================================== Pagination Start ======================================-->                                      
+
+                                        <!-- <div id="loader" style="display: none; text-align: center; padding: 10px;">
+                                            <img src="https://i.pinimg.com/564x/08/b9/d8/08b9d81f4029927171ec75b44a5b5ba1.jpg" alt="Loading..." style="width: 50px; height: 50px;" />
+                                        </div> -->
+                                        <div id="productPagination">
+                                            <% if (listCount > 0) { %>
+                                                <div class="pagination_sec">
+                                                    <div class="table_info">
+                                                        Showing
+                                                        <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                                        <%= listCount %>
+                                                        <% } else { %>
+                                                        <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                                        <% } %>
+                                                        of <%= listCount %> entries
+                                                    </div>
+                                                    <% if (currentPage > 1) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>productorders/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %>&searchText=<%= searchItem %>&dateRange=<%= dateRange %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&orderStatus=<%= selectedOrderStatus %>&orderType=<%= selectedOrderType %>">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                    <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                                        </li>
+                                                    </ul>
+                                                    <% } %>
+                                                    <% for (var i = 1; i <= pageCount; i++) { %>
+                                                    <% if (i >= currentPage - 2 && i <= currentPage + 2) { %>
+                                                    <ul>
+                                                        <% if (currentPage == i) { %>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>productorders/list/<%= i %>?pagesize=<%= pageSize %>&searchText=<%= searchItem %>&dateRange=<%= dateRange %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&orderStatus=<%= selectedOrderStatus %>&orderType=<%= selectedOrderType %>" class="active"><%= i %></a>
+                                                        </li>
+                                                        <% } else { %>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>productorders/list/<%= i %>?pagesize=<%= pageSize %>&searchText=<%= searchItem %>&dateRange=<%= dateRange %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&orderStatus=<%= selectedOrderStatus %>&orderType=<%= selectedOrderType %>"><%= i %></a>
+                                                        </li>
+                                                        <% } %>
+                                                    </ul>
+                                                    <% } %>
+                                                    <% } %>
+                                                    <% if (currentPage < pageCount) { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="<%= adminbaseurl %>productorders/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %>&searchText=<%= searchItem %>&dateRange=<%= dateRange %>&brandIds=<%= selectedBrand %>&storeIds=<%= selectedStore %>&orderStatus=<%= selectedOrderStatus %>&orderType=<%= selectedOrderType %>">Next</a>
+                                                        </li>
+                                                    </ul>
+                                                    <% } else { %>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                                        </li>
+                                                    </ul>
+                                                    <% } %>
+                                                </div>
+                                            <% } %>
+                                        </div>                                        
+                                    <!--====================================== Pagination End ======================================-->
+
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="showModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-light p-3">
+                                                <h5 class="modal-title" id="exampleModalLabel">Cancel Order</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                                            </div>
+                                            <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>productorders/cancelOrder" name="model_form" novalidate>
+                                                <div class="modal-body">
+                                                    <input type="hidden" id="updateId" name="updateId">
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="paymentMode" class="form-label">Refund Order Amount<span></span></label>
+                                                        <select class="form-select mb-3" aria-label="Select Payment Mode" name="paymentMode" id="paymentMode">
+                                                            <option value="originalPayment" selected>Original Payment</option>
+                                                            <option value="walletPayment">Wallet</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label for="cancleReason" class="form-label">Reason <span class="requiredField">*</span></label>
+                                                        <select id="cancleReason" class="form-select mb-3" aria-label="Select Cancle Reason" name="cancleReason" required>
+                                                            <option value="" disabled selected>Select a reason</option>
+                                                            <option value="item_out_of_stock">Item out of stock</option>
+                                                            <option value="store_closed">Store closed</option>
+                                                            <option value="store_busy">Store busy</option>
+                                                            <option value="rider_not_available">Rider not available</option>
+                                                            <option value="out_of_delivery_radius">Out of delivery radius</option>
+                                                            <option value="connectivity_issue">Connectivity issue</option>
+                                                            <option value="total_missmatch">Total mismatch</option>
+                                                            <option value="invalid_item">Invalid item</option>
+                                                            <option value="option_out_of_stock">Option out of stock</option>
+                                                            <option value="invalid_option">Invalid option</option>
+                                                            <option value="customer_cancellation">Customer cancellation</option>
+                                                            <option value="unspecified">Unspecified</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">This field is required!</div>
+                                                    </div>                                                    
+                                                    
+                                                </div>   
+                                                <div class="modal-footer">
+                                                    <div class="hstack gap-2 justify-content-end">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-success" id="edit-btn">Submit</button>
+                                                    </div>
+                                                </div>
+                
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="showOrderModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-light p-3">
+                                                <h5 class="modal-title" id="exampleModalLabel">Rider Push</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"
+                                                  action="<%= adminbaseurl %>/productorders/pushOrderToRider" name="model_form" novalidate>
+                                                <div class="modal-body">
+                                                    <input type="hidden" class="form-control" id="orderId" name="orderId" >
+                                
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="deliveryPartnerName" value="Adloggs"
+                                                               id="deliveryPartnerNameAdloggs" />
+                                                        <label class="form-check-label" for="deliveryPartnerNameAdloggs">
+                                                            Adloggs
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="deliveryPartnerName" value="Pidge"
+                                                               id="deliveryPartnerNamePidge" />
+                                                        <label class="form-check-label" for="deliveryPartnerNamePidge">
+                                                            Pidge
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <div class="hstack gap-2 justify-content-end">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                                                            Close
+                                                        </button>
+                                                        <button type="submit" class="btn btn-success">
+                                                            Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="modal fade" id="showRefundModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-light p-3">
+                                                <h5 class="modal-title" id="exampleModalLabel">Refund Order Amount</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"
+                                                  action="<%= adminbaseurl %>/productorders/refundOrderAmount" name="model_form" novalidate>
+                                                <div class="modal-body">
+                                                    <input type="hidden" class="form-control" id="orderIds" name="orderId">
+
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="paymentMode" value="originalPayment"
+                                                               id="paymentModeoriginalPayment" />
+                                                        <label class="form-check-label" for="paymentModeoriginalPayment">
+                                                            Original Payment
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="paymentMode" value="walletPayment"
+                                                               id="paymentModewalletPayment" />
+                                                        <label class="form-check-label" for="paymentModewalletPayment">
+                                                            Wallet
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <div class="hstack gap-2 justify-content-end">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                                                            Close
+                                                        </button>
+                                                        <button type="submit" class="btn btn-success">
+                                                            Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- end card header -->
+                                <div class="card-body" style="display: none;">
+
+                                    <div class="tab-content text-muted">
+                                        <div class="tab-pane active" id="productnav-all" role="tabpanel">
+                                            <div id="table-product-list-all" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-published" role="tabpanel">
+                                            <div id="table-product-list-published" class="table-card gridjs-border-none"></div>
+                                        </div>
+                                        <!-- end tab pane -->
+
+                                        <div class="tab-pane" id="productnav-draft" role="tabpanel">
+                                            <div class="py-4 text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:72px;height:72px">
+                                                </lord-icon>
+                                                <h5 class="mt-4">Sorry! No Result Found</h5>
+                                            </div>
+                                        </div>
+                                        <!-- end tab pane -->
+                                    </div>
+                                    <!-- end tab content -->
+
+                                </div>
+                                <!-- end card body -->
+                            </div>
+                            <!-- end card -->
+                        </div>
+                    </div>
+                    <!-- end col -->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <%- include ../partials/footer.html %>
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function () {
+              flatpickr("#date-range", {
+                mode: "range",  // Enable range selection
+                dateFormat: "Y-m-d",  // Specify the date format
+                // Optional: add any other options you want
+              });
+            });
+            $(document).ready(function () {
+                var delete_product_id = null;
+                var delete_product_storeId = null;
+                $(".delete-icon").click(function () {
+                    delete_product_id = $(this).attr('id');
+                    delete_product_storeId = $(this).attr('storeId');
+                    
+                });
+                const selectedBrands = $('input[name="brands"]:checked').map(function() {
+                            return $(this).val();
+                        }).get();
+                        const selectedStores = $('input[name="stores"]:checked').map(function() {
+                            return $(this).val();
+                        }).get();            
+            });
+        </script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>
+    
+    let selectedValues = [];
+    let selectedStoreValues = [];
+    const selectedOrderTypes = [];
+    let searchValue = '';
+
+    function storeChange(status) { 
+        const dateRange = document.getElementById('dateRange').value;
+
+        if (status) {
+            document.getElementById('tabListData').value = status;
+        }
+
+        const selectedStatus = document.getElementById('tabListData').value;       
+
+        selectedValues = $('input[name="brands"]:checked').map(function() {
+            return $(this).val();
+        }).get();
+
+        selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+            return $(this).val();
+        }).get();
+
+        const searchStore = $('input[name="searchStore"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        
+        const selectedOrderTypes = $('input[name="orderType"]:checked')
+        .map(function () {
+            return $(this).val();
+        })
+        .get();
+        
+        searchValue = $('#searchdataList').val();
+        
+        $.ajax({
+            type: "GET",
+            url: `<%= adminbaseurl %>productorders/orderListAjax/1`,
+            data: { 
+                brandIds: selectedValues, 
+                searchText: searchValue, 
+                storeIds: selectedStoreValues,  
+                search: searchStore, 
+                orderStatus: selectedStatus, 
+                orderType: selectedOrderTypes, 
+                dateRange: dateRange 
+            },   
+            dataType: "json",       
+            success: function (resp) {
+                console.log(resp);
+
+                const viewDetails = resp.dataList.viewDetails;
+                const RiderStatus = resp.dataList.RiderStatus;
+                const cancleOrder = resp.dataList.cancleOrder;
+                const riderPush = resp.dataList.riderPush;
+                const pushBillingData = resp.dataList.pushBillingData;
+                const invoice = resp.dataList.invoice;
+
+                $('#productTableId').empty();
+                $('#storeTableId').empty();
+                $('#productPagination').empty();
+
+                const tbody = $('#productTableId');
+                const div = $('#storeTableId');
+                
+                resp.dataList.arrData.forEach(val => {     
+                    const newRow = `
+                        <tr>
+                            <td class="checkbox_cell"></td>
+                            <td>${val.id}</td>
+                            <td>${val.orderNo}</td>
+                            <td>${val.customerName}</td>
+                            <td>${val.customerMobile}</td>
+                            <td><span class="badge badge-soft-warning text-uppercase">${val.platform}</span></td>
+                            <td>${val.createdAt}</td>
+                            <td>${val.grandTotal}</td>
+                            <td>${val.paymentMethod}</td>
+                            <td>${val.orderType}</td>
+                            <td class="orderStatus"><span class="badge badge-soft-warning text-uppercase">${val.orderStatus}</span></td>
+                            <td class="paymentStatus">${val.paymentStatus === 'Done' ? '<span class="badge bg-success-subtle text-success text-uppercase">Success</span>' : '<span class="badge bg-danger-subtle text-danger text-uppercase">Failed</span>'}</td>
+                            <td class="orderStatus"><span class="badge badge-soft-warning text-uppercase">${val.currentStatus}</span></td>
+                            <td>
+                                <span>
+                                    <div class="dropdown">
+                                        <button class="btn btn-soft-secondary btn-sm dropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="ri-more-fill"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end action_box" style="position: absolute; inset: 0px 0px auto auto; margin: 0px;">
+                                            ${viewDetails ? ` 
+                                                <li>
+                                                    <a class="dropdown-item edit-list" href="${resp.dataList.adminbaseurl}/productorders/vieworderdetails/${val.id}">
+                                                        <i class="ri-eye-line"></i>View Details
+                                                    </a>
+                                                </li>
+                                            ` : `
+                                                <li>
+                                                    <a class="dropdown-item disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;">
+                                                        <i class="ri-eye-line"></i>View Details
+                                                    </a>
+                                                </li>
+                                            `}
+                                            ${val.orderType === 'Delivery' ? `
+                                                <li class="dropdown-divider"></li>
+                                                ${RiderStatus ? `
+                                                    <li>
+                                                        <a class="dropdown-item edit-list" href="${resp.dataList.adminbaseurl}/productorders/viewstatusdetails/${val.id}/${val.orderNo}">
+                                                            <i class="ri-computer-line"></i>Rider Status
+                                                        </a>
+                                                    </li>
+                                                ` : `
+                                                    <li>
+                                                        <a class="dropdown-item disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Permission Denied">
+                                                            <i class="ri-computer-line"></i>Rider Status
+                                                        </a>
+                                                    </li>
+                                                `}
+                                            ` : ''}
+                                           <li class="dropdown-divider"></li>
+                                            ${cancleOrder ? `
+                                            <li>
+                                                <a class="dropdown-item edit-list" href="#showModal" data-bs-toggle="modal" data-update-id=${val.id} id="edit-btn">
+                                                    <i class="ri-delete-back-2-line edit-icon"></i>Cancel Order
+                                                </a>
+                                            </li>
+                                            ` : `
+                                            <li>
+                                                <a class="dropdown-item disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Permission Denied">
+                                                    <i class="ri-delete-back-2-line edit-icon"></i>Cancel Order
+                                                </a>
+                                            </li>
+                                            `}
+                                            <li class="dropdown-divider"></li>
+                                            <li class="dropdown-divider"></li>
+                                            ${riderPush && val.orderType === 'Delivery' && val.paymentStatus === 'Done' && val.orderStatus !== 'Order Delivered' && val.orderStatus !== 'Cancelled' ? `
+                                                <li id="${val.id}">
+                                                    <a class="dropdown-item edit-list" href="#showOrderModal" data-bs-toggle="modal" data-order-id="${val.id}" id="edit-btn">
+                                                        <i class="ri-telegram-line"></i>Rider Push
+                                                    </a>
+                                                </li>
+                                            ` : `
+                                                <li>
+                                                    <a class="dropdown-item disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Not allowed">
+                                                        <i class="ri-telegram-line"></i>Rider Push
+                                                    </a>
+                                                </li>
+                                            `}
+
+                                          <li class="dropdown-divider"></li>
+                                            ${pushBillingData && val.paymentStatus === 'Done' ? `
+                                                <li>
+                                                    <a class="dropdown-item edit-list" href="${resp.dataList.adminbaseurl}productorders/insertBillingData/${val.id}">
+                                                        <i class="ri-pushpin-fill"></i>Push Billing Data
+                                                    </a>
+                                                </li>
+                                            ` : `
+                                                <li>
+                                                    <a class="dropdown-item disabled" href="javascript:void(0);" style="pointer-events: none; opacity: 0.5;" title="Not allowed">
+                                                        <i class="ri-pushpin-fill"></i>Push Billing Data
+                                                    </a>
+                                                </li>
+                                            `}
+                                         ${invoice ? `
+                                            <li class="dropdown-divider"></li>
+                                            <li>
+                                                <a class="dropdown-item edit-list" href="${val.invoiceNo && val.invoiceNo !== null && val.invoiceNo !== '' 
+                                                    ? `${resp.dataList.baseurl}admin/pdf/${val.invoiceNo}`
+                                                    : `${resp.dataList.adminbaseurl}productorders/createInvoice/${val.id}`
+                                                }">
+                                                    <i class="ri-download-line"></i>Invoice
+                                                </a>
+                                            </li>
+                                        ` : ''}
+
+                                        </ul>
+                                    </div>
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.append(newRow);
+                });
+
+                resp.dataList.storeDetails.forEach(store => {
+                    const newDiv = `                
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="${store.id}" name="stores" id="${store.id}" onclick="storeChange()">
+                            <label class="form-check-label" for="${store.storeName}">${store.storeName}</label>
+                        </div>                                       
+                    `;
+                    div.append(newDiv);
+                });
+
+                let listCountData = '';
+                if (((resp.dataList.currentPage - 1) * resp.dataList.pageSize) + 1 == resp.dataList.listCount) { 
+                    listCountData = 'Showing ' + resp.dataList.listCount + ' of ' + resp.dataList.listCount + ' entries'; 
+                } else { 
+                    let toData = (((resp.dataList.currentPage - 1) * resp.dataList.pageSize) + 1);
+                    let ofData = resp.dataList.currentPage * resp.dataList.pageSize;                    
+                    if (resp.dataList.currentPage == resp.dataList.pageCount) { 
+                        ofData = resp.dataList.listCount;
+                    }
+                    listCountData = 'Showing ' + toData +' to '+ ofData + ' of ' + resp.dataList.listCount + ' entries';
+                }
+
+                let firstUlData = `
+                                    <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                        </li>
+                                    </ul>`;
+                                if (resp.dataList.currentPage > 1) {
+                                    firstUlData = `
+                                        <ul>
+                                            <li>
+                                                <a href="${resp.dataList.adminbaseurl}productorders/list/${resp.dataList.currentPage - 1}?pagesize=${resp.dataList.pageSize}&search=${searchValue}&dateRange=${resp.dataList.dateRange}&storeIds=${resp.dataList.selectedStore}&brandIds=${resp.dataList.selectedBrand}&orderStatus=${resp.dataList.selectedOrderStatus}&orderType=${resp.dataList.selectedOrderType.join(',')}" >Prev</a>
+                                            </li>
+                                        </ul>`;
+                                }
+
+                                let secondUlData = '';
+                                for (var i = 1; i <= resp.dataList.pageCount; i++) {
+                                    if (i >= resp.dataList.currentPage - 2 && i <= resp.dataList.currentPage + 2) {
+                                        secondUlData += `<ul>
+                                            ${resp.dataList.currentPage == i ?
+                                                `<li>
+                                                    <a href="${resp.dataList.adminbaseurl}productorders/list/${i}?pagesize=${resp.dataList.pageSize}&search=${searchValue}&dateRange=${resp.dataList.dateRange}&storeIds=${resp.dataList.selectedStore}&brandIds=${resp.dataList.selectedBrand}&orderStatus=${resp.dataList.selectedOrderStatus}&orderType=${resp.dataList.selectedOrderType.join(',')}" class="active">${i}</a>
+                                                </li>`
+                                            :
+                                                `<li>
+                                                    <a href="${resp.dataList.adminbaseurl}productorders/list/${i}?pagesize=${resp.dataList.pageSize}&search=${searchValue}&dateRange=${resp.dataList.dateRange}&storeIds=${resp.dataList.selectedStore}&brandIds=${resp.dataList.selectedBrand}&orderStatus=${resp.dataList.selectedOrderStatus}&orderType=${resp.dataList.selectedOrderType.join(',')}" >${i}</a>
+                                                </li>`
+                                            }
+                                        </ul>`;
+                                    }
+                                }
+
+                                let thirdUlData = `
+                                    <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                        </li>
+                                    </ul>`;
+                                if (resp.dataList.currentPage < resp.dataList.pageCount) {
+                                    thirdUlData = `
+                                        <ul>
+                                            <li>
+                                                <a href="${resp.dataList.adminbaseurl}productorders/list/${resp.dataList.currentPage + 1}?pagesize=${resp.dataList.pageSize}&search=${searchValue}&dateRange=${resp.dataList.dateRange}&storeIds=${resp.dataList.selectedStore}&brandIds=${resp.dataList.selectedBrand}&orderStatus=${resp.dataList.selectedOrderStatus}&orderType=${resp.dataList.selectedOrderType.join(',')}" >Next</a>
+                                            </li>
+                                        </ul>`;
+                                }
+
+                                const pagiPro = $('#productPagination');
+                                let paginationSection = `
+                                    <div class="pagination_sec customListClassPagination">
+                                        <div class="table_info">
+                                            ${listCountData}
+                                        </div>                        
+                                        ${firstUlData}
+                                        ${secondUlData}
+                                        ${thirdUlData}
+                                    </div>`;
+
+                                pagiPro.append(paginationSection);
+            },
+            error: function (error) {
+                console.log('Error loading data:', error);
+            }
+        });
+}
+
+function searchStore() {
+        selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const searchStore = $('input[name="searchStore"]').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>productorders/list/1?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}&storeSearchText=${searchStore}`
+    };
+
+    function typeChange(status) {
+        if (status) {
+            document.getElementById('tabListData').value = status;
+        }
+
+        const selectedOrderStatus = document.getElementById('tabListData').value;
+    const selectedBrandValues = $('input[name="brands"]:checked').map(function() {
+      return $(this).val();
+    }).get();
+     const selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+      return $(this).val();
+    }).get();
+    
+    const searchStore = $('input[name="searchStore"]').map(function() {
+    return $(this).val();
+    }).get();
+    const selectedOrderType = $('input[name="orderType"]:checked').val();
+    searchValue = $('#searchdataList').val();
+    const dateRange = $('#date-range').val();
+    window.location.href = `<%= adminbaseurl%>productorders/list/1/?brandIds=${selectedBrandValues}&storeIds=${selectedStoreValues}&orderStatus=${selectedOrderStatus}&orderType=${selectedOrderType}`
+    
+};
+    
+</script>
+
+<script>
+    function csvExport() {
+        const searchText = $('input[name="searchItem"]').val() || ''; // Search input value
+        const dateRange = $('#dateRange').val() || '';   // Date range input value
+        const orderStatus = $('#tabListData').val() || '';
+        const selectedValues = $('input[name="brands"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const selectedStoreValues = $('input[name="stores"]:checked').map(function() {
+        return $(this).val();
+        }).get();
+        const searchStore = $('input[name="searchStore"]').map(function() {
+        return $(this).val();
+        }).get();
+        const selectedOrderTypes = $('input[name="orderType"]:checked').map(function() {
+            return $(this).val();
+        }).get();
+        console.log(selectedOrderTypes);
+    
+
+        // Construct the export URL
+        const exportUrl = `<%= adminbaseurl %>productorders/exportCsv/1?searchText=${encodeURIComponent(searchText)}&dateRange=${encodeURIComponent(dateRange)}&storeIds=${encodeURIComponent(selectedStoreValues)}&brandIds=${encodeURIComponent(selectedValues)}&orderStatus=${encodeURIComponent(orderStatus)}&orderType=${encodeURIComponent(selectedOrderTypes)}`;
+        
+        // Trigger CSV download
+        window.location.href = exportUrl;
+    }
+</script>
+
+<script>
+    function cancelOrder(id) { 
+        $.ajax({
+            url: "<%= adminbaseurl %>productorders/cancelOrder",
+            type: "POST",
+            data: { id: id },
+            success: function (response) {
+                var data = JSON.parse(JSON.stringify(response));
+                console.log(data.orderDetails);
+                $(".modal #updateId").val(data.orderDetails.id);
+                $(".modal #cancleReason").val(data.orderDetails.cancleReason);
+                $(".modal #paymentMode").val(data.orderDetails.paymentMode);
+            },
+        });
+        $(".modal #id").val($("." + cls + " #customerId").val());
+        $(".modal #cancleReason").val($("." + cls + " #cancleReason").val());
+        $(".modal #paymentMode").val($("." + cls + " #paymentMode").val());
+    };
+    function riderPush(id) { 
+        $.ajax({
+            url: "<%= adminbaseurl %>productorders/pushOrderToRider",
+            type: "POST",
+            data: { id: id },
+            success: function (response) {
+                var data = JSON.parse(JSON.stringify(response));
+                console.log(data.orderDetails);
+                $(".modal #updateId").val(data.orderDetails.id);
+                $(".modal #deliveryPartnerName").val(data.orderDetails.deliveryPartnerName);
+            },
+        });
+        $(".modal #id").val($("." + cls + " #customerId").val());
+        $(".modal #deliveryPartnerName").val($("." + cls + " #deliveryPartnerName").val());
+    };
+    // function refundPayment(id) { 
+    //     alert("222222222222222")
+    //     $.ajax({
+    //         url: "<%= adminbaseurl %>productorders/refundOrderAmount",
+    //         type: "POST",
+    //         data: { id: id },
+    //         success: function (response) {
+    //             var data = JSON.parse(JSON.stringify(response));
+    //             console.log(data.orderDetails);
+    //             $(".modal #updateId").val(data.orderDetails.id);
+    //             $(".modal #paymentMode").val(data.paymentMode);
+    //         },
+    //     });
+    //     $(".modal #id").val($("." + cls + " #customerId").val());
+    //     $(".modal #paymentMode").val($("." + cls + " #paymentMode").val());
+    // };
+</script>
+<script>
+    document.getElementById('showOrderModal').addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const orderId = button.getAttribute('data-order-id');
+        document.getElementById('orderId').value = orderId;
+    });
+    document.getElementById('showModal').addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const updateId = button.getAttribute('data-update-id');
+        document.getElementById('updateId').value = updateId;
+    });
+    document.getElementById('showRefundModal').addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const orderId = button.getAttribute('data-order-id');
+        document.getElementById('orderIds').value = orderId;
+    });
+</script>

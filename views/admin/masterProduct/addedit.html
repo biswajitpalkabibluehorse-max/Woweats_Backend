@@ -1,0 +1,544 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- ✅ Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .date_box input{
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+    .input_filed{
+        margin-bottom: 8px;
+    }
+     .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered {
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        resize: none;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+        display: -webkit-box;
+    } 
+    .select2-selection__choice {
+    background-color: #007bff !important;  /* blue background */
+    color: #fff !important;                /* white text */
+    border: 1px solid #0056b3 !important;  /* optional border */
+  }
+
+  /* Optional: change hover effect on selected tags */
+  .select2-selection__choice:hover {
+    background-color: #0056b3 !important;
+  }
+</style>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>masterProduct">Master Product List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <input type="hidden" name="brandIds" value="<%= arrData ? arrData.brandIds : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-2 row">
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Ref Id</label>
+                                                <input type="number" class="form-control" id="refId" name="refId" value="<%= arrData ? arrData.refId : '' %>" placeholder="Enter Ref Id" required>
+                                                </div>
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Merchant Ref Id</label>
+                                                <input type="number" class="form-control" id="merchantRefId" name="merchantRefId" value="<%= arrData ? arrData.merchantRefId : '' %>" placeholder="Enter Merchant Ref Id" required>
+                                                </div>
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Category Ref Id</label>
+                                                <input type="number" class="form-control" id="categoryRefId" name="categoryRefId" value="<%= arrData ? arrData.categoryRefId : '' %>" placeholder="Enter Category Ref Id" required>
+                                                </div>
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Sub Category Ref Id</label>
+                                                <input type="number" class="form-control" id="subCategoryRefId" name="subCategoryRefId" value="<%= arrData ? arrData.subCategoryRefId : '' %>" placeholder="Enter Sub Category Ref Id" required>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Title</label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter title" required>
+                                                <div class="invalid-feedback">Please Enter Recomended Product title.</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Short Description</label>
+                                                <input type="text" class="form-control" id="shortDescription" name="shortDescription" value="<%= arrData ? arrData.shortDescription : '' %>" placeholder="Enter Short Description" required>
+                                                <div class="invalid-feedback">Please Enter  Recomended Product Short Description.</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label" for="title">Description</label>
+                                                <input type="text" class="form-control" id="description" name="description" value="<%= arrData ? arrData.description : '' %>" placeholder="Enter description" required>
+                                                <div class="invalid-feedback">Please Enter  Recomended Product Description</div>
+                                            </div>
+                                            <% if (arrData) { %>
+                                                <div class="mb-2">
+                                                    <label class="form-label" style="margin-right: 2%;">Food Type</label>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="yes" id="vegCheckbox" name="vegOnly" <% if (arrData && arrData.vegOnly === 'yes') { %>checked<% } %>>
+                                                        <label class="form-check-label" for="vegCheckbox">Veg</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="no" id="nonVegCheckbox" name="vegOnly" <% if (arrData && arrData.vegOnly === 'no') { %>checked<% } %>>
+                                                        <label class="form-check-label" for="nonVegCheckbox">Non-Veg</label>
+                                                    </div>
+                                                </div>
+                                            <% } else { %>
+                                                <div class="mb-2">
+                                                    <label class="form-label" style="margin-right: 2%;">Food Type</label>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="yes" id="vegCheckbox" name="vegOnly" checked >
+                                                        <label class="form-check-label" for="vegCheckbox">Veg</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="no" id="nonVegCheckbox" name="vegOnly" >
+                                                        <label class="form-check-label" for="nonVegCheckbox">Non-Veg</label>
+                                                    </div>
+                                                </div>
+                                            <% } %>                                   
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Pricing</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-2 row">
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Price</label>
+                                                    <input type="number" class="form-control" id="price" name="price" value="<%= arrData ? arrData.price : '' %>" placeholder="Enter price" required>
+                                                </div>
+                                                <div class="col-md-6 input_filed">
+                                                    <label for="inStock" class="form-label">Special Price</label>
+                                                    <input type="number" class="form-control" id="specialPrice" name="specialPrice" value="<%= arrData ? arrData.specialPrice : '' %>" placeholder="Enter Special Price" required>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 8px">
+                                                    <label class="form-label" for="specialPriceFrom">Special Price Form<span></span></label>
+                                                    <input type="datetime-local" class="form-control" id="specialPriceFrom" name="specialPriceFrom"  value="<%= specialPriceFromDateTime %>">
+                                                </div>  
+                                                <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 8px">
+                                                    <label class="form-label" for="specialPriceTo">Special Price To<span></span></label>
+                                                    <input type="datetime-local" class="form-control" id="specialPriceTo" name="specialPriceTo"  value="<%= specialPriceToDateTime %>">
+                                                </div>                                                                                              
+                                            </div>
+                                            <div class="mb-2 row">                                              
+
+                                                <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 8px" id="storeRefIdsContainer">
+                                                    <div class="animate_form field mb-1 corporate_box">
+                                                        <label>Store Ref Ids</label>
+                                                        <select class="form-control select2-multiple" name="storeRefIds" id="storeRefIds" multiple>
+                                                        <% if (storeRefId && storeRefId.length > 0) { %>
+                                                            <% storeRefId.forEach(function(store) { %>
+                                                            <option value="<%= store.refId %>" 
+                                                                <%= arrData?.storeRefIds?.split(',').includes(store.refId.toString()) ? 'selected' : '' %>>
+                                                                <%= store.refId %>
+                                                            </option>
+                                                            <% }) %>
+                                                        <% } %>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-2 row">
+                                                <div class="mb-2">
+                                                    <label class="form-label" style="margin-right: 2%;">Update Special Price For</label>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="Delivery" id="deliveryStore" name="specialPriceFor">
+                                                        <label class="form-check-label" for="deliveryStore">Delivery</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="Dinein" id="dineinStore" name="specialPriceFor">
+                                                        <label class="form-check-label" for="dineinStore">Dinein</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="Take-Away" id="takeAwayStore" name="specialPriceFor">
+                                                        <label class="form-check-label" for="takeAwayStore">Take-Away</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                          
+                                        </div>                                        
+                                    </div>
+                                    <!-- end card -->
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Product Gallery</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image</h5>
+                                                <p class="text-muted">Add  Product Image</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="imageUrl" name="imageUrl" accept="image/*" onchange="preView()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.imageUrl !='' && arrData.imageUrl != null){%>
+                                                        <img id="preview" src="<%=arrData.imageUrl%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/masterCategory/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                       
+                                        <div class="card-body">
+                                            <div class="mb-2">
+                                                <label for="sequence" class="form-label">Sequence</label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter sequence" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Active'){ %>selected="selected" <% }%> value="Active">Active</option>
+                                                    <option <% if(arrData.status=='Inactive'){ %>selected="selected" <% }%> value="Inactive">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Other Information</h5>
+                                        </div>
+                                       
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="bestSellers" class="form-label">In Stock</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="inStock">
+                                                    <option <% if(arrData.status=='1'){ %>selected="selected" <% }%> value="1">YES</option>
+                                                    <option <% if(arrData.status=='0'){ %>selected="selected" <% }%> value="0">NO</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="bestSellers" class="form-label">Calories</label>
+                                                <input type="text" class="form-control" id="calories" name="calories" value="<%= arrData ? arrData.calories : '' %>" placeholder="Enter calories" required>
+                                            </div>
+                                        </div>
+                                    
+
+                                        <div class="card-body row">
+                                            <div class="col-md-6 input_filed">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="bestSellers" class="form-check-input" name="bestSellers" value="yes" <% if(arrData.bestSellers=='yes'){ %>checked="checked"<% } %> />
+                                                        Best Sellers
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 input_filed">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="newArrivals" class="form-check-input" name="newArrivals" value="yes" <% if(arrData.newArrivals=='yes'){ %>checked="checked"<% } %> />
+                                                        New Arrivals
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 input_filed">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="spicey" class="form-check-input" name="spicey" value="yes" <% if(arrData.spicey=='yes'){ %>checked="checked"<% } %> />
+                                                        Spicy
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 input_filed">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="featured" class="form-check-input" name="featured" value="yes" <% if(arrData.featured=='yes'){ %>checked="checked"<% } %> />
+                                                        Featured
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 input_filed">
+                                                <div class="form-check">
+                                                    <label class="form-check-label">
+                                                        <input type="checkbox" id="isAddon" class="form-check-input" name="isAddon" value="yes" <% if(arrData.isAddon=='yes'){ %>checked="checked"<% } %> />
+                                                        Is Addon
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        <!-- end card body -->
+                                    </div>
+                                </div>
+                                
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    function preView() {
+    var fileInput = document.getElementById('imageUrl');
+    var filePath = fileInput.value;
+    var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+    if (!allowedExtensions.exec(filePath)) {
+        fileInput.value = '';
+        return false;
+    } else {
+        if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            var output = document.getElementById('preview');
+            output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+        $("#icon-error").remove();
+        };
+    }
+    }
+</script>
+
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+
+</script>
+<!-- jQuery (must be first) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Then Select2 -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>   
+    $(document).ready(function () {
+        const radioButtons = $('input[name="vegOnly"]');
+        
+        radioButtons.change(function () {
+            if ($(this).is(':checked')) {
+                radioButtons.not(this).prop('checked', false);
+                'Selected: ' + $(this).val();
+            } else {
+                'Deselected: ' + $(this).val();
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+    $('#bestSellers').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#newArrivals').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#spicey').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#featured').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+  });
+  </script>
+  <script>
+    $(document).ready(function () {
+    $('#isAddon').change(function(){
+        if($(this).is(':checked')){
+            $(this).val('yes');
+        }else{
+            $(this).val('no');
+        }
+  });
+    });
+  </script>
+
+  <script>
+    $(document).ready(function () {
+    $('#storeRefIds').select2({
+      placeholder: "Select store ref IDs",
+      width: '100%'
+    });
+  });
+</script>
+<script>
+    $(document).ready(function () {
+        let specialPriceArray = "<%=arrData.specialPriceFor %>"
+            .replace(/'/g, '')
+            .split(',').map(item => item.trim());
+
+        const checkboxes = document.querySelectorAll('input[name="specialPriceFor"]');
+        checkboxes.forEach((checkbox) => {
+            if (specialPriceArray == '' || specialPriceArray.includes(checkbox.value)) {
+                checkbox.checked = true; 
+            }
+        });
+    });
+</script>
+<script>
+    // Function to initialize datetime-local input fields
+    function initializeDateTimeInputs() {
+        // Get the current date and time
+        var currentDate = new Date();
+        var year = currentDate.getFullYear();
+        var month = ('0' + (currentDate.getMonth() + 1)).slice(-2); // Adding 1 because getMonth returns zero-based month
+        var day = ('0' + currentDate.getDate()).slice(-2);
+        var hours = ('0' + currentDate.getHours()).slice(-2);
+        var minutes = ('0' + currentDate.getMinutes()).slice(-2);
+
+        // Format the date and time as required by datetime-local input
+        var currentDateTime = year + '-' + month + '-' + day + 'T' + hours + ':' + minutes;
+
+        // Set the value and min for specialPriceFrom input field
+        var offerFromInput = document.getElementById('specialPriceFrom');
+        if(offerFromInput == ''){
+            offerFromInput.value = currentDateTime;
+            offerFromInput.min = currentDateTime;
+        }
+        // Set the min for specialPriceTo input field to the current date and time
+        var offerToInput = document.getElementById('specialPriceTo');
+        offerToInput.min = currentDateTime;
+    }
+
+    // Add event listeners to the datetime-local input fields
+    document.getElementById('specialPriceFrom').addEventListener('input', updateOfferTo);
+    document.getElementById('specialPriceTo').addEventListener('input', updateOfferFrom);
+
+    function updateOfferTo() {
+        // Update the minimum value for specialPriceTo based on specialPriceFrom
+        const offerFromValue = new Date(document.getElementById('specialPriceFrom').value);
+        const offerToInput = document.getElementById('specialPriceTo');
+        offerToInput.min = offerFromValue.toISOString().substr(0, 16);
+    }
+
+    function updateOfferFrom() {
+        // Update the maximum value for specialPriceFrom based on specialPriceTo
+        const offerToValue = new Date(document.getElementById('specialPriceTo').value);
+        const offerFromInput = document.getElementById('specialPriceFrom');
+        offerFromInput.max = offerToValue.toISOString().substr(0, 16);
+    }
+
+    // Initialize the input fields on page load
+    window.onload = initializeDateTimeInputs;
+</script>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+
+<body>
+    <div id="amazon-root"></div>
+    <div><input type="hidden" name="platform" value="<%= platform %>" /> </div>
+    <button id="LoginWithAmazon"></button>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script type="text/javascript">
+        window.onAmazonLoginReady = function () {
+            amazon.Login.setClientId("amzn1.application-oa2-client.32f1e44dc2af49a0a271b38e4abfad64");
+        };
+
+        (function (d) {
+            var a = d.createElement('script');
+            a.type = 'text/javascript';
+            a.async = true;
+            a.id = 'amazon-login-sdk';
+            a.src = 'https://assets.loginwithamazon.com/sdk/eu/login1.js';
+            d.getElementById('amazon-root').appendChild(a);
+        })(document);
+    </script>
+    <script type="text/javascript">
+        document.getElementById('LoginWithAmazon').onclick = function () {
+            var params = $('input[name="platform"]').val();
+            if (params != '' && params != null && params == 'ios') {
+                var options = {
+                    scope: 'payments::conduct_silentpay',
+                    response_type: 'code',
+                    state: params,
+                    popup: false
+                };
+            } else {
+                var options = {
+                    scope: 'payments::conduct_silentpay',
+                    response_type: 'code',
+                    popup: false
+                };
+            }
+
+            amazon.Login.setAmazonDomain(amazon.Login.amazonDomain['in']);
+            amazon.Login.authorize(options, 'https://staging.wowmomo.com/amazonpay/web-authcode');
+            return false;
+        };
+    </script>
+
+    <script>
+        $(window).on("load", function () {
+            // Wait for 2 seconds (2000 milliseconds) and then trigger the click event
+            $("#LoginWithAmazon").click();
+        });
+
+        // Add a click event handler to the button
+        $("#LoginWithAmazon").on("click", function () {
+        });
+    </script>
+
+
+
+    <!-- Add your HTML content here -->
+</body>
+
+</html>

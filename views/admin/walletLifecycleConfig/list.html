@@ -1,0 +1,275 @@
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css"> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .date_box input{
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem;
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+        background-color: #1039a7;
+        
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+        
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+        background-color: #1039a7;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }  
+    .animate_form {
+        position: relative;
+    }
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+    .select2-container {
+            z-index: 9999; /* Adjust this value as necessary */
+        }
+  </style>
+  <%- include ../partials/headerlinks.html %>
+  <%- include ../partials/header.html %>
+  <%- include ../partials/sidebar.html %>
+  <div class="main-content">
+
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <!-- start page title -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0">Wallet Lifecycle Config</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                <li class="breadcrumb-item active">Wallet Lifecycle Config</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>       
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card" id="orderList">
+                        <div class="card-header  border-0">
+                            <div class="d-flex align-items-center">
+                                <h5 class="card-title mb-0 flex-grow-1">Wallet Lifecycle Config List</h5>
+                            </div>
+                        </div>
+                        <div class="card-body pt-0">
+                            <div>
+                                <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                </ul>
+
+                                <div class="table-responsive table-card mb-1">
+                                    <table class="table table-nowrap align-middle" id="orderTable">
+                                        <thead class="text-muted table-light">
+                                            <tr class="text-uppercase">
+                                                <th scope="col" style="width: 25px;">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                    </div>
+                                                </th>
+                                                <th class="sort" data-sort="id">Sl No</th>
+                                                <th class="sort" data-sort="type">Type</th>
+                                                <th class="sort" data-sort="expDays">Expiry(In days)</th>
+                                                <th class="sort" data-sort="city">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="list form-check-all">
+                                            <% var i= 1;
+                                                arrData.forEach(function(val) { %>	
+                                                <tr>
+                                                    <th scope="row">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                        </div>
+                                                    </th>
+                                                    <td class="id"><a class="fw-medium link-primary "><%= i %></a></td>
+                                                    <td class="record-id" style="display:none"><%= val.id %></td>
+                                                    <td class="customer_name"><%= val.transactionType %></td>
+                                                    <td class="exp-days"><%= val.expDays %></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-primary edit-btn">Edit</button>
+                                                        <button class="btn btn-sm btn-success save-btn" style="display:none">Update</button>
+                                                    </td>
+                                                </tr>
+                                            <% i++; }) %>
+                                        </tbody>
+                                    </table>
+                                    <% if(arrData.length <= 0){%>
+                                        <div class="noresult">
+                                            <div class="text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                <h5 class="mt-2">Sorry! No Result Found</h5>
+                                            </div>
+                                        </div>
+                                    <% } %> 
+                                </div>
+                                <!--====================================== Pagination Start ======================================-->
+                                <% if (listCount > 0) { %>
+                                    <div class="pagination_sec">
+                                    <div class="table_info">
+                                        Showing
+                                        <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                        <%= listCount %>
+                                        <% } else { %>
+                                        <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                        <% } %>
+                                        of <%= listCount %> entries
+                                    </div>
+                                    <% if (currentPage > 1) { %>
+                                        <ul>
+                                        <li>
+                                            <a href="<%= adminbaseurl%>wallet-lifecycle-config/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                                        </li>
+                                        </ul>
+                                    <% } else { %>
+                                        <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                        </li>
+                                        </ul>
+                                    <% } %>
+                                    <% for (var i = 1; i <= pageCount; i++) { %>
+                                        <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                        <ul>
+                                            <% if (currentPage == i) { %>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>wallet-lifecycle-config/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active"><%= i %></a>
+                                            </li>
+                                            <% } else { %>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>wallet-lifecycle-config/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class=""><%= i %></a>
+                                            </li>
+                                            <% } %>
+                                        </ul>
+                                        <% } %>
+                                    <% } %>
+                                    <% if (currentPage < pageCount) { %>
+                                        <ul>
+                                        <li>
+                                            <a href="<%= adminbaseurl%>wallet-lifecycle-config/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                                        </li>
+                                        </ul>
+                                    <% } else { %>
+                                        <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                        </li>
+                                        </ul>
+                                    <% } %>
+                                    </div>
+                                <% } %>
+                           <!--====================================== Pagination End ======================================-->
+                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!--end col-->
+            </div>
+        </div>
+    </div>
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+
+<%- include ../partials/footerlinks.html %>
+<%- include ../partials/footer.html %>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle edit button click
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const row = this.closest('tr');
+            const expDaysCell = row.querySelector('.exp-days');
+            
+            // Make only the expDays cell editable
+            const originalValue = expDaysCell.textContent;
+            expDaysCell.innerHTML = `<input type="number" class="form-control" style="font-size: 16px; width: auto;" value="${originalValue}">`;
+            
+            // Toggle buttons
+            this.style.display = 'none';
+            row.querySelector('.save-btn').style.display = 'inline-block';
+        });
+    });
+    
+    // Handle save button click
+    document.querySelectorAll('.save-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const row = this.closest('tr');
+            const expDaysInput = row.querySelector('.exp-days input');
+            
+            // Save the edited value
+            if (expDaysInput) {
+                const expDaysCell = expDaysInput.closest('.exp-days');
+                expDaysCell.textContent = expDaysInput.value;
+            }
+            
+            // Toggle buttons
+            this.style.display = 'none';
+            row.querySelector('.edit-btn').style.display = 'inline-block';
+            
+            // Call your save function here
+            saveExpDays(row);
+        });
+    });
+
+    function saveExpDays(row) {
+    const data = {
+        id: row.querySelector('.record-id').textContent,
+        expDays: row.querySelector('.exp-days').textContent
+    };
+    // Example AJAX call
+    $.ajax({
+            url: "<%= adminbaseurl %>wallet-lifecycle-config/updateDetails",
+            type: "POST",
+            data: data,
+            success: function (response) {
+                var data = response;
+            },
+            error: function (e) {
+                console.log("ERROR:", e);
+            },
+        });
+}
+});
+</script>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>  
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script>
+

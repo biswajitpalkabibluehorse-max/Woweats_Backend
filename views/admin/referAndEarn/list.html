@@ -1,0 +1,335 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+
+<style>
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+ .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+ .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+ .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+ .pagination_sec ul li a:hover{ background:#e8f0fe;}
+ .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+ .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+ .pagination_sec ul{
+     padding-left: 0rem;
+ }
+ </style>
+ <%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">Refer And Earn List</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Refer And Earn List</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card" id="orderList">
+                            <div class="card-header  border-0">
+                                <div class="d-flex align-items-center">
+                                    <h5 class="card-title mb-0 flex-grow-1">Refer And Earn List</h5>
+                                    <div class="flex-shrink-0">
+                                        <a class="btn btn-success add-btn" href="<%= adminbaseurl %>referAndEarn/view" id="create-btn"><i class="ri-add-line align-bottom me-1"></i> Create Refer&Earn</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="card-body border border-dashed border-end-0 border-start-0">
+                                <form>
+                                    <div class="row g-3">
+                                        <div class="col-xxl-5 col-sm-6">
+                                            <div class="search-box">
+                                                <input type="text" class="form-control search" placeholder="Search for title, status or something..." name="searchText" value="<%= searchItem %>" id="searchInput">
+                                                <i class="ri-search-line search-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-2 col-sm-2">
+                                            <button type="button" class="btn btn-primary" onclick="searchItem()">Search</button>
+                                            <button type="button" class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+                                        </div>
+                                        <!- - <div class="col-xxl-2 col-sm-2">
+                                            <button type="button" class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+                                        </div> - ->
+                                    </div>
+                                    <!- -end row- ->
+                                </form>
+                            </div> -->
+                            <div class="card-body pt-0">
+                                <div>
+                                    <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                    </ul>
+
+                                    <div class="table-responsive table-card mb-1">
+                                        <table class="table table-nowrap align-middle" id="orderTable">
+                                            <thead class="text-muted table-light">
+                                                <tr class="text-uppercase">
+                                                    <!-- <th scope="col" style="width: 25px;">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                        </div>
+                                                    </th> -->
+                                                    <th class="sort" data-sort="id">Sl No</th>
+                                                    <th class="sort" data-sort="title">Title</th>
+                                                    <th class="sort" data-sort="title">Cashback value</th>
+                                                    <th class="sort" data-sort="title">Minimum Referel Limit</th>
+                                                    <th class="sort" data-sort="status">status</th>
+                                                    <th class="sort" data-sort="city">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="list form-check-all">
+                                                <% var i= 1;
+                                                    arrData.forEach(function(val) { %>	
+                                                    <tr>
+                                                        <!-- <th scope="row">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                            </div>
+                                                        </th> -->
+                                                        <td class="id"><a class="fw-medium link-primary "><%= i %></a></td>
+                                                        <td class="customer_name"><%= val.title %></td>
+                                                        <td class="customer_name"><%= val.cashbackValue %></td>
+                                                        <td class="customer_name"><%= val.minReferelLimit %></td>
+                                                        <td class="status">
+                                                            <%if(val.status=='Yes' || val.status=='yes') {%> <span class="badge badge-soft-warning text-uppercase">Active</span><% } else {%> <span class="badge badge-soft-warning text-uppercase">Inactive</span> <% } %>
+                                                        </td>
+                                                        <td>
+                                                            <ul class="list-inline hstack gap-2 mb-0">
+                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
+                                                                    <a href="<%= adminbaseurl%>referAndEarn/view/<%= val.id %>" class="text-primary d-inline-block edit-item-btn">
+                                                                        <i class="ri-pencil-fill fs-16"></i>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
+                                                                    <a class="text-danger d-inline-block remove-item-btn" data-bs-toggle="modal" href="#deleteRecordModal">
+                                                                        <i class="ri-delete-bin-5-fill fs-16 delete-icon" id="<%=val.id%>"></i>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                <% i++; }) %>
+                                            </tbody>
+                                        </table>
+                                        <!-- Modal -->
+                                      <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="mt-2 text-center">
+                                                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                                                        <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                            <h4>Are you sure ?</h4>
+                                                            <p class="text-muted mx-4 mb-0">Are you sure you want to remove this record ?</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                        <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                                                        <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes, Delete It!</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--end modal -->
+                                        <% if(arrData.length <= 0){%>
+                                            <div class="noresult">
+                                                <div class="text-center">
+                                                    <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                    <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                </div>
+                                            </div>
+                                        <% } %> 
+                                    </div>
+                                    <!--====================================== Pagination Start ======================================-->
+                                    <% if (listCount > 0) { %>
+                                        <div class="pagination_sec">
+                                        <div class="table_info">
+                                            Showing
+                                            <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                            <%= listCount %>
+                                            <% } else { %>
+                                            <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                            <% } %>
+                                            of <%= listCount %> entries
+                                        </div>
+                                        <% if (currentPage > 1) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>referAndEarn/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        <% for (var i = 1; i <= pageCount; i++) { %>
+                                            <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                            <ul>
+                                                <% if (currentPage == i) { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>referAndEarn/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active"><%= i %></a>
+                                                </li>
+                                                <% } else { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>referAndEarn/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class=""><%= i %></a>
+                                                </li>
+                                                <% } %>
+                                            </ul>
+                                            <% } %>
+                                        <% } %>
+                                        <% if (currentPage < pageCount) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>referAndEarn/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        </div>
+                                    <% } %>
+                               <!--====================================== Pagination End ======================================-->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--end col-->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var delete_homePageOffer_id = null;
+        $(".delete-icon").click(function () {
+            delete_homePageOffer_id = $(this).attr('id');
+        });
+
+        $("#delete-record").click(function () {
+            if (delete_homePageOffer_id > 0) {
+                $.ajax({
+                    type: "POST",
+                    url: "<%= adminbaseurl %>/referAndEarn/delete",
+                    data: {
+                        "id": delete_homePageOffer_id
+                    },
+                    dataType: "json",
+                    success: function (resp) {
+                        resp = JSON.parse(JSON.stringify(resp));
+                        if (resp.success == true) {
+                            Swal.fire(
+                                resp.message,
+                                '',
+                                'success',
+                            ).then(function () {
+                                location.reload();
+                            })
+                        }
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        if (error.success) {
+                            Swal.fire(
+                                error.message,
+                                '',
+                                'error',
+                            )
+                        }
+                    }
+                });
+            }
+        });
+    
+    
+    
+    
+    });
+</script>
+<script type="text/javascript">
+    function display1() {
+        var c = 0;
+        var element = document.activeElement;
+        while (c < 1) {
+            responsiveVoice.speak(element.value, "Hindi Female");
+            c++;
+        }
+    }
+    window.onload = function () {
+        document.getElementById("wel").focus();
+    };
+    function savetext() {
+        var cookieValue = document.activeElement.innerHTML;
+        responsiveVoice.speak(cookieValue, "Hindi Female");
+    }
+
+    function getval(cat) {
+        window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+    }
+
+</script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>
+    function searchItem() {
+        const searchText = $('input[name="searchText"]').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>referAndEarn/list/1?searchText=${searchText}`
+    };
+</script>
+
+
+<script>
+    function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    
+    searchItem();
+}
+    </script>

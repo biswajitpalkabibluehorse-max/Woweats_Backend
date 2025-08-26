@@ -1,0 +1,417 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+
+<style>
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+ .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+ .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+ .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+ .pagination_sec ul li a:hover{ background:#e8f0fe;}
+ .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+ .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+ .pagination_sec ul{
+     padding-left: 0rem;
+ }
+ #gen-info{
+    width: 38%;
+    background-color: #eee;
+    padding: 15px 15px;
+    border: 1px solid #999;
+    margin-top: 50px;
+    /* margin-left: 1%; */
+    margin-left: 10px;
+ }
+ .csv_box{
+    margin-top: 10px;
+ }
+ .csv_box button:nth-child(1){
+    padding: 3px 10px;
+    border-radius: 5px;
+    background-color: #0ab39c;
+    color: #fff;
+    border: none;
+ }
+ .csv_box button:nth-child(2){
+    border: none;
+    float: right;
+ }
+ a.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+ </style>
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<% if(messages!='') {%>
+    <div class="alert alert-secondary alert-dismissible alert-solid alert-label-icon fade show alert_customize" role="alert" id="succ_msg">
+        <i class="ri-check-double-line label-icon"></i><strong>Success</strong> - <%=messages%>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<%}%>                
+<% if(errors!='') {%>
+    <div class="alert alert-danger alert-dismissible alert-solid alert-label-icon fade show alert_customize" role="alert" id="err_msg">
+        <i class="ri-error-warning-line label-icon"></i><strong>Error</strong> - <%=errors%>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>   
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">STORES</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item active">Stores</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card" id="orderList">
+                            <div class="card-header  border-0">
+                                <div class="d-flex align-items-center">
+                                    <h5 class="card-title mb-0 flex-grow-1">Store List</h5>
+                                    <% if (checkRolePermission(rolePermissions, 3, 12 )|| role == 'superAdmin') { %>
+                                    <div class="flex-shrink-0">
+                                        <a class="btn btn-success add-btn" href="<%= adminbaseurl %>store/view" id="create-btn"><i class="ri-add-line align-bottom me-1"></i> Create Store</a>
+                                    </div>
+                                    <% } else {%> 
+
+                                        <% } %>  
+                                </div>
+                            </div>
+                            <div class="card-body border border-dashed border-end-0 border-start-0">
+                                    <div class="row g-3">
+                                        <div class="col-xxl-5 col-sm-6">
+                                            <div class="search-box">
+                                                <input type="text" class="form-control search" placeholder="Search for store name, email, store status or something..." name="searchText" value="<%= searchItem %>" id="searchInput">
+                                                <i class="ri-search-line search-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-2 col-sm-2">
+                                            <button type="button" class="btn btn-primary" onclick="searchItem()">Search</button>
+                                            <button type="button" class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+                                        </div>
+                                        <div class="col-xxl-2 col-sm-2">
+                                            <a class="btn btn-success add-btn" onclick="csvExport()" id="create-btn"><i class="ri-add-line align-bottom me-1"></i> Export</a>
+                                        </div>
+                                    </div>
+                                    <form id="category-info" name="forms" class="form-horizontal form-label-left" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>store-upload/add">
+                                        <div class="row g-3">
+                                            <div id="gen-info" class="tab-pane fade in active show">
+                                                <div class="animate_form field">
+                                                    <label>Import CSV file: <span class="text-danger">*</span></label>
+                                                    <input type="file" id="product_upload" name="product_upload" accept=".csv" required />
+                                                </div>
+                                                <div class="csv_box mt-3">
+                                                    <button type="submit" class="btn btn-primary" style="margin-right: 10px;">Import</button>
+                                                    <a href="<%= adminbaseurl %>StoreUploadTemp.csv"  download>
+                                                        <i class="fa fa-download"></i> Download sample CSV
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                            </div>
+                            <div class="card-body pt-0">
+                                <div>
+                                    <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                    </ul>
+
+                                    <div class="table-responsive table-card mb-1">
+                                        <table class="table table-nowrap align-middle" id="orderTable">
+                                            <thead class="text-muted table-light">
+                                                <tr class="text-uppercase">
+                                                    <th scope="col" style="width: 25px;">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                        </div>
+                                                    </th>
+                                                    <th class="sort" data-sort="slNo">Sl No</th>
+                                                    <th class="sort" data-sort="id">Id</th>
+                                                    <th class="sort" data-sort="refId">Ref Id</th>
+                                                    <th class="sort" data-sort="brandName">Brand Name</th>
+                                                    <th class="sort" data-sort="title">Title</th>
+                                                    <th class="sort" data-sort="title">Sync Status</th>
+                                                    <th class="sort" data-sort="status">Status</th>
+                                                    <th class="sort" data-sort="city">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="list form-check-all">
+                                                <% var i= 1;
+                                                    arrData.forEach(function(val) { %>	
+                                                    <tr>
+                                                        <th scope="row">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                            </div>
+                                                        </th>
+                                                        <td class="id"><a class="fw-medium link-primary "><%= i %></a></td>
+                                                        <td class="customer_name"><%= val.id %></td>
+                                                        <td class="customer_name"><%= val.refId %></td>
+                                                        <td class="customer_name"><%= val.brandName %></td>
+                                                        <td class="customer_name"><%= val.storeName %></td>                                                        
+                                                        <td class="customer_name"><%= val.menuSatatus %></td>                                                        
+                                                        <td class="status">
+                                                            <%if(val.status=='Yes' || val.status=='yes') {%> 
+                                                                <span class="badge badge-soft-warning text-uppercase" style="color: #35be31;">Active</span>
+                                                            <% } else if(val.status=='Archive' || val.status=='archive'){%> 
+                                                                <span class="badge badge-soft-warning text-uppercase">Archive</span> 
+                                                            <% } else {%> 
+                                                                <span class="badge badge-soft-warning text-uppercase">Inactive</span> 
+                                                            <% } %>
+                                                        </td>
+                                                        <td>
+                                                            <ul class="list-inline hstack gap-2 mb-0">
+                                                                <% if (checkRolePermission(rolePermissions, 3, 13 )|| role == 'superAdmin') { %>
+                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
+                                                                    <a href="<%= adminbaseurl%>store/view/<%= val.id %>?page=<%= currentPage %>&pagesize=<%= pageSize %>" class="text-primary d-inline-block edit-item-btn">
+                                                                        <i class="ri-pencil-fill fs-16"></i>
+                                                                    </a>
+                                                                </li>
+                                                                <% } else { %>
+                                                                    <% } %>
+                                                                    <% if((val.menuSatatus == 'Pending' || val.menuSatatus == 'pending') && val.status != 'Archive') { %>
+                                                                        <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Sync Menu">
+                                                                            <a href="<%= adminbaseurl %>store/storeMenuSync/<%= val.refId %>?page=<%= currentPage %>&pagesize=<%= pageSize %>" class="text-primary d-inline-block edit-item-btn">
+                                                                                <i class="ri-menu-add-line fs-16"></i>
+                                                                            </a>
+                                                                        </li>
+                                                                    <% } else if(val.menuSatatus == 'Inprogress' || val.menuSatatus == 'inprogress') { %>
+                                                                        <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Sync Menu">
+                                                                            <a href="<%= adminbaseurl %>store/storeMenuSync/<%= val.refId %>?page=<%= currentPage %>&pagesize=<%= pageSize %>" class="text-primary d-inline-block edit-item-btn disabled">
+                                                                                <i class="ri-menu-add-line fs-16"></i>
+                                                                            </a>
+                                                                        </li>
+                                                                    <% } %>
+                                                                     
+                                                                <% if (checkRolePermission(rolePermissions, 3, 14 )|| role == 'superAdmin') { %> 
+                                                                <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
+                                                                    <a class="text-danger d-inline-block remove-item-btn" data-bs-toggle="modal" href="#deleteRecordModal">
+                                                                        <i class="ri-delete-bin-5-fill fs-16 delete-icon" id="<%=val.id%>"></i>
+                                                                    </a>
+                                                                </li>
+                                                                <% } else {%> 
+
+                                                                    <% } %>  
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                <% i++; }) %>
+                                            </tbody>
+                                        </table>
+                                        <div class="noresult" style="display: none">
+                                            <div class="text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                <p class="text-muted">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                            </div>
+                                        </div>
+                                        <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="mt-2 text-center">
+                                                            <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                                                            <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                                <h4>Are you sure ?</h4>
+                                                                <p class="text-muted mx-4 mb-0">Are you sure you want to remove this record ?</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                            <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                                                            <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes, Delete It!</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--====================================== Pagination Start ======================================-->
+                                    <% if (listCount > 0) { %>
+                                        <div class="pagination_sec">
+                                        <div class="table_info">
+                                            Showing
+                                            <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                            <%= listCount %>
+                                            <% } else { %>
+                                            <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                            <% } %>
+                                            of <%= listCount %> entries
+                                        </div>
+                                        <% if (currentPage > 1) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>store/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Prev</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        <% for (var i = 1; i <= pageCount; i++) { %>
+                                            <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                            <ul>
+                                                <% if (currentPage == i) { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>store/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active" ><%= i %></a>
+                                                </li>
+                                                <% } else { %>
+                                                <li>
+                                                    <a href="<%= adminbaseurl%>store/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="" ><%= i %></a>
+                                                </li>
+                                                <% } %>
+                                            </ul>
+                                            <% } %>
+                                        <% } %>
+                                        <% if (currentPage < pageCount) { %>
+                                            <ul>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>store/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } else { %>
+                                            <ul>
+                                            <li>
+                                                <a href="javascript:void(0)" class="disable">Next</a>
+                                            </li>
+                                            </ul>
+                                        <% } %>
+                                        </div>
+                                    <% } %>
+                               <!--====================================== Pagination End ======================================-->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--end col-->
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include("../partials/footerlinks.html") %>
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    $(document).ready(function() {
+        var delete_store_id = null;
+        $(".delete-icon").click(function() {
+            delete_store_id = $(this).attr('id');
+        });
+
+        $("#delete-record").click(function() {
+            if (delete_store_id > 0) {
+                $.ajax({
+                    type: "POST",
+                    url: "<%= adminbaseurl %>/store/delete",
+                    data: {
+                        "id": delete_store_id
+                    },
+                    dataType: "json",
+                    success: function(resp) {
+                        resp = JSON.parse(JSON.stringify(resp));
+                        if (resp.success == true) {
+                            Swal.fire(
+                            resp.message,
+                            '',
+                            'success',
+                            ).then(function() {
+                                location.reload();
+                            })
+                        }
+                    },
+                    error: function(error) {
+                        console.log(error);
+                        if (error.success) {
+                            Swal.fire(
+                                error.message,
+                                '',
+                                'error',
+                            )
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function(event) {
+        if (event.key === 'Enter') {
+            searchItem();
+        }
+    });
+
+    function searchItem() {
+        const searchText = $('input[name="searchText"]').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>store/list/1?searchText=${searchText}`
+    };
+</script>
+
+<script>
+    function csvExport() {
+        const searchText = $('input[name="searchText"]').map(function() {
+        return $(this).val();
+        }).get();
+        window.location.href = `<%= adminbaseurl%>store/exportCsv/1?searchText=${searchText}`
+    };
+</script>
+
+
+<script>
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        searchItem();
+    }
+</script>
+<script>
+    document.getElementById('category-info').addEventListener('submit', function(e) {
+        const fileInput = document.getElementById('product_upload');
+        if (!fileInput.value) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'warning',
+                title: 'Missing file!',
+                text: 'Please select a CSV file before importing.'
+            });
+        }
+    });
+</script>

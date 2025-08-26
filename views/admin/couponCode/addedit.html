@@ -1,0 +1,1065 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    .revenue_btn button {
+        background-color: #eaf1fe;
+        color: #3577f1;
+    }
+
+    .date_box input {
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }    
+
+    .dwn {
+        position: absolute;
+        right: 4%;
+        top: 60%;
+        font-size: 12px;
+        font-weight: 100;
+    }
+
+    .animate_form {
+        position: relative;
+    }
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+    /* .select2-container .selection{
+        display: flex;
+    } */
+     .use_auto{
+        margin-top: 5px;
+        display: flex;
+        gap: 6px;
+     }
+     .coupon_text{
+        padding-top: 5px;
+     }
+     .genaral_information_body .col-lg-6:first-child{
+         margin-bottom: 0 !important;
+     }
+     .genaral_information_body .col-lg-6:nth-child(2){
+         margin-bottom: 0 !important;
+     }
+</style>
+
+<%- include ../partials/headerlinks.html %>
+    <%- include ../partials/header.html %>
+        <%- include ../partials/sidebar.html %>
+            <div class="main-content">
+                
+                <div class="page-content">
+                    <div class="container-fluid">
+                        
+                        <!-- start page title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                    <h4 class="mb-sm-0">
+                                        <%=title%>
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                            <li class="breadcrumb-item"><a href="<%= adminbaseurl %>couponCode/list/1">Deal Code List</a></li>
+                                            <li class="breadcrumb-item active"><%= title %></li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+<div class="row">
+    <div class="col-lg-12">
+        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post"
+            action="<%= adminbaseurl %>couponCode/addOrUpdate">
+            <div class="row">
+                <div class="clearfix"></div>
+                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Genaral Information</h5>
+                        </div>
+
+                        <div class="card-body genaral_information_body">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                    <label class="form-label" for="title">Title<span
+                                            class="text-danger"></span></label>
+                                    <input type="text" class="form-control" id="title" name="title"
+                                        value="<%= arrData ? arrData.title : '' %>" placeholder="Enter Title">
+                                    <div class="invalid-feedback">Please Enter Title.</div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6 col-sm-12 mb-2 use_box">
+                                    <label class="form-label" for="couponCode">Coupon Code<span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="couponCode" name="couponCode"
+                                        value="<%= arrData ? arrData.couponCode : '' %>" placeholder="Enter Deal Code"
+                                        required>
+                                    <div class="invalid-feedback">Please Enter Coupon Code.</div>
+                                    <div class="use_auto">
+                                        <input type="checkbox" id="autoGenerate" class="form-check-input" name="autoGenerate" value="yes" <% if(arrData.autoGenerate=='yes'){ %>checked="checked"<% } %> />
+                                        <label class="form-label" for="couponCode">Use Auto Generation<span
+                                        class="text-danger"></span></label>
+                                        <!-- <input type="checkbox" id="autoGenerate" class="form-check-input" name="autoGenerate" value="yes" <% if(arrData.autoGenerate=='yes'){ %>checked="checked"<% } %> /> -->
+                                    </div>
+                                </div>                            
+
+                                <!-- <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                    <label class="form-label" for="couponCode">Use Auto Generation<span
+                                        class="text-danger"></span></label>
+                                        <input type="checkbox" id="autoGenerate" class="form-check-input" name="autoGenerate" value="yes" <% if(arrData.autoGenerate=='yes'){ %>checked="checked"<% } %> />
+                                </div> -->
+
+                                <div id="autoGenerateDataDiv" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                            <label for="status" class="form-label">Coupon Format<span class="text-danger">*</span></label>
+                                            <select class="form-select mb-3" aria-label="Default select example" id="couponFormat" name="couponFormat">
+                                                <option <% if(arrData.status=='Alphanumeric' ){ %>selected="selected" <% }%> value="Alphanumeric">Alphanumeric </option>
+                                                <option <% if(arrData.status=='Number' ){ %>selected="selected" <% }%> value="Number">Number </option>
+                                                <option <% if(arrData.status=='Character' ){ %>selected="selected" <% }%> value="Character">Character </option>
+                                            </select>
+                                        </div>
+        
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                            <label class="form-label" for="title">Coupon Quantity<span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="couponQuantity" name="couponQuantity"
+                                                value="<%= arrData ? arrData.couponQuantity : '' %>" placeholder="Enter Coupon Quantity">
+                                            <div class="invalid-feedback">Please Enter Coupon Quantity.</div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                            <label class="form-label" for="title">Coupon Length<span
+                                                    class="text-danger">*</span></label>
+                                            <input type="number" class="form-control" id="codeLength" name="codeLength"
+                                                value="<%= arrData ? arrData.codeLength : '' %>" placeholder="Enter code Length">
+                                                <p class="coupon_text">Excluding prefix and suffix</p>
+                                            <div class="invalid-feedback">Please Enter code Length.</div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                            <label class="form-label" for="title">Code Prefix<span
+                                                    class="text-danger"></span></label>
+                                            <input type="text" class="form-control" id="codePrefix" name="codePrefix"
+                                                value="<%= arrData ? arrData.codePrefix : '' %>" placeholder="Enter code Prefix">
+                                            <div class="invalid-feedback">Please Enter code Prefix.</div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+                                            <label class="form-label" for="title">Code Suffix<span
+                                                    class="text-danger"></span></label>
+                                            <input type="text" class="form-control" id="codeSuffix" name="codeSuffix"
+                                                value="<%= arrData ? arrData.codeSuffix : '' %>" placeholder="Enter code Suffix">
+                                            <div class="invalid-feedback">Please Enter code Suffix.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-md-6">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input type="checkbox" id="newArrivals" class="form-check-input" name="newArrivals" value="yes" <% if(arrData.newArrivals=='yes'){ %>checked="checked"<% } %> />
+                                            New Arrivals
+                                        </label>
+                                    </div>
+                                </div> -->
+                            </div>
+                            <!-- </div> -->
+
+                            <!-- <div class="card-body"> -->
+                            <div class="animate_form field mb-1">
+                                <label class="form-label" for="description">Description<span></span></label>
+                                <textarea class="form-control" id="" name="description" placeholder="Enter Description"
+                                    rows="4"><%= arrData ? arrData.description : '' %></textarea>
+                                <div class="invalid-feedback">Please enter a description.</div>
+                            </div>
+                            <!-- <div class="row"> -->
+                            <!-- <% if(offerFromDateTime){%>                                
+                                    <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 12px" id="offerFromDiv">
+                                        <label class="form-label" for="offerFrom">Offer From<span></span></label>
+                                        
+                                        <input type="datetime-local" class="form-control" id="" name="offerFrom"
+                                            value="<%= offerFromDateTime %>" placeholder="Enter Offer From">
+                                        <div class="invalid-feedback">Please Enter Offer From.</div>
+                                    </div>                                
+                                <% } else {%>
+                                        <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 12px" id="offerFromDiv">
+                                            <label class="form-label" for="offerFrom">Offer From<span></span></label>
+                                            
+                                            <input type="datetime-local" class="form-control" id="offerFrom"
+                                                name="offerFrom" value="" placeholder="Enter Offer From">
+                                            <div class="invalid-feedback">Please Enter Offer From.</div>
+                                        </div>
+                                    <%}%>
+                                            <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 12px" id="offerToDiv">
+                                                <label class="form-label" for="offerTo">Offer
+                                                    To<span></span></label>
+                                                <input type="datetime-local" class="form-control" id="offerTo"
+                                                    name="offerTo" value="<%= offerToDateTime %>"
+                                                    placeholder="Enter Offer To">
+                                                <div class="invalid-feedback">Please Enter Offer To.</div>
+                                            </div>
+                                    </div> -->
+                            <!-- <div class="row"> -->
+                                <!-- <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 12px" id="brandidsDiv">
+                                    <div class="animate_form field mb-1 corporate_box">
+                                        <label>Brand <span class="text-danger">*</span></label>
+                                        <select class="form-control" name="brandids" id="brandids" multiple required>
+                                            <option value=""> Select </option>
+                                            <% brandList.forEach(function(brand){ %>
+                                                <option value="<%=brand.id%>" <% if (arrData.brandids &&
+                                                    arrData.brandids.split(`,`).includes(brand.id.toString())) { %>
+                                                    selected="selected"
+                                                    <% } %>
+                                                        ><%=brand.name %>
+                                                </option>
+                                                <% }) %>
+                                        </select>
+                                        <div class="invalid-feedback">Please select Brand.</div>
+                                    </div>
+                                </div> -->
+                                <!-- <div class="col-lg-6 col-md-6 col-sm-12" style="margin-top: 12px" id="brandidsDiv">
+                                    <div class="animate_form field mb-1 corporate_box">
+                                        <label>Store <span class="text-danger"></span></label>
+                                        <select class="form-control" name="storeId" id="storeId" multiple>
+                                            <option value=""> Select </option>
+                                            <% storeList.forEach(function(store){ %>
+                                                <option value="<%=store.id%>" <% if (arrData.storeId &&
+                                                    arrData.storeId.split(`,`).includes(store.id.toString())) { %>
+                                                    selected="selected"
+                                                    <% } %>
+                                                        ><%=store.storeName %>
+                                                </option>
+                                                <% }) %>
+                                        </select>
+                                        <div class="invalid-feedback">Please select Store.</div>
+                                    </div>
+                                </div> -->
+                                <!-- <div class="col-lg-6 col-md-6 col-sm-12 mb-2" style="margin-top: 12px" id="minCartvalueDiv">
+                                    <label class="form-label" for="minCartvalue">Min Cart
+                                        Value<span></span></label>
+                                    <input type="text" class="form-control" id="minCartvalue" name="minCartvalue"
+                                        value="<%= arrData ? arrData.minCartvalue : '' %>"
+                                        placeholder="Enter Min Cart Value">
+                                    <div class="invalid-feedback">Please Enter Min Cart Value.
+                                    </div>
+                                </div> -->
+                            <!-- </div> -->
+                            <!-- <div class="card-body"> -->
+                            <!-- <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-12 mb-2" style="margin-top: 7px">
+                                    <label for="discountType" class="form-label">Discount
+                                        Type<span class="text-danger">*</span></label>
+                                    <select class="form-select mb-3 chose-type-discount"
+                                        aria-label="Default select example" id="discountType" name="discountType"
+                                        onchange="onTypeChange()" required>
+                                        <option value=""> Select </option>
+                                        <option <% if(arrData.discountType=='fixed' ){ %>
+                                            selected="selected" <% }%> value="fixed">Fixed
+                                        </option>
+                                        <option <% if(arrData.discountType=='percentage' ){ %>
+                                            selected="selected" <% }%>
+                                                value="percentage">Percentage</option>
+                                        <option <% if(arrData.discountType=='item' ){ %>
+                                            selected="selected" <% }%> value="item">Item
+                                        </option>
+                                        <option <% if(arrData.discountType=='value' ){ %>
+                                            selected="selected" <% }%> value="value">Value
+                                        </option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select discount type.</div>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-12 mb-2" style="margin-top: 7px" id="discountValueDiv">
+                                    <label class="form-label" for="discountValue">Discount Value<span
+                                            class="text-danger"></span><span id="discountValue" style="color: black;">
+                                            <%if(arrData.discountType=='fixed'){%>
+
+                                                <%}else if(arrData.discountType=='percentage' ){%>
+                                                    (in %)
+                                                    <%}else{%>
+                                                        <%}%>
+                                        </span></label>
+                                    <input type="text" class="form-control" id="discountValue" name="discountValue"
+                                        value="<%= arrData ? arrData.discountValue : '' %>"
+                                        placeholder="Enter Discount Value">
+                                    <div class="invalid-feedback">Please Enter Discount Value.</div>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-12 mb-2" style="margin-top: 7px" id="maxDiscountValueDiv">
+                                    <label class="form-label" for="maxDiscountValue">Max
+                                        Discount Value<span></span></label>
+                                    <input type="text" class="form-control" id="maxDiscountValue"
+                                        name="maxDiscountValue" value="<%= arrData ? arrData.maxDiscountValue : '' %>"
+                                        placeholder="Enter Max Discount Value">
+                                    <div class="invalid-feedback">Please Enter Max Discount
+                                        Value.</div>
+                                </div>
+                            </div> -->
+                            <!-- <% if(arrData && arrData.discountType=='item' ) {%>
+                            <div class="row">                                
+                                    <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="sameitemDiv">
+                                        <label for="sameitem" class="form-label">Item
+                                            Type<span></span></label>
+                                        <select class="form-select mb-3" aria-label="Default select example"
+                                            id="sameitem" name="sameitem" onchange="onItemChange()">
+                                            <option <% if(arrData.sameitem=='yes' ){ %>selected="selected"
+                                                <% }%> value="yes">Same
+                                            </option>
+                                            <option <% if(arrData.sameitem=='no' ){ %>selected="selected"
+                                                <% }%> value="no">Different
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="offerItempriceDiv">
+                                        <label class="form-label" for="offerItemprice">Offer Item
+                                            Price<span></span></label>
+                                        <input type="text" class="form-control" id="offerItemprice"
+                                            name="offerItemprice"
+                                            value="<%= arrData ? arrData.offerItemprice : '' %>"
+                                            placeholder="Enter Offer Item Price">
+                                        <div class="invalid-feedback">Please Enter Offer Item Price.
+                                        </div>
+                                    </div>
+                            </div>                            
+                            <% } else { %>   
+                                <div class="row">                             
+                                    <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="sameitemDiv"
+                                        style="display: none;">
+                                        <label for="sameitem" class="form-label">Item
+                                            Type<span></span></label>
+                                        <select class="form-select mb-3" aria-label="Default select example"
+                                            id="sameitem" name="sameitem" onchange="onItemChange()">
+                                            <option <% if(arrData.sameitem=='yes' ){ %>selected="selected"
+                                                <% }%> value="yes">Same
+                                            </option>
+                                            <option <% if(arrData.sameitem=='no' ){ %>selected="selected"
+                                                <% }%> value="no">Different
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="offerItempriceDiv" style="display: none;">
+                                                <label class="form-label" for="offerItemprice">Offer Item
+                                                    Price<span></span></label>
+                                                <input type="text" class="form-control" id="offerItemprice"
+                                                    name="offerItemprice"
+                                                    value="<%= arrData ? arrData.offerItemprice : '' %>"
+                                                    placeholder="Enter Offer Item Price">
+                                                <div class="invalid-feedback">Please Enter Offer Item Price.
+                                                </div>
+                                            </div>                                                                       
+                            </div>
+                            <%}%> -->
+                                <!-- <% if(arrData && arrData.discountType=='item' && arrData.sameitem=='no' ) {%>
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="offerItemCategoryDiv">
+                                            <div class="animate_form field mb-1 corporate_box">
+                                                <label>Offer Item Category <span class="text-danger"></span></label>
+                                                <select name="offerItemCategory" id="offerItemCategory" class="form-control"
+                                                    multiple>
+                                                    <% categoriesList.forEach(function(cate){ %>
+                                                        <option value="<%=cate.id%>" <% if (arrData.offerItemCategory &&
+                                                            arrData.offerItemCategory.split(`,`).includes(cate.id.toString()))
+                                                            { %>
+                                                            selected="selected"
+                                                            <% } %>
+                                                                ><%=cate.title %>
+                                                        </option>
+                                                        <% }) %>
+                                                </select>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                        </div> 
+                                        <div class="col-lg-6 col-md-6 col-sm-12" id="offerItemidDiv">
+                                            <div class="animate_form field mb-1 corporate_box">
+                                                <label>Offer Item <span class="text-danger"></span></label>
+                                                <select name="offerItemid" id="offerItemid"
+                                                    class="form-control data-choices data-choices-groups">
+                                                    <option value=""> Select Item </option>
+                                                    <% offerItemList.forEach(function(item){ %>
+                                                        <option value="<%=item.id%>" <% if (arrData.offerItemid &&
+                                                            arrData.offerItemid.includes(item.id.toString())) { %>
+                                                            selected="selected"
+                                                            <% } %>
+                                                                ><%=item.title %>
+                                                        </option>
+                                                        <% }) %>
+                                                </select>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                        </div>                                        
+                                    </div>
+                                    <%} else {%>
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6 col-sm-12 mb-2" id="offerItemCategoryDiv" style="display: none;">
+                                                <div class="animate_form field mb-1 corporate_box">
+                                                    <label>Offer Item Category <span class="text-danger"></span></label>
+                                                    <select name="offerItemCategory" id="offerItemCategory" class="form-control"
+                                                        multiple>
+                                                        <% categoriesList.forEach(function(cate){ %>
+                                                            <option value="<%=cate.id%>" <% if (arrData.offerItemCategory &&
+                                                                arrData.offerItemCategory.split(`,`).includes(cate.id.toString()))
+                                                                { %>
+                                                                selected="selected"
+                                                                <% } %>
+                                                                    ><%=cate.title %>
+                                                            </option>
+                                                            <% }) %>
+                                                    </select>
+                                                </div>
+                                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                            </div> 
+                                            <div class="col-lg-6 col-md-6 col-sm-12" id="offerItemidDiv"
+                                                style="display: none;">
+                                                <div class="animate_form field mb-1 corporate_box">
+                                                    <label>Offer Item <span class="text-danger"></span></label>
+                                                    <select name="offerItemid" id="offerItemid"
+                                                        class="form-control data-choices data-choices-groups">
+                                                        <option value=""> Select Item </option>
+                                                        <% offerItemList.forEach(function(item){ %>
+                                                            <option value="<%=item.id%>" <% if (arrData.offerItemid &&
+                                                                arrData.offerItemid.includes(item.id.toString())) { %>
+                                                                selected="selected"
+                                                                <% } %>
+                                                                    ><%=item.title %>
+                                                            </option>
+                                                            <% }) %>
+                                                    </select>
+                                                </div>
+                                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                            </div>                                            
+                                        </div>
+                                    <%}%> -->
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="col-lg-4"> 
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Publish</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2" id="visibilityDiv">
+                                <label for="visibility" class="form-label">Visibility<span></span></label>
+                                <select class="form-select mb-3" aria-label="Default select example"
+                                    name="visibility">
+                                    <option <% if(arrData.visibility=='Yes' ){ %>selected="selected"
+                                        <% }%> value="Yes">Yes
+                                    </option>
+                                    <option <% if(arrData.visibility=='No' ){ %>selected="selected"
+                                        <% }%> value="No">No
+                                    </option>
+                                </select>
+                            </div>
+                        <!-- </div>
+                        <div class="card-body"> -->
+                            <div class="mb-2" id="statusDiv">
+                                <label for="status" class="form-label">Status<span></span></label>
+                                <select class="form-select mb-3" aria-label="Default select example"
+                                    name="status">
+                                    <option <% if(arrData.status=='Active' ){ %>selected="selected"
+                                        <% }%> value="Active">Active
+                                    </option>
+                                    <option <% if(arrData.status=='Inactive' ){ %>selected="selected"
+                                        <% }%> value="Inactive">Inactive
+                                    </option>
+                                    <option <% if(arrData.status=='Redeem' ){ %>selected="selected"
+                                        <% }%> value="Redeem">Redeem
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                     </div>                   
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Purchase Product Info</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2" id="dealCodeDiv">
+                                <div class="animate_form field mb-1 corporate_box">
+                                    <label>Deal Code <span
+                                            class="text-danger"></span></label>
+                                    <select  class="js-example-basic-multiple" name="dealCode" id="dealCode">
+                                        <option value=""> Select </option>
+                                        <% dealCodeList.forEach(function(dCode){ %>
+                                            <option value="<%=dCode.dealCode%>" <% if
+                                                (arrData.dealCode &&
+                                                arrData.dealCode.split(`,`).includes(dCode.dealCode.toString()))
+                                                { %>
+                                                selected="selected"
+                                                <% } %>
+                                                    ><%=dCode.dealCode %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                            </div>
+                            <!-- <div class="mb-2" id="purchesProductCategoryidsDiv">
+                                <div class="animate_form field mb-1 corporate_box">
+                                    <label>Purchase Product Category <span
+                                            class="text-danger"></span></label>
+                                    <select  class="js-example-basic-multiple" name="purchesProductCategoryids" id="purchesProductCategoryids" multiple>
+                                        <% categoriesList.forEach(function(cate){ %>
+                                            <option value="<%=cate.id%>" <% if
+                                                (arrData.purchesProductCategoryids &&
+                                                arrData.purchesProductCategoryids.split(`,`).includes(cate.id.toString()))
+                                                { %>
+                                                selected="selected"
+                                                <% } %>
+                                                    ><%=cate.title %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                            </div> -->
+
+                            <!-- <div class="mb-2" id="purchesProductidsDiv">
+                                <div class="animate_form field mb-1 corporate_box">
+                                    <label>Purchase Product <span class="text-danger"></span></label>
+                                    <select name="purchesProductids" id="purchesProductids"
+                                        class= "data-choices data-choices-removeItem"   multiple>
+                                        <option value=""> Select </option>
+                                        <% productList.forEach(function(prod){ %>
+                                            <option value="<%=prod.masterProduct.id%>" <% if
+                                                (arrData.purchesProductids &&
+                                                arrData.purchesProductids.split(`,`).includes(prod.masterProduct.id.toString()))
+                                                { %>
+                                                selected="selected"
+                                                <% } %>
+                                                    ><%=prod.masterProduct.title %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+                                <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                            </div> -->
+
+                            <!-- <div class="mb-2" id="purchesProductQtyDiv">
+                                <label class="form-label" for="purchesProductQty">Purchase
+                                    Product Qty<span></span></label>
+                                <input type="text" class="form-control" id="purchesProductQty"
+                                    name="purchesProductQty"
+                                    value="<%= arrData ? arrData.purchesProductQty : '' %>"
+                                    placeholder="Enter Purchase Product Qty">
+                                <div class="invalid-feedback">Please Enter Purchase Product Qty.</div>
+                            </div> -->
+                        </div>
+                    </div>
+                                 
+
+                </div>
+                <div class="text-end mb-3">
+                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                    <input type="hidden" name="currentPage" value="<%= currentPage %>">
+                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                </div>
+
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </form>
+    </div>
+</div>
+<!--end row-->
+<!-- End Page-content -->
+</div>
+<!-- container-fluid -->
+</div>
+
+
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+            <%- include ../partials/footerlinks.html %>
+                <%- include ../partials/footer.html %>
+                    <script type="text/javascript">
+                        function preView() {
+                            var fileInput = document.getElementById('image');
+                            var filePath = fileInput.value;
+                            var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                            if (!allowedExtensions.exec(filePath)) {
+                                fileInput.value = '';
+                                return false;
+                            } else {
+                                if (fileInput.files && fileInput.files[0]) {
+                                    var reader = new FileReader();
+                                    reader.onload = function () {
+                                        var output = document.getElementById('preview');
+                                        output.src = reader.result;
+                                    };
+                                    reader.readAsDataURL(event.target.files[0]);
+                                    $("#icon-error").remove();
+                                };
+                            }
+                        }
+                    </script>
+
+                    <script type="text/javascript">
+                        function preView2() {
+                            var fileInput = document.getElementById('coverImage');
+                            var filePath = fileInput.value;
+                            var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                            if (!allowedExtensions.exec(filePath)) {
+                                fileInput.value = '';
+                                return false;
+                            } else {
+                                if (fileInput.files && fileInput.files[0]) {
+                                    var reader = new FileReader();
+                                    reader.onload = function () {
+                                        var output = document.getElementById('preview2');
+                                        output.src = reader.result;
+                                    };
+                                    reader.readAsDataURL(event.target.files[0]);
+                                    $("#icon-error").remove();
+                                };
+                            }
+                        }
+                    </script>
+                    <script type="text/javascript">
+                        function display1() {
+                            var c = 0;
+                            var element = document.activeElement;
+                            while (c < 1) {
+                                responsiveVoice.speak(element.value, "Hindi Female");
+                                c++;
+                            }
+                        }
+                        window.onload = function () {
+                            document.getElementById("wel").focus();
+                        };
+                        function savetext() {
+                            var cookieValue = document.activeElement.innerHTML;
+                            responsiveVoice.speak(cookieValue, "Hindi Female");
+                        }
+
+                        function getval(cat) {
+                            window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                        }
+
+                    </script>
+                    <script src="https://code.jquery.com/jquery-3.7.0.min.js"
+                        integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+                        crossorigin="anonymous"></script>
+                    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                    <script type="text/javascript">
+                        function toggleFields() {
+                            var productDuration = document.getElementById("productDuration").value;
+
+                            window.location.href = `?productDuration=${productDuration}`
+                        }   
+                    </script>
+
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script>
+                    <script>
+                        CKEDITOR.editorConfig = function (config) {
+                            // Customize CKEditor configuration options
+                            config.language = 'es'; // Set the language to Spanish
+                            config.uiColor = '#F7B42C'; // Set the UI color to a specific value
+                            config.height = 300; // Set the editor height to 300 pixels
+                            config.toolbarCanCollapse = true; // Enable toolbar collapsing
+                        };
+
+                        // Replace the textarea with CKEditor
+                        var editor = CKEDITOR.replace('description');
+
+                        // Remove HTML tags from the editor content
+                        function removeHtmlTags() {
+                            var content = editor.getData(); // Get the content from the editor
+                            var sanitizedContent = content.replace(/(<([^>]+)>)/gi, ''); // Remove all HTML tags from the content
+                            editor.setData(sanitizedContent); // Set the sanitized content back to the editor
+                        }
+                    </script>
+
+                    <script>
+                        CKEDITOR.editorConfig = function (config) {
+                            // Customize CKEditor configuration options
+                            config.language = 'es'; // Set the language to Spanish
+                            config.uiColor = '#F7B42C'; // Set the UI color to a specific value
+                            config.height = 300; // Set the editor height to 300 pixels
+                            config.toolbarCanCollapse = true; // Enable toolbar collapsing
+                        };
+
+                        // Replace the textarea with CKEditor
+                        var editor = CKEDITOR.replace('shortDescription');
+
+                        // Remove HTML tags from the editor content
+                        function removeHtmlTags() {
+                            var content = editor.getData(); // Get the content from the editor
+                            var sanitizedContent = content.replace(/(<([^>]+)>)/gi, ''); // Remove all HTML tags from the content
+                            editor.setData(sanitizedContent); // Set the sanitized content back to the editor
+                        }
+                    </script>
+                    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+                    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                    <script>
+                        $(document).ready(() => {
+                            if ($("#offerItemCategory").length) {
+                                $("#offerItemCategory").select2({
+                                    multiple: true,
+                                });
+                            }
+                        });                        
+                    </script>
+                    <script>
+                        $(document).ready(() => {
+                            if ($("#product").length) {
+                                $("#product").select2({
+                                    multiple: true,
+                                });
+                            }
+
+                            $("#product").on("change", function () {
+                                var selectedValues = $(this).val();
+                                var selectedProduct = selectedValues ? selectedValues.join(",") : "";
+                                console.log("Selected products: " + selectedProduct);
+                            });
+                        });
+                    </script>
+                    <script>
+                        $(document).ready(() => {
+                            // Initialize Select2 for brand dropdown
+                            // if ($("#brandids").length) {
+                                $("#storeId").select2({
+                                    // multiple: true,
+                                });
+                            // }
+
+                            // alert("ssssssssssss")
+                            // Event handler for brand dropdown change
+                            $("#storeId").on("change", function () {
+                                // alert("aaaaaaaaaaa")
+                                var selectedValues = $(this).val();
+                                var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+                                // var selectedBrand = selectedValues ? selectedValues : "";
+                                console.log("Selected brands: " + selectedBrand);
+
+                                // Make an AJAX request to fetch category list based on selected brands
+                                $.ajax({
+                                    url: "<%= adminbaseurl %>couponCode/getCategories",
+                                    method: "GET",
+                                    data: { selectedBrand: selectedBrand },
+                                    success: function (response) {
+                                        // Update the options in the category select dropdown
+                                        $("#purchesProductCategoryids").empty();
+                                        $.each(response.dataList,
+                                            function (index, category) {
+                                                $("#purchesProductCategoryids").append($("<option>", {
+                                                    value: category.id,
+                                                    text: category.title
+                                                }));
+                                            });
+
+                                        // Initialize Select2 for category dropdown after updating options
+                                        // $("#purchesProductCategoryids").select2({
+                                        //     multiple: true
+                                        // });
+                                    },
+                                    error: function (error) {
+                                        console.error("Error fetching category list:", error);
+                                    }
+                                });
+
+                                $.ajax({
+                                    url: "<%= adminbaseurl %>couponCode/getCategories",
+                                    method: "GET",
+                                    data: { selectedBrand: selectedBrand },
+                                    success: function (response) {
+                                        // Update the options in the category select dropdown
+                                        $("#offerItemCategory").empty();
+                                        $.each(response.dataList,
+                                            function (index, category) {
+                                                $("#offerItemCategory").append($("<option>", {
+                                                    value: category.id,
+                                                    text: category.title
+                                                }));
+                                            });
+
+                                        // Initialize Select2 for category dropdown after updating options
+                                        // $("#purchesProductCategoryids").select2({
+                                        //     multiple: true
+                                        // });
+                                    },
+                                    error: function (error) {
+                                        console.error("Error fetching category list:", error);
+                                    }
+                                });
+
+                                // $.ajax({
+                                //     url: "<%= adminbaseurl %>couponCode/getProducts",
+                                //     method: "GET",
+                                //     data: { id: selectedBrand, type: "category"}, // Send selected category IDs
+                                //     success: function (response) {
+                                //         // Update the options in the product select dropdown
+                                //         $("#purchesProductids").empty();
+                                //         $.each(response.productList, function (index, product) {
+                                //             $("#purchesProductids").append($("<option>", {
+                                //                 value: product.id, // Ensure you're using product ID as the value
+                                //                 text: product.title
+                                //             }));
+                                //         });
+
+                                //         // Destroy any existing Select2 instance
+                                //         $("#purchesProductids").select2("destroy");
+
+                                //         // Initialize Select2 for product dropdown after updating options
+                                //         $("#purchesProductids").select2({
+                                //             multiple: true
+                                //         });
+                                //     },
+                                //     error: function (error) {
+                                //         console.error("Error fetching product list:", error);
+                                //     }
+                                // });
+                            });
+
+                            // Initialize Select2 for category dropdown outside of the change event
+                            // $("#purchesProductCategoryids").select2({
+                            //     multiple: true
+                            // });
+                        });
+                    </script>
+
+    <script>
+        $(document).ready(() => {
+            // Initialize Select2 for category dropdown
+            if ($("#purchesProductCategoryids").length) {
+                // $("#purchesProductCategoryids").select2();
+            }
+
+            // Event handler for category dropdown change
+            $("#purchesProductCategoryids").on("change", function () {
+                var selectedCategories = $(this).val(); // Retrieve selected category titles
+                console.log("Selected categories: " + selectedCategories);
+
+                // Make an AJAX request to fetch product list based on selected categories
+                $.ajax({
+                    url: "<%= adminbaseurl %>couponCode/getProducts",
+                    method: "GET",
+                    data: { id: selectedCategories.join(","), type: "category" }, // Send selected category IDs
+                    success: function (response) {
+                        // Update the options in the product select dropdown
+                        $("#purchesProductids").empty();
+                        $.each(response.productList, function (index, product) {
+                            $("#purchesProductids").append($("<option>", {
+                                value: product.id, // Ensure you're using product ID as the value
+                                text: product.title
+                            }));
+                        });
+
+                        // Destroy any existing Select2 instance
+                        $("#purchesProductids").select2("destroy");
+
+                        // Initialize Select2 for product dropdown after updating options
+                        $("#purchesProductids").select2({
+                            multiple: true
+                        });
+                    },
+                    error: function (error) {
+                        console.error("Error fetching product list:", error);
+                    }
+                });
+            });
+
+            // Initialize Select2 for product dropdown outside of the change event
+            if ($("#purchesProductids").length) {
+                $("#purchesProductids").select2({
+                    multiple: true
+                });
+            }
+        });
+    </script>  
+    
+<script>
+    $(document).ready(() => {
+        // Initialize Select2 for brand dropdown
+        // if ($("#storeId").length) {
+            $("#storeId").select2({
+                placeholder: "Select Store",
+                multiple: true,
+            });
+        // }
+
+        
+        $("#brandids").on("change", function () {
+            var selectedValues = $(this).val();
+            var selectedBrand = selectedValues ? selectedValues.join(",") : "";
+            console.log("Selected brands: " + selectedBrand);
+
+            
+            $.ajax({
+                url: "<%= adminbaseurl %>couponCode/getProductsByBrand",
+                method: "GET",
+                data: { selectedBrand: selectedBrand },
+                success: function (response) {
+                    
+                    $("#offerItemid").empty();
+                    $("#offerItemid").append($("<option>", {
+                        value: "",
+                        text: "Select item"
+                    }));
+                    $.each(response.productLists,
+                        function (index, products) {
+                            $("#offerItemid").append($("<option>", {
+                                value: products.id,
+                                text: products.title
+                            }));
+                        });                   
+                    
+                        $("#offerItemid").select2({
+                                            multiple: false
+                                        });
+                                    },
+                                    error: function (error) {
+                                        console.error("Error fetching category list:", error);
+                                    }
+                                });
+                            });
+
+                            // Initialize Select2 for category dropdown outside of the change event
+                            $("#offerItemid").select2({
+                                multiple: false
+                            });
+                        });
+</script>
+
+<script>
+    // Add event listener to the datetime-local input field
+    document.getElementById('offerFrom').addEventListener('input', updateOfferTo);
+    document.getElementById('offerTo').addEventListener('input', updateOfferFrom);
+
+    function updateOfferTo() {
+        const offerFromValue = new Date(document.getElementById('offerFrom').value);
+        const offerToInput = document.getElementById('offerTo');
+        offerToInput.min = offerFromValue.toISOString().substr(0, 16);
+    }
+
+    function updateOfferFrom() {
+        const offerToValue = new Date(document.getElementById('offerTo').value);
+        const offerFromInput = document.getElementById('offerFrom');
+        offerFromInput.max = offerToValue.toISOString().substr(0, 16);
+    }
+</script>
+
+<script>
+    function onTypeChange() {
+        var discountTypeValue = $("#discountType").val();
+        if (discountTypeValue == 'item') {
+            $("#offerItemidDiv").show();
+            $("#sameitemDiv").show();
+            $("#offerItemCategoryDiv").show()     
+            $("#offerItempriceDiv").show();
+        }else {            
+            $("#offerItemCategoryDiv").hide();
+            $("#sameitemDiv").hide();
+            $("#offerItemidDiv").hide();
+            $("#offerItempriceDiv").hide(); 
+        }
+    }
+</script>
+
+<script>
+    $(document).on('change', '.chose-type-discount', function () {
+    
+    var discountValueSpan = document.getElementById('discountValue');
+    
+  
+    if($(this).val()=='fixed'){
+     
+      discountValueSpan.textContent = " "; 
+    } else if($(this).val()=='percentage'){
+        
+      discountValueSpan.textContent = "(in %)"; 
+      
+    } else if ($(this).val()== 'item') {
+        discountValueSpan.textContent = " ";  
+    } else {        
+        discountValueSpan.textContent = " ";
+    }
+  });
+  </script>
+
+<script>
+    // Get the current date and time
+    var currentDate = new Date();
+    var year = currentDate.getFullYear();
+    var month = ('0' + (currentDate.getMonth() + 1)).slice(-2); // Adding 1 because getMonth returns zero-based month
+    var day = ('0' + currentDate.getDate()).slice(-2);
+    var hours = ('0' + currentDate.getHours()).slice(-2);
+    var minutes = ('0' + currentDate.getMinutes()).slice(-2);
+
+    // Format the date and time as required by datetime-local input
+    var currentDateTime = year + '-' + month + '-' + day + 'T' + hours + ':' + minutes;
+
+    // Set the value of the input field to the current date and time
+    document.getElementById('offerFrom').value = currentDateTime;
+</script>
+
+<script>
+    function onItemChange() {
+        var itemValue = $("#sameitem").val();
+        if (itemValue == 'yes') {            
+            $("#offerItemidDiv").hide();
+            $("#sameitemDiv").show();
+            $("#offerItemCategoryDiv").hide()     
+            $("#offerItempriceDiv").show();      
+            
+        } else if (itemValue == 'no') {            
+            $("#offerItemidDiv").show();
+            $("#sameitemDiv").show();
+            $("#offerItemCategoryDiv").show()     
+            $("#offerItempriceDiv").show();
+        } else {            
+            $("#offerItemidDiv").hide();
+            $("#sameitemDiv").hide();
+            $("#offerItemCategoryDiv").hide()     
+            $("#offerItempriceDiv").hide();   
+        }
+    }
+</script>
+
+<script>
+$(document).ready(function () {
+    $('#autoGenerate').change(function(){
+        // alert("wwwwwqqq")
+        if($(this).is(':checked')){
+            $(this).val('yes');
+            $("#autoGenerateDataDiv").show();
+            $('#couponQuantity').attr('required','required');
+            $('#codeLength').attr('required','required');
+            $('#couponCode').removeAttr('required');
+            $('#couponCode').attr('disabled','disabled');
+        }else{
+            $(this).val('no');
+            $("#autoGenerateDataDiv").hide();
+            $('#couponQuantity').removeAttr('required');
+            $('#codeLength').removeAttr('required');
+            $('#couponCode').attr('required','required');
+            $('#couponCode').removeAttr('disabled');
+        }
+    });
+});
+</script>

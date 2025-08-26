@@ -1,0 +1,35 @@
+stages:
+  - build_staging
+  - deploy_staging
+
+build_staging:
+  stage: build_staging
+  image: node:14.20.0
+  script:
+    - npm ci
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+      - dist/
+    expire_in: 1 week
+  only:
+      - staging
+
+
+deploy_staging:
+  stage: deploy_staging
+  image: alpine:latest
+  before_script:
+    - apk update && apk add openssh-client git
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan "$SSH_STAGING_HOST" >> ~/.ssh/known_hosts
+    - git config --global credential.helper store
+  script:
+    - ssh $SSH_STAGING_USER@$SSH_STAGING_HOST "cd $SSH_STAGING_TARGET_DIR && git pull https://$CI_DEPLOY_USERNAME:$CI_DEPLOY_TOKEN@gitlab.com/susanta.das/tezcommerce-twopointzero.git staging && npm ci && pm2 restart mygalf"
+  only:
+    - staging
+  needs:
+    - build_staging

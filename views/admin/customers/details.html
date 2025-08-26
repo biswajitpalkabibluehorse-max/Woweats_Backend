@@ -1,0 +1,1149 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+
+<style>
+    .bg_grey{
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #878787;
+    vertical-align: middle;
+    padding: 4px 7px;
+    border-radius: 2px;
+    background-color: #f0f0f0;
+    font-weight: 500;
+    margin-right: 15px;
+    width: fit-content;
+   }
+    .bdr_btm{
+        border-bottom: 1px solid rgba(0,0,0,.125) 
+    }
+
+    .customerListClass tr td p{
+        font-size: 13px;
+    }
+    .customerListClass tr td{
+        font-size: 13px;
+        font-weight: 400;
+    }
+    .customerListClassTh tr th{
+        font-size: 13px;
+        text-transform: capitalize;
+    }
+    .customerListClassTh td, .table-nowrap th{
+        padding: 1rem 0.6rem !important;
+    }
+    .customListClassPagination .table_info {
+        font-size: 13px !important;
+    }
+    .customListClassPagination ul{
+        margin-bottom: 0px !important;
+    }
+
+    .pagination_sec{ display:flex; flex-wrap:wrap;  padding:12px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    /* .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);} */
+    .pagination_sec ul li a.active {
+        background-color: var(--vz-primary);
+        color: #fff;
+        border-color: var(--vz-primary);
+        font-weight: var(--vz-font-weight-medium);
+        border-radius: .25rem !important;
+        border: 1px solid;
+    }
+    .pagination_sec ul li a{
+        border-radius: .25rem !important;
+        border: 1px solid var(--vz-border-color);
+        background-color: var(--vz-secondary-bg);
+        color: var(--vz-link-color);
+    }
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem; 
+    }  
+
+    #gen-info{
+    /* width: 45%; */
+    background-color: #eee;
+    padding: 15px 15px;
+    border: 1px solid #999;
+    /* margin-top: 50px; */
+    /* margin-left: 1%; */
+    /* margin-left: 10px; */
+    }
+    .csv_box{
+        margin-top: 10px;
+    }
+    .csv_box button:nth-child(1){
+        padding: 3px 10px;
+        border-radius: 5px;
+        background-color: #0ab39c;
+        color: #fff;
+        border: none;
+    }
+    .csv_box button:nth-child(2){
+        border: none;
+        float: right;
+    }
+    .profile_project_card{
+     border: 1px solid var(--vz-border-color) !important;
+     position: relative;
+    padding: 0px 0px;
+    }
+
+    .bg_grey{
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #878787;
+    vertical-align: middle;
+    padding: 20px 15px;
+    border-radius: 2px;
+    background-color: #fef2df;
+    font-weight: 500;
+    margin-right: 15px;
+    width: fit-content;
+   }
+   .address__details small{
+    position: absolute;
+    right: 3%;
+    top: 8%;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+   }
+    .bdr_btm{
+        border-bottom: 1px solid rgba(0,0,0,.125) 
+    }
+    .wlb_box{
+        display: flex;
+        justify-content: space-between;
+        padding: 0 !important;
+    }
+    .wallet_box{
+        padding: 10px 10px !important;
+    }
+</style>
+<%- include("../partials/headerlinks.html") %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+
+
+
+    <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="profile-foreground position-relative mx-n4 mt-n4">
+                        <div class="profile-wid-bg">
+                            <img src="<%=customerData?.image%>" alt="" class="profile-wid-img" />
+                        </div>
+                    </div>
+                    <div class="pt-4 mb-4 mb-lg-3 pb-lg-4">
+                        <div class="row g-4">
+                            <div class="col-auto">
+                                <div class="avatar-lg">
+                                    <img src="<%= baseurl + 'admin/avatar.jpg'%>" alt="user-img" class="img-thumbnail rounded-circle" />
+                                </div>
+                            </div>
+                            <!--end col-->
+                            <div class="col">
+                                <div class="p-2">
+                                    <h3 class="text-white mb-1"><%=customerData.fullName%></h3>
+                                    <div class="row hstack text-white-50 gap-1">
+                                        <% if (customerData && customerData.email ) { %>
+                                      <div class="me-2"><i class=" ri-mail-fill me-1 text-white-75 fs-16 align-middle"></i><%=customerData.email%></div>
+                                      <% } else { %>
+
+                                        <% } %>
+                                      <div class="me-2"><i class="ri-phone-fill me-1 text-white-75 fs-16 align-middle"></i><%=customerData.mobile%></div>
+                                      <% if (customerData && customerData.gender ) { %>
+                                      <div class="me-2"><i class="ri-account-circle-fill me-1 text-white-75 fs-16 align-middle"></i><%=customerData.gender%></div>
+                                      <% } else { %>
+
+                                        <% } %>
+                                  </div>
+                              </div>
+                            </div>
+                            <!--end col-->
+                        </div>
+                        <!--end row-->
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div>
+                                <div class="d-flex">
+                                    <!-- Nav tabs -->
+                                    <ul class="nav nav-pills animation-nav profile-nav gap-2 gap-lg-3 flex-grow-1" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link fs-14 active" data-bs-toggle="tab" href="#overview-tab" role="tab">
+                                                <i class="ri-airplay-fill d-inline-block d-md-none"></i> <span
+                                                    class="d-none d-md-inline-block">Overview</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link fs-14" data-bs-toggle="tab" href="#Order" role="tab">
+                                                <i class="ri-list-unordered d-inline-block d-md-none"></i> <span
+                                                    class="d-none d-md-inline-block">Order</span>
+                                            </a>
+                                        </li>                                        
+                                        <li class="nav-item">
+                                            <a class="nav-link fs-14" data-bs-toggle="tab" href="#wallet" role="tab">
+                                                <i class="ri-list-unordered d-inline-block d-md-none"></i> <span
+                                                    class="d-none d-md-inline-block">Wallet Transaction</span>
+                                            </a>
+                                        </li>
+                                        
+                                    </ul>
+                                    <% if (checkRolePermission(rolePermissions, 1, 2 ) || role == 'superAdmin') { %>
+                                    <div class="flex-shrink-0">
+                                        <a href="<%=adminbaseurl%>customer/view/<%=customerData.id%>" class="btn btn-success"><i class="ri-edit-box-line align-bottom"></i> Edit Customer</a>
+                                    </div>
+                                    <% } %>
+                                </div>
+                                <!-- Tab panes -->
+                                <div class="tab-content pt-4 text-muted">
+                                    <div class="tab-pane active" id="overview-tab" role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-xxl-4">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            <!-- Wallet Balance Card -->
+                                                            <div class="col-lg-6">
+                                                                <div class="card">
+                                                                    <div class="card-body bg-soft-warning">
+                                                                        <div class="d-flex">
+                                                                            <div class="flex-grow-1">
+                                                                                <h5 class="fs-13 mb-3">Wallet Balance</h5>
+                                                                                <h6>
+                                                                                    ₹<%= totalWalletTrans !== undefined ? totalWalletTrans : '0' %><small class="text-muted fs-14"></small>
+                                                                                </h6>
+                                                                            </div>
+                                                                            <div class="flex-shrink-0">
+                                                                                <i class="mdi mdi-wallet-outline text-primary h1"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                    
+                                                            <!-- Number of Orders Card -->
+                                                            <div class="col-lg-6">
+                                                                <div class="card">
+                                                                    <div class="card-body">
+                                                                        <div class="d-flex">
+                                                                            <div class="flex-grow-1">
+                                                                                <h5 class="fs-13 mb-3">No Of Orders</h5>
+                                                                                <h6><%=totalOrder !== undefined ? totalOrder : '0'%></h6>
+                                                                            </div>
+                                                                            <div class="flex-shrink-0">
+                                                                                <i class="ri-list-ordered h1"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                    
+                                                            <!-- Created At Card -->
+                                                            <div class="col-lg-6">
+                                                                <div class="card">
+                                                                    <div class="card-body">
+                                                                        <div class="d-flex">
+                                                                            <div class="flex-grow-1">
+                                                                                <h5 class="fs-13 mb-3">Joining Date</h5>
+                                                                                <span class="badge bg-success"><%=customerData.createdAtFormatted%></span>
+                                                                            </div>
+                                                                            <div class="flex-shrink-0">
+                                                                                <i class="ri-line-chart-line text-primary h1"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                    
+                                                            <!-- Last Login Card -->
+                                                            <div class="col-lg-6">
+                                                                <div class="card">
+                                                                    <div class="card-body">
+                                                                        <div class="d-flex">
+                                                                            <div class="flex-grow-1">
+                                                                                <h5 class="fs-13 mb-3">Last Login</h5>
+                                                                                <span class="badge bg-success"><%=customerData.updatedAtFormatted%></span>
+                                                                            </div>
+                                                                            <div class="flex-shrink-0">
+                                                                                <i class="ri-login-circle-line text-primary h1"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title mb-3 d-flex align-items-center">Address Details <i class="bx bx-map ms-2"></i></h5>
+                                                        <% customerAddresses.forEach(function(cAdd) { %>
+                                                        <div class="card profile_project_card mb-3">
+                                                            <div class="card-body d-flex align-items-center">
+                                                                <div class="address_title">
+                                                                    <span class="d-block bg_grey"><%= cAdd.addressType %></span>
+                                                                </div>
+                                                                <span class="address__details">
+                                                                    <% if (cAdd.isPrimary == 'Yes') { %>
+                                                                        <small class="bg-success text-white d-block">Primary</small>
+                                                                    <% } %>
+                                                                    <span class="d-block fw-bold"><%= cAdd.customerName %></span>
+                                                                    <%= cAdd.fullAddress %>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <% }); %>
+                                                    </div><!-- end card body -->
+                                                </div><!-- end card -->
+                                              
+                                            </div>
+                                            <!--end col-->
+                                        <div class="col-xxl-8">
+                                        <div class="card shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-3 text-primary">
+                                                <i class=" bx bx-info-circle me-2 text-secondary"></i>
+                                               Products
+                                            </h5>
+                                               <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <h4 class="fs-13 mb-3 d-flex align-items-center">Favorite Product <i class=" bx bxs-heart ms-2 text-danger"></i></h4>
+                                                            <% if (favouriteProducts && favouriteProducts.length > 0) { %>
+                                                                <% favouriteProducts.forEach((product) => { %>
+                                                            <div class="d-flex mb-3 align-items-center">                                                                
+                                                                <div class="flex-shrink-0 avatar-md bg-light rounded p-1">
+                                                                    <img src="<%= product?.imageUrl %>" alt="" class="img-fluid d-block">
+                                                                </div>
+                                                                <div class="flex-grow-1 ms-3">
+                                                                    <h5 class="fs-12"><a href="" class="link-primary"><%= product.name %></a></h5>
+                                                                    <p class="text-muted mb-0">Price: <span class="fw-medium">₹<%= product.price %></span></p>
+                                                                </div>                                                                
+                                                            </div>
+                                                            <% }) %>
+                                                            <% } else { %>
+                                                                <div class="text-center py-5">
+                                                                    <p class="text-muted fs-16">No favorite products available.</p>
+                                                                </div>
+                                                            <% } %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <h4 class="fs-13 mb-3 d-flex align-items-center">Cart Product 
+                                                                <i class="bx bx-cart ms-2 text-success"></i>
+                                                            </h4>
+                                                            
+                                                            <div id="cart-products">
+                                                                <% addToCartProducts.slice(0, 2).forEach(function(product) { %>
+                                                                    <div class="d-flex mb-3 align-items-center cart-item">
+                                                                        <div class="flex-shrink-0 avatar-md bg-light rounded p-1">
+                                                                            <img src="<%= product.imageUrl %>" alt="" class="img-fluid d-block h-100">
+                                                                        </div>
+                                                                        <div class="flex-grow-1 ms-3">
+                                                                            <h5 class="fs-12">
+                                                                                <a href="apps-ecommerce-product-details.html" class="link-primary">
+                                                                                    <%= product.title %>
+                                                                                </a>
+                                                                            </h5>
+                                                                            <p class="text-muted mb-0">Qty: <span class="fw-medium"><%= product.itemQuantity %></span></p>
+                                                                            <p class="text-muted mb-0">Price: <span class="fw-medium">₹<%= product.price %></span></p>
+                                                                        </div>
+                                                                    </div>
+                                                                <% }); %>
+                                                            </div>
+                                                
+                                                            <% if (addToCartProducts.length > 2) { %>
+                                                                <div class="text-end">
+                                                                    <button id="toggle-view-btn" class="btn btn-link text-primary p-0 mt-2">View All</button>
+                                                                </div>
+                                                            <% } %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                               </div>
+                                            <!--end row-->
+                                        </div>
+                                        <!--end card-body-->
+                                        </div>
+                                        <!--end card-->
+                                        <!-- recent activity -->
+                                                
+
+                                     <div class="card shadow-sm">
+                                                <div class="card-body">
+                                                    <!-- Card Header -->
+                                                    <div class="">
+                                                        <h5 class="card-title mb-3">Favorite Store</h5>
+                                                        
+
+                                                        <div class="row">
+                                                            <% if (favouriteStore) { %>
+                                                            <div class="col-lg-4">
+                                                                <div class="card profile-project-card shadow-none profile-project-success mb-0">
+                                                                    <div class="card-body">
+                                                                        <div>
+                                                                            <h5 class="fs-14 mb-1"><%= favouriteStore.name %></h5>
+                                                                            <p class="fs-13 text-muted mb-0"><%= favouriteStore.address %></p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <% } else { %>
+                                                                <p class="text-muted">No favourite store available.</p>
+                                                            <% } %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                                
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="Order" role="tabpanel">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div>
+                                                    <div class="card">
+                                                        <div class="card-header  border-0">
+                                                            <div class="card-header  border-0">
+                                                                <div class="d-flex align-items-center">
+                                                                    <h5 class="card-title mb-0 flex-grow-1">Order History</h5>
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                
+                                                            <div class="card-body border border-dashed border-end-0 border-start-0">
+                                                               
+                                                            </div>
+                                                
+                                                            <div class="card-body pt-0">
+                                                                <div>
+                                                
+                                                
+                                                                    <div class="table-responsive table-card mb-1 Order_history_table">
+                                                                        <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                                                            <div class="modal-dialog modal-dialog-centered">
+                                                                                <div class="modal-content">
+                                                                                    <div class="modal-header">
+                                                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                                            aria-label="Close" id="btn-close"></button>
+                                                                                    </div>
+                                                                                    <div class="modal-body">
+                                                                                        <div class="mt-2 text-center">
+                                                                                            <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
+                                                                                                colors="primary:#f7b84b,secondary:#f06548"
+                                                                                                style="width:100px;height:100px"></lord-icon>
+                                                                                            <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                                                                <h4>Are you sure ?</h4>
+                                                                                                <p class="text-muted mx-4 mb-0">Are you sure you want to remove this
+                                                                                                    record ?</p>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                                                            <button type="button" class="btn w-sm btn-light"
+                                                                                                data-bs-dismiss="modal">Close</button>
+                                                                                            <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes,
+                                                                                                Delete It!</button>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <table class="table table-nowrap align-middle customListClassTh" id="orderTable">
+                                                                            <thead class="text-muted table-light" style="position: sticky; top: 0;">
+                                                                                <tr class="text-uppercase">
+                                                                                    <th>Order NO</th>
+                                                                                    <th>Platform</th>
+                                                                                    <th>Order Date &amp; Time</th>
+                                                                                    <th>Amount</th>
+                                                                                    <th>Order Type</th>
+                                                                                    <th>Order Status</th>
+                                                                                    <th>Payment Status</th>
+                                                                                    <th>Action</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody class="list form-check-all customListClass" id="productTableId">
+                                                                                <% customerOrders.forEach(function(order) { %>
+                                                                                    <tr>
+                                                                                        <td><%= order.orderNo %></td>
+                                                                                        <td><span class="badge badge-soft-warning text-uppercase"><%= order.platform %></span></td>
+                                                                                        <td><%= order.orderDate %></td>
+                                                                                        <td><%= order.grandTotal %></td>
+                                                                                        <td><%= order.orderType %></td>
+                                                                                        <td class="orderStatus">
+                                                                                            <span class="badge badge-soft-warning text-uppercase"><%= order.orderStatus %></span>
+                                                                                        </td>
+                                                                                        <td class="paymentStatus">
+                                                                                            <span class="badge <%= order.paymentStatus === 'Done' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' %> text-uppercase">
+                                                                                                <%= order.paymentStatus %>
+                                                                                            </span>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <ul class="list-inline hstack gap-2 mb-0">
+                                                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="View Details">
+                                                                                                    <a href="<%= adminbaseurl%>productorders/vieworderdetails/<%= order.id %>" class="text-primary d-inline-block edit-item-btn">
+                                                                                                        <i class="ri-eye-line fs-16"></i>
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                <% }); %>
+                                                                            </tbody>
+                                                                        </table>
+                                                                        
+                                                                    </div>
+                                                                    <!--====================================== Pagination Start ======================================-->
+                                                
+                                                                    
+                                                                    
+                                                                    <!--====================================== Pagination End ======================================-->
+                                                
+                                                                </div>
+                                                            </div>
+                                                          
+                                                            
+                                                            <!-- end card body -->
+                                                        </div>
+                                                        <!-- end card -->
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <!--end card-body-->
+                                        </div>
+                                        <!--end card-->
+                                    </div>
+
+                                    <div class="tab-pane fade" id="wallet" role="tabpanel">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div>
+                                                    <div class="card">
+                                                        <div class="card-header  border-0">
+                                                            <div class="card-header  border-0 wlb_box">
+                                                                <div class="d-flex align-items-center">
+                                                                    <h5 class="card-title mb-0 flex-grow-1">Wallet Transaction History</h5>
+                                                                    
+                                                                </div>  
+                                                                <% if (role == 'superAdmin') { %>                                                              
+                                                                <div class="col-lg-2">
+                                                                    <div class="card">
+                                                                        <div class="card-body bg-soft-warning wallet_box">
+                                                                            <div class="d-flex">
+                                                                                <div class="flex-grow-1">                                                                                    
+                                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%=customerData.id%>"
+                                                                                    data-bs-placement="top" title="Add Wallet Balance">
+                                                                                    <a href="#showPointModal" data-bs-toggle="modal" id="edit-btn"
+                                                                                        class="text-primary d-inline-block edit-item-btn">
+                                                                                        <i class="mdi mdi-wallet-plus add-mloyal-point">Add Wallet Balance</i>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-2">
+                                                                    <div class="card">
+                                                                        <div class="card-body bg-soft-warning wallet_box">
+                                                                            <div class="d-flex">
+                                                                                <div class="flex-grow-1">                                                                                    
+                                                                                <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%=customerData.id%>"
+                                                                                    data-bs-placement="top" title="Remove Wallet Balance">
+                                                                                    <a href="#showPointRemoveModal" data-bs-toggle="modal" id="edit-btn"
+                                                                                        class="text-primary d-inline-block edit-item-btn">
+                                                                                        <i class="ri-wallet-3-line remove-mloyal-point"style="font-size: 14px; color: black;"> Remove Wallet Balance</i>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <% } %>
+                                                                <div class="col-lg-2">
+                                                                    <div class="card">
+                                                                        <div class="card-body bg-soft-warning wallet_box">
+                                                                            <div class="d-flex">
+                                                                                <div class="flex-grow-1">
+                                                                                    <h5 class="fs-13 mb-3">Wallet Balance</h5>
+                                                                                    <h6>
+                                                                                        ₹<%= totalWalletTrans %><small class="text-muted fs-14"></small>
+                                                                                    </h6>
+                                                                                </div>
+                                                                                <div class="flex-shrink-0">
+                                                                                    <i class="mdi mdi-wallet-outline text-primary h1"></i>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                
+                                                            <div class="card-body border border-dashed border-end-0 border-start-0">
+                                                               
+                                                            </div>
+                                                
+                                                            <div class="card-body pt-0">
+                                                                <div>                                                
+                                                
+                                                                    <div class="table-responsive table-card mb-1 Order_history_table">
+                                                                        <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1" aria-hidden="true">
+                                                                            <div class="modal-dialog modal-dialog-centered">
+                                                                                <div class="modal-content">
+                                                                                    <div class="modal-header">
+                                                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                                            aria-label="Close" id="btn-close"></button>
+                                                                                    </div>
+                                                                                    <div class="modal-body">
+                                                                                        <div class="mt-2 text-center">
+                                                                                            <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
+                                                                                                colors="primary:#f7b84b,secondary:#f06548"
+                                                                                                style="width:100px;height:100px"></lord-icon>
+                                                                                            <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                                                                                <h4>Are you sure ?</h4>
+                                                                                                <p class="text-muted mx-4 mb-0">Are you sure you want to remove this
+                                                                                                    record ?</p>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                                                                                            <button type="button" class="btn w-sm btn-light"
+                                                                                                data-bs-dismiss="modal">Close</button>
+                                                                                            <button type="button" class="btn w-sm btn-danger" id="delete-record">Yes,
+                                                                                                Delete It!</button>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <table class="table table-nowrap align-middle customListClassTh" id="orderTable">
+                                                                            <thead class="text-muted table-light" style="position: sticky; top: 0;">
+                                                                                <tr class="text-uppercase">
+                                                                                    <th>Reason</th>                                                                                    
+                                                                                    <th>Type</th>                                                                                    
+                                                                                    <th>Amount</th>                                                                                    
+                                                                                    <th>TransactionId</th>
+                                                                                    <th>Balance</th>
+                                                                                    <th>Date</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody class="list form-check-all customListClass" id="orderTable">
+                                                                                <% watlletTransHist.forEach(function(wallet) { %>
+                                                                                    <tr>
+                                                                                        <td><%= wallet.Reason %></td>
+                                                                                        <td style="color: <%= wallet.Type === 'Earning' ? 'green' : 'red' %>;">
+                                                                                            <%= wallet.Type === 'Earning' ? 'Credited' : 'Debited' %>
+                                                                                        </td>        
+                                                                                        <td><%= Math.abs(wallet.Amount) %></td>                                                                                
+                                                                                        <td><%= wallet.TransactionId %></td>
+                                                                                        <td><%= wallet.ClosingBalance %></td>
+                                                                                        <td><%= wallet.Date %></td>
+                                                                                    </tr>
+                                                                                <% }); %>
+                                                                            </tbody>
+                                                                        </table>
+                                                                        
+                                                                    </div>
+                                                                    
+                                                                </div>
+                                                                <div class="modal fade" id="showPointModal" tabindex="-1" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header bg-light p-3">
+                                                                                <h5 class="modal-title" id="exampleModalLabel">Add Mloyal Points</h5>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                                                                            </div>
+                                                                            <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>customer/addMloyalPoints" name="model_form" novalidate>
+                                                                                <div class="modal-body">
+                                                                                    <input type="hidden" id="updateId" name="updateId" value/>
+                                                
+                                                                                    <div class="mb-3">
+                                                                                        <label for="points" class="form-label">Value</label>
+                                                                                        <input type="number" pattern="^\d+$" id="points" class="form-control" name="points" placeholder="Enter Amount" required />
+                                                                                        <div class="invalid-feedback">This field is required!</div>
+                                                                                    </div>
+                                                                                    <div class="invalid-feedback">This field is required!</div>
+                                                                                    <div class="mb-3">
+                                                                                        <label for="test-dropdown" class="form-label">Type</label>
+                                                                                        <select id="test-dropdown" class="form-select" name="transactionType" required>
+                                                                                        <option value="">
+                                                                                            Select Type
+                                                                                        </option>
+                                                                                        <% type.forEach(t => { %>
+                                                                                            <option value="<%= t.transactionType %>">
+                                                                                            <%= t.transactionType %>
+                                                                                            </option>
+                                                                                        <% }) %>
+                                                                                        </select>
+                                                                                    <div class="invalid-feedback">This field is required!</div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <label for="reason" class="form-label">Reason</label>
+                                                                                        <input type="text" id="reason" class="form-control" name="reason" placeholder="Enter Reason" required />
+                                                                                        <div class="invalid-feedback">This field is required!</div>
+                                                                                    </div>
+                                                                                    <div class="invalid-feedback">This field is required!</div>
+                                                                                </div>   
+                                                                                <div class="modal-footer">
+                                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                                        <button type="submit" class="btn btn-success" id="edit-btn">
+                                                                                        <span class="btn-text">Submit</span>
+                                                                                    </div>
+                                                                                </div>
+                                                
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal fade" id="showPointRemoveModal" tabindex="-1" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header bg-light p-3">
+                                                                                <h5 class="modal-title" id="exampleModalLabel">Remove Wallet Balance</h5>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                                                                            </div>
+                                                                            <form id="form_rule_r" class="needs-validation" method="post" enctype="multipart/form-data"  action="<%= adminbaseurl %>customer/removeMloyalPoints" name="model_form" novalidate>
+                                                                                <div class="modal-body">
+                                                                                    <input type="hidden" id="updateId" name="updateId" value/>
+                                                
+                                                                                    <div class="mb-3">
+                                                                                        <label for="points" class="form-label">Value</label>
+                                                                                        <input type="text"
+                                                                                            id="points"
+                                                                                            class="form-control"
+                                                                                            name="points"
+                                                                                            placeholder="Enter Amount"
+                                                                                            required
+                                                                                            title="Only numbers 0-9 are allowed"
+                                                                                            onkeypress="return validateWalletInput(event, this)">
+                                                                                        <div class="invalid-feedback">Only numbers are allowed!</div>
+                                                                                        <div id="wallet-error" class="text-danger small mt-1" style="display:none;">
+                                                                                            Available balance: ₹<%= totalWalletTrans %>. Please enter an amount within this limit.
+                                                                                        </div>
+                                                                                    </div>                                                                                 
+                                                                                    <div class="mb-3">
+                                                                                        <label for="reason" class="form-label">Reason</label>
+                                                                                        <input type="text" id="reason" class="form-control" name="reason" placeholder="Enter Reason" required />
+                                                                                        <div class="invalid-feedback">This field is required!</div>
+                                                                                    </div>
+                                                                                </div>   
+                                                                                <div class="modal-footer">
+                                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                                        <button type="submit" class="btn btn-success" id="submit-remove-points">
+                                                                                        <span class="btn-text">Submit</span>
+                                                                                    </div>
+                                                                                </div>
+                                                
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                          
+                                                            
+                                                            <!-- end card body -->
+                                                        </div>
+                                                        <!-- end card -->
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <!--end card-body-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <!--end col-->
+                    </div>
+                    <!--end row-->
+
+                </div><!-- container-fluid -->
+            </div><!-- End Page-content -->
+
+        <%- include("../partials/footerlinks.html") %>
+        <%- include ../partials/footer.html %>
+        
+            
+    </div><!-- end main content-->
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var firstTab = new bootstrap.Tab(document.querySelector('.nav-link.active'));
+            firstTab.show();
+        });
+    </script>
+    <script>
+        const addToCartProducts = <%- JSON.stringify(addToCartProducts) %>; // Send data to JS
+        const cartContainer = document.getElementById('cart-products');
+        const toggleBtn = document.getElementById('toggle-view-btn');
+        let isExpanded = false;
+    
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+                cartContainer.innerHTML = ''; // Clear current items
+    
+                if (!isExpanded) {
+                    // Show All Products
+                    addToCartProducts.forEach(product => {
+                        cartContainer.innerHTML += `
+                            <div class="d-flex mb-3 align-items-center cart-item">
+                                <div class="flex-shrink-0 avatar-md bg-light rounded p-1">
+                                    <img src="${product.imageUrl}" alt="" class="img-fluid d-block h-100">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5 class="fs-12">
+                                        <a href="apps-ecommerce-product-details.html" class="link-primary">
+                                            ${product.title}
+                                        </a>
+                                    </h5>
+                                    <p class="text-muted mb-0">Qty: <span class="fw-medium">${product.itemQuantity}</span></p>
+                                    <p class="text-muted mb-0">Price: <span class="fw-medium">₹${product.price}</span></p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    toggleBtn.textContent = 'View Less'; // Change button text
+                } else {
+                    // Show Only First 2 Products
+                    addToCartProducts.slice(0, 2).forEach(product => {
+                        cartContainer.innerHTML += `
+                            <div class="d-flex mb-3 align-items-center cart-item">
+                                <div class="flex-shrink-0 avatar-md bg-light rounded p-1">
+                                    <img src="${product.imageUrl}" alt="" class="img-fluid d-block h-100">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5 class="fs-12">
+                                        <a href="apps-ecommerce-product-details.html" class="link-primary">
+                                            ${product.title}
+                                        </a>
+                                    </h5>
+                                    <p class="text-muted mb-0">Qty: <span class="fw-medium">${product.itemQuantity}</span></p>
+                                    <p class="text-muted mb-0">Price: <span class="fw-medium">₹${product.price}</span></p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    toggleBtn.textContent = 'View All'; // Change button text back
+                }
+    
+                isExpanded = !isExpanded; // Toggle state
+            });
+        }
+    </script>
+<script>
+    $(document).ready(function() {
+    $(".add-mloyal-point").click(function (e) {
+        e.preventDefault();
+        const id = $(this).closest('li').attr('id');
+        $(".modal #updateId").val(id);
+        $(".modal #id").val($("." + cls + " #customerId").val());
+    });
+});
+</script>
+
+<script>
+    $(document).ready(function() {
+    $(".remove-mloyal-point").click(function (e) {
+        e.preventDefault();
+        const id = $(this).closest('li').attr('id');
+        $(".modal #updateId").val(id);
+        $(".modal #id").val($("." + cls + " #customerId").val());
+    });
+});
+</script>
+
+<script>
+    function walletAdd(id) {
+        $(".modal #updateId").val(id);
+        $(".modal #id").val($("." + cls + " #customerId").val());
+    }
+</script>
+
+<script>
+$(document).ready(function () {
+  var isSubmitting = false;  // <-- Add a submission lock variable
+
+  // Form submit handler
+  $('#form_rule').on('submit', function (e) {
+    e.preventDefault();
+
+    var form = this;
+
+    // Prevent multiple clicks while submitting
+    if (isSubmitting) {
+      console.log('Already submitting, ignoring further clicks.');
+      return;
+    }
+
+    // If form is invalid, prevent submission
+    if (form.checkValidity() === false) {
+      e.stopPropagation();
+      form.classList.add('was-validated');
+      return;
+    }
+
+    form.classList.add('was-validated');
+
+    // Disable button and show spinner
+    $('#edit-btn').prop('disabled', true);
+    $('#edit-btn .btn-text').html(
+      `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...`
+    );
+
+    isSubmitting = true;  // lock submission
+
+    var formData = new FormData(form);
+
+    $.ajax({
+      type: 'POST',
+      url: $(form).attr('action'),
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        // Show success toast
+        showToast('Points added successfully!', 'success');
+
+        // Reset form and validation state
+        form.reset();
+        form.classList.remove('was-validated');
+
+        // Cleanly close modal
+        closeModalCleanly('#showPointModal');
+
+        // Re-enable button and reset text
+        $('#edit-btn').prop('disabled', false);
+        $('#edit-btn .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+
+        // Reload page after a short delay (1.5 seconds)
+        setTimeout(function () {
+          location.reload();
+        }, 1500);
+      },
+      error: function (xhr) {
+        // Show error toast
+        showToast('Something went wrong. Please try again.', 'danger');
+
+        // Re-enable button and reset text
+        $('#edit-btn').prop('disabled', false);
+        $('#edit-btn .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+      }
+    });
+  });
+
+  // Toast function
+  function showToast(message, type) {
+    var toastHtml = `
+      <div class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>`;
+    var $toast = $(toastHtml);
+    $('#toastContainer').append($toast);
+    var toast = new bootstrap.Toast($toast[0]);
+    toast.show();
+  }
+
+  // Cleanly close modal, remove backdrop and fix focus
+  function closeModalCleanly(modalId) {
+    // Blur active element to avoid ARIA warning
+    document.activeElement.blur();
+
+    // Hide modal
+    $(modalId).modal('hide');
+
+    // Remove any lingering backdrop and modal-open class
+    $('.modal-backdrop').remove();
+    $('body').removeClass('modal-open');
+  }
+});
+</script>
+
+<script>
+const totalWallet = Number("<%= totalWalletTrans %>") || 0;
+
+function validateWalletInput(event, input) {
+    const char = String.fromCharCode(event.charCode);
+
+    // Allow numbers, one dot, and control keys
+    if (!/[0-9.]/.test(char) && event.charCode !== 0) {
+        return false;
+    }
+
+    // Prevent multiple dots
+    if (char === '.' && input.value.includes('.')) {
+        return false;
+    }
+
+    // Value after keypress
+    let futureValue = input.value + char;
+    let enteredValue = parseFloat(futureValue) || 0;
+
+    if (enteredValue > totalWallet) {
+        document.getElementById('wallet-error').style.display = 'block';
+        return false; // block typing
+    } else {
+        document.getElementById('wallet-error').style.display = 'none';
+        return true;
+    }
+}
+
+// Form submit check
+document.getElementById('form_rule_r').addEventListener('submit', function(e) {
+    let points = parseFloat(document.getElementById('points').value) || 0;
+    if (points > totalWallet) {
+        e.preventDefault();
+        document.getElementById('wallet-error').style.display = 'block';
+        document.getElementById('points').focus();
+    }
+});
+</script>
+
+
+<script>
+$(document).ready(function () {
+  var isSubmitting = false;  // <-- Add a submission lock variable
+
+  // Form submit handler
+  $('#form_rule_r').on('submit', function (e) {
+    e.preventDefault();
+
+    var form = this;
+
+    // Prevent multiple clicks while submitting
+    if (isSubmitting) {
+      console.log('Already submitting, ignoring further clicks.');
+      return;
+    }
+
+    // If form is invalid, prevent submission
+    if (form.checkValidity() === false) {
+      e.stopPropagation();
+      form.classList.add('was-validated');
+      return;
+    }
+
+    form.classList.add('was-validated');
+
+    // Disable button and show spinner
+    $('#submit-remove-points').prop('disabled', true);
+    $('#submit-remove-points .btn-text').html(
+      `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...`
+    );
+
+    isSubmitting = true;  // lock submission
+
+    var formData = new FormData(form);
+
+    $.ajax({
+      type: 'POST',
+      url: $(form).attr('action'),
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        // Show success toast
+        showToast('Points remove successfully!', 'success');
+
+        // Reset form and validation state
+        form.reset();
+        form.classList.remove('was-validated');
+
+        // Cleanly close modal
+        closeModalCleanly('#showPointRemoveModal');
+
+        // Re-enable button and reset text
+        $('#submit-remove-points').prop('disabled', false);
+        $('#submit-remove-points .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+
+        // Reload page after a short delay (1.5 seconds)
+        setTimeout(function () {
+          location.reload();
+        }, 1500);
+      },
+      error: function (xhr) {
+        // Show error toast
+        showToast('Something went wrong. Please try again.', 'danger');
+
+        // Re-enable button and reset text
+        $('#submit-remove-points').prop('disabled', false);
+        $('#submit-remove-points .btn-text').text('Submit');
+
+        isSubmitting = false;  // release lock
+      }
+    });
+  });
+
+  // Toast function
+  function showToast(message, type) {
+    var toastHtml = `
+      <div class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>`;
+    var $toast = $(toastHtml);
+    $('#toastContainer').append($toast);
+    var toast = new bootstrap.Toast($toast[0]);
+    toast.show();
+  }
+
+  // Cleanly close modal, remove backdrop and fix focus
+  function closeModalCleanly(modalId) {
+    // Blur active element to avoid ARIA warning
+    document.activeElement.blur();
+
+    // Hide modal
+    $(modalId).modal('hide');
+
+    // Remove any lingering backdrop and modal-open class
+    $('.modal-backdrop').remove();
+    $('body').removeClass('modal-open');
+  }
+});
+</script>
+
+<script>
+document.getElementById('points').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, ''); // remove everything except digits
+});
+</script>

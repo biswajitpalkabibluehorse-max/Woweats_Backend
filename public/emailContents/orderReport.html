@@ -1,0 +1,93 @@
+<html lang="en">
+
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+
+    h2 {
+      color: #444;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    .trend-up {
+      color: green;
+    }
+
+    .trend-down {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <p>Hello,</p>
+
+  <p>Please find below the key performance metrics for Wow! Eats of {{yesterdayDate}}, along with a comparison to the
+    same day last week.</p>
+
+  <h2>Order Summary Comparison</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Order Type</th>
+        <th>Yesterday ( {{TodayDate}} )</th>
+        <th>LWSD ( {{lastWeekDate}} )</th>
+        <th>% Change</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Total Orders</td>
+        <td>{{yesterdayTotalOrder}}</td>
+        <td>{{lastWeekTotalOrder}}</td>
+        <td>{{totalOrderDifference}}</td>
+      </tr>
+      <tr>
+        <td>DITA Orders</td>
+        <td>{{yesterdayDitaOrder}}</td>
+        <td>{{lastWeekDitaOrder}}</td>
+        <td>{{ditaOrderDifference}}</td>
+      </tr>
+      <tr>
+        <td>Delivery Orders</td>
+        <td>{{yesterdayDeliveryOrder}}</td>
+        <td>{{lastWeekDeliveryOrder}}</td>
+        <td>{{deliveryOrderDifference}}</td>
+      </tr>
+      <tr>
+        <td>Cancelled Orders</td>
+        <td>{{yesterdayCancelOrder}}</td>
+        <td>{{lastWeekCancelOrder}}</td>
+        <td>{{cancelledOrderDifference}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Regards,<br>Team BlueHorse </p>
+  <div class="">
+    <img src="https://staging.wowmomo.com:3312/bluhorseLogo.png" alt="">
+  </div>
+</body>
+
+</html>

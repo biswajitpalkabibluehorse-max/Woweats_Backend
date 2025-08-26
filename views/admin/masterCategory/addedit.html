@@ -1,0 +1,332 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+
+    }
+    .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }   
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>masterCategory/list/1">Master Category List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>masterCategory/addOrUpdate?currentPage=<%= currentPage %>?pageSize=<%= pageSize %>">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Title<span>*</span></label>
+                                                <input type="text" class="form-control" id="title" name="title" value="<%= arrData ? arrData.title : '' %>" placeholder="Enter category title" required>
+                                                <div class="invalid-feedback">Please Enter a category title.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Label</label>
+                                                <input type="text" class="form-control" id="label" name="label" value="<%= arrData ? arrData.label : '' %>" placeholder="Enter category label">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Image Gallery</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image (80*80)</h5>
+                                                <p class="text-muted">Add Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="mobileImage" name="mobileImage" accept="image/*" onchange="preView()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.mobileImage !='' && arrData.mobileImage != null){%>
+                                                        <img id="preview" src="<%=arrData.mobileImage%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/masterCategory/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Logo (22*22)</h5>
+                                                <p class="text-muted">Add Logo.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="logo" name="logo" accept="image/*" onchange="preView1()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image1 !='' && arrData.image1 != null){%>
+                                                        <img id="preview1" src="<%=arrData.image1%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview1" src="<%= baseurl + 'admin/masterCategory/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Home Page Image (22*22)</h5>
+                                                <p class="text-muted">Add Home Page Image.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="homePageImage" name="homePageImage" accept="image/*" onchange="preView2()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image2 !='' && arrData.image2 != null){%>
+                                                        <img id="preview2" src="<%=arrData.image2%>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview2" src="<%= baseurl + 'admin/masterCategory/no_image.jpg' %>" style="width: 120px; margin-top: 10px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='Yes'){ %>selected="selected" <% }%> value="Yes">Active</option>
+                                                    <option <% if(arrData.status=='No'){ %>selected="selected" <% }%> value="No">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="animate_form field mb-1 corporate_box">
+                                              <label>Brand <span>*</span><span class="text-danger"></span></label>
+                                              <select class="form-select mb-3" aria-label="Default select example" name="brand" id="brand" required>
+                                                    <% brand.forEach(function(brand){ %>
+                                                        <option value="<%=brand.id%>" 
+                                                            <% if (arrData.brandId == brand.id) { %> 
+                                                                selected="selected" 
+                                                            <% } %>
+                                                        ><%=brand.name %></option>
+                
+                                                    <% }) %>
+                                                </select>
+                                            <i class="fa fa-chevron-down dwn" aria-hidden="true"></i>
+                                            <div class="invalid-feedback">Please Select a brand.</div>
+                                            </div>
+                                            <span class="text-danger font-weight-bold" id="blogs_error"></span>
+                                        </div>
+                                        
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="position" class="form-label">Sequence <span></span></label>
+                                                <input type="text" class="form-control" id="position" name="position" value="<%= arrData ? arrData.position : '' %>" placeholder="Enter sequence" >
+                                                <div class="invalid-feedback">Please Enter a Sequence.</div>
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Meta Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="metaTitle" class="form-label">Meta Title</label>
+                                                <input type="text" class="form-control" id="metaTitle" name="metaTitle" value="<%= arrData ? arrData.metaTitle : '' %>">
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="metaKey" class="form-label">Meta Keywords</label>
+                                                <input type="text" class="form-control" id="metaKey" name="metaKey" value="<%= arrData ? arrData.metaKey : '' %>">
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="metaDescription" class="form-label">Meta Description</label>
+                                                <textarea type="text" class="form-control" id="metaDescription" name="metaDescription" value="<%= arrData ? arrData.metaDescription : '' %>"></textarea>
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footerlinks.html %>
+        <%- include ../partials/footer.html %>
+            <script type="text/javascript">
+                function preView() {
+                var fileInput = document.getElementById('mobileImage');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+
+            <script type="text/javascript">
+                function preView1() {
+                var fileInput = document.getElementById('logo');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview1');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+
+            <script type="text/javascript">
+                function preView2() {
+                var fileInput = document.getElementById('homePageImage');
+                var filePath = fileInput.value;
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                if (!allowedExtensions.exec(filePath)) {
+                    fileInput.value = '';
+                    return false;
+                } else {
+                    if (fileInput.files && fileInput.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var output = document.getElementById('preview2');
+                        output.src = reader.result;
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                    $("#icon-error").remove();
+                    };
+                }
+                }
+            </script>
+
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

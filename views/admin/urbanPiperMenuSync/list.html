@@ -1,0 +1,204 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+
+<style>
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+ .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+ .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+ .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+ .pagination_sec ul li a:hover{ background:#e8f0fe;}
+ .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+ .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+ .pagination_sec ul{
+     padding-left: 0rem;
+ }
+ #gen-info{
+    width: 45%;
+    background-color: #eee;
+    padding: 15px 15px;
+    border: 1px solid #999;
+    margin-top: 50px;
+    /* margin-left: 1%; */
+    margin-left: 10px;
+ }
+ .csv_box{
+    margin-top: 10px;
+ }
+ .csv_box button:nth-child(1){
+    padding: 3px 10px;
+    border-radius: 5px;
+    background-color: #0ab39c;
+    color: #fff;
+    border: none;
+ }
+ .csv_box button:nth-child(2){
+    border: none;
+    float: right;
+ }
+ a.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+.select2-container .select2-selection--multiple .select2-selection__choice__remove {
+        background-color: unset !important;
+        border: unset !important;
+    }
+
+    .select2-container .select2-selection--multiple .select2-selection__rendered{
+        /* display: inline !important; */
+        white-space: unset;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+        padding-left: unset !important;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field {
+        /* display: none !important; */
+        resize: none;
+    }   
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple{
+        display:-webkit-box;
+    }
+ </style>
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<% if(messages!='') {%>
+    <div class="alert alert-secondary alert-dismissible alert-solid alert-label-icon fade show alert_customize" role="alert" id="succ_msg">
+        <i class="ri-check-double-line label-icon"></i><strong>Success</strong> - <%=messages%>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<%}%>                
+<% if(errors!='') {%>
+    <div class="alert alert-danger alert-dismissible alert-solid alert-label-icon fade show alert_customize" role="alert" id="err_msg">
+        <i class="ri-error-warning-line label-icon"></i><strong>Error</strong> - <%=errors%>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>   
+<div class="main-content">
+<div class="page-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0">MENU SYNC LIST</h4>
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                            <li class="breadcrumb-item active">Menu sync list</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>       
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card" id="orderList">
+                    <div class="card-header  border-0">
+                        <div class="d-flex align-items-center">
+                            <h5 class="card-title mb-0 flex-grow-1">Menu sync list</h5>                                   
+                            <div class="flex-shrink-0">
+                            </div>                                     
+                        </div>
+                    </div>
+                    <div class="card-body border border-dashed border-end-0 border-start-0">
+                        <form id="filterForm" method="get" action="">
+                            <div class="row g-3">                                        
+                                <div class="col-xxl-4 col-sm-3">
+                                    <label>Brand</label>
+                                    <select name="brandId" class="form-control">
+                                        <option value="">All Brands</option>
+                                        <% brandList.forEach(brand=> { %>
+                                        <option value="<%= brand.id %>" <%=selectedBrand==brand.id ? 'selected' : '' %>>
+                                            <%= brand.name %>
+                                        </option>
+                                        <% }) %>
+                                    </select>
+                                </div>   
+                                <div class="col-xxl-4 col-sm-3">
+                                    <label>Status</label>
+                                    <select name="status" class="form-control">
+                                        <option value="">All Status</option>
+                                        <option value="Yes" <%=selectedStatus=='Yes' ? 'selected' : '' %>>Active</option>
+                                        <option value="No" <%=selectedStatus=='No' ? 'selected' : '' %>
+                                        >Inactive</option>
+                                    </select>
+                                </div>
+                                <div class="col-xxl-4 col-sm-3" style="margin-top: auto;">
+                                    <button type="submit" class="btn btn-primary">Apply Filter</button>
+                                    <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                                </div>
+                            </div> 
+                        </form>                          
+                    </div>
+                    <div class="card-body pt-0">
+                        <div>
+                            <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                            </ul>
+                            <div class="table-responsive table-card mb-1">
+                                <table class="table table-nowrap align-middle" id="orderTable">
+                                    <thead class="text-muted table-light">
+                                        <tr class="text-uppercase">                                                    
+                                            <th>Total Menu Count</th>
+                                            <th>Pending Menu Count</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orderListBody">
+                                        <tr>
+                                            <td><%= listCount %></td>
+                                            <td><%= pendingCount %></td>
+                                            <td>
+                                                <ul class="list-inline hstack gap-2 mb-0">
+                                                    <% if (pendingCount > 0) { %>
+                                                    <li class="list-inline-item edit" title="Sync Menu">
+                                                        <form action="<%= adminbaseurl %>menuSync/syncMenu" method="POST" style="display:inline;">                                                        
+                                                        <input type="hidden" name="brandId" value="<%= selectedBrand %>">
+                                                        <input type="hidden" name="status" value="<%= selectedStatus %>">
+                                                        <button type="submit" class="btn btn-success w-sm">Sync Menu</button>
+                                                        </form>
+                                                    </li>
+                                                    <% } else { %>
+                                                    <li class="list-inline-item edit" title="Sync Menu">
+                                                        <form style="display:inline;">
+                                                        <button type="button" class="btn btn-success w-sm" disabled>Sync Menu</button>
+                                                        </form>
+                                                    </li>
+                                                    <% } %>
+                                                </ul>
+                                            </td>
+                                                       
+                                        </tr>
+                                    </tbody>
+                                </table>          
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha256-tG5mcZUtJsZvyKAxYLVXrmjKBVLd6VpVccqz/r4ypFE=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    $('#resetBtn').on('click', function () {
+      // Clear form fields
+      $('#filterForm').find('select').val('');
+      // Submit form
+      $('#filterForm').submit();
+    });
+</script>
+
+<%- include ../partials/footerlinks.html %>
+<%- include ../partials/footer.html %>

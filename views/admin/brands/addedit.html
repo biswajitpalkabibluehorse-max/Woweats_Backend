@@ -1,0 +1,297 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+</style>
+<%- include ../partials/headerlinks.html %>
+<%- include ../partials/header.html %>
+<%- include ../partials/sidebar.html %>
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0"><%= title %></h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                    <li class="breadcrumb-item"><a href="<%= adminbaseurl %>brands/list/1">Brand List</a></li>
+                                    <li class="breadcrumb-item active"><%= title %></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form id="createproduct-form" autocomplete="off" class="needs-validation" novalidate method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>brands/addOrUpdate">
+                            <div class="row">
+                                <div class="clearfix"></div>
+                                <input type="hidden" name="updateId" value="<%= arrData ? arrData.id : '' %>" />
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Genaral Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="title">Name <span>*</span></label>
+                                                <input type="text" class="form-control" id="name" name="name" value="<%= arrData ? arrData.name : '' %>" placeholder="Enter brand name" required>
+                                                <div class="invalid-feedback">Please Enter a brand name.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="email">Email  <span>*</span></label>
+                                                <input type="text" class="form-control" id="email" name="email" value="<%= arrData ? arrData.email : '' %>" placeholder="Enter brand email" required>
+                                                <div class="invalid-feedback">Please Enter EMAIL.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="phone">Phone <span>*</span></label>
+                                                <input type="text" class="form-control" id="mobile" name="mobile" value="<%= arrData ? arrData.mobile : '' %>" placeholder="Enter mobile no" required>
+                                                <div class="invalid-feedback">Please Enter Phone No.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="address">Address <span>*</span></label>
+                                                <input type="text" class="form-control" id="address" name="address" value="<%= arrData ? arrData.address : '' %>" placeholder="Enter address" required>
+                                                <div class="invalid-feedback">Please Enter Address.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="description">Description <span>*</span></label>
+                                                <textarea class="form-control" id="description" name="description" placeholder="Enter description" required><%= arrData ? arrData.description : '' %></textarea>
+                                                <div class="invalid-feedback">Please Enter Description.</div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <!-- end card -->
+
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Brand Gallery</h5>
+                                        </div>
+                                      <div class="card-body">
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image 1</h5>
+                                                <p class="text-muted">Add Image 1.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image" name="image" accept="image/*" onchange="preView()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image !='' && arrData.image != null){%>
+                                                        <img id="preview" src="<%=arrData.image%>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview" src="<%= baseurl + 'admin/client/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image 2</h5>
+                                                <p class="text-muted">Add Image 2.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image1" name="image1" accept="image/*" onchange="preView1()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image1 !='' && arrData.image1 != null){%>
+                                                        <img id="preview1" src="<%=arrData.image1%>" style="width: 140px; margin-top: 10px; height: 120px; " class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview1" src="<%= baseurl + 'admin/client/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="fs-14 mb-1">Image 3</h5>
+                                                <p class="text-muted">Add Image 3.</p>
+                                                <div class="">
+                                                    <input type="file" class="form-control" id="image2" name="image2" accept="image/*" onchange="preView2()" />
+                                                    <input type="hidden" name="update_image" value="" />
+                                                    <div class="upload_img01">
+                                                        <% if(arrData.image2 !='' && arrData.image2 != null){%>
+                                                        <img id="preview2" src="<%=arrData.image2%>" style="width: 140px; margin-top: 10px; height: 120px; " class="img-thumbnail" />
+                                                        <% } else { %>
+                                                        <img id="preview2" src="<%= baseurl + 'admin/client/no_image.jpg' %>" style="width: 140px; margin-top: 10px; height: 120px;" class="img-thumbnail" />
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                      </div>
+                                    </div>                          
+                                    
+                                </div>
+                                <!-- end col -->
+                            
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Publish</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="status" class="form-label">Status</label>
+                                                <select class="form-select mb-3" aria-label="Default select example" name="status">
+                                                    <option <% if(arrData.status=='active'){ %>selected="selected" <% }%> value="active">Active</option>
+                                                    <option <% if(arrData.status=='inactive'){ %>selected="selected" <% }%> value="inactive">Inactive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">                                            
+                                                <div class="mb-3">
+                                                    <label for="foodPreparationTime" class="form-label">Food Preparation Time (Minute) <span>*</span></label>
+                                                    <input type="text" class="form-control" id="foodPreparationTime" name="foodPreparationTime" value="<%= arrData ? arrData.foodPreparationTime : '' %>" placeholder="Enter food preparation time" required>
+                                                    <div class="invalid-feedback">Please Enter Food Preparation Time.</div>
+                                                </div>                                            
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="sequence" class="form-label">Sequence <span>*</span></label>
+                                                <input type="text" class="form-control" id="sequence" name="sequence" value="<%= arrData ? arrData.sequence : '' %>" placeholder="Enter brand sequence" required>
+                                                <div class="invalid-feedback">Please Enter Sequence.</div>
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                            
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">Others Information</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="moreInformation1" class="form-label">Information1</label>
+                                                <input type="text" class="form-control" id="moreInformation1" name="moreInformation1" value="<%= arrData ? arrData.moreInformation1 : '' %>">
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="moreInformation2" class="form-label">Information2</label>
+                                                <input type="text" class="form-control" id="moreInformation2" name="moreInformation2" value="<%= arrData ? arrData.moreInformation2 : '' %>">
+                                            </div>
+                                        </div>
+                                        <!-- end card body -->
+                                    </div>
+                                    <!-- end card -->
+                                </div>
+                                <div class="text-end mb-3">
+                                    <button type="button" class="btn btn-secondary w-sm" onclick="history.back()">Back</button>
+                                    <button type="submit" class="btn btn-success w-sm">Submit</button>
+                                </div>
+                                <!-- end col -->
+                            </div>
+                            <!-- end row -->
+                        </form>
+                    </div>
+                </div>
+                        <!--end row-->
+                <!-- End Page-content -->
+            </div>
+            <!-- container-fluid -->
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+        <%- include ../partials/footerlinks.html %>
+        <%- include ../partials/footer.html %>
+    </script>
+    <script type="text/javascript">
+        function preView() {
+        var fileInput = document.getElementById('image');
+        var filePath = fileInput.value;
+        var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+        if (!allowedExtensions.exec(filePath)) {
+            fileInput.value = '';
+            return false;
+        } else {
+            if (fileInput.files && fileInput.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var output = document.getElementById('preview');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+            $("#icon-error").remove();
+            };
+        }
+        }
+    </script>
+    
+    <script type="text/javascript">
+        function preView1() {
+            var fileInput = document.getElementById('image1');
+            var filePath = fileInput.value;
+            var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+            if (!allowedExtensions.exec(filePath)) {
+            fileInput.value = '';
+            return false;
+            } else {
+            if (fileInput.files && fileInput.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function () {
+                var output = document.getElementById('preview1');
+                output.src = reader.result;
+                };
+                reader.readAsDataURL(event.target.files[0]);
+                $("#icon-error").remove();
+            };
+            }
+        }
+    </script>
+
+<script type="text/javascript">
+    function preView2() {
+        var fileInput = document.getElementById('image2');
+        var filePath = fileInput.value;
+        var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+        if (!allowedExtensions.exec(filePath)) {
+        fileInput.value = '';
+        return false;
+        } else {
+        if (fileInput.files && fileInput.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function () {
+            var output = document.getElementById('preview2');
+            output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+            $("#icon-error").remove();
+        };
+        }
+    }
+</script>
+            <script type="text/javascript">
+                function display1() {
+                    var c = 0;
+                    var element = document.activeElement;
+                    while (c < 1) {
+                        responsiveVoice.speak(element.value, "Hindi Female");
+                        c++;
+                    }
+                }
+                window.onload = function () {
+                    document.getElementById("wel").focus();
+                };
+                function savetext() {
+                    var cookieValue = document.activeElement.innerHTML;
+                    responsiveVoice.speak(cookieValue, "Hindi Female");
+                }
+
+                function getval(cat) {
+                    window.open('<%= adminbaseurl %>dashboard?filter=' + cat.value, "_self");
+                }
+
+            </script>
+<script
+src="https://code.jquery.com/jquery-3.7.0.min.js"
+integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
+crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    function toggleFields() {
+        var productDuration = document.getElementById("productDuration").value;
+
+        window.location.href = `?productDuration=${productDuration}`
+    }   
+</script>

@@ -1,0 +1,270 @@
+<style>
+    .revenue_btn button{
+        background-color: #eaf1fe;color: #3577f1; 
+    }
+    .date_box input{
+        display: flex;
+        width: 100%;
+        height: 32px;
+    }
+
+    .pagination_sec{ display:flex; flex-wrap:wrap; align-items: center; padding:40px  20px;}
+    .pagination_sec .table_info{ margin-right:auto; font-size:15px;}
+    .pagination_sec ul li{ display:inline-block; margin:0px 3px;}
+    .pagination_sec ul li a{ display:block; padding:0px 11px; line-height:30px; font-size:14px; text-transform:uppercase;  border-radius:30px; color:#607188; transition:0.4s; font-weight:500;}
+    .pagination_sec ul li a:hover{ background:#e8f0fe;}
+    .pagination_sec ul li a.active{ background:#42a4f4; color:#fff; box-shadow: 0px 4px 12px -3px rgba(0,0,0,0.4);}
+    .pagination_sec ul li a.disable{ background:none; color:#c3ccd9; cursor:default;}
+    .pagination_sec ul{
+        padding-left: 0rem;
+    }
+  </style>
+  <%- include ../partials/headerlinks.html %>
+  <%- include ../partials/header.html %>
+  <%- include ../partials/sidebar.html %>
+  <div class="main-content">
+
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <!-- start page title -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0">VERSION</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="<%= adminbaseurl %>dashboard">Dashboards</a></li>
+                                <li class="breadcrumb-item active">VERSION</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>       
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card" id="orderList">
+                        <div class="card-header  border-0">
+                            <div class="d-flex align-items-center">
+                                <h5 class="card-title mb-0 flex-grow-1">Version List</h5>
+                            </div>
+                        </div>
+                        <div class="card-body pt-0">
+                            <div>
+                                <ul class="nav nav-tabs nav-tabs-custom nav-success mb-3" role="tablist">
+                                </ul>
+
+                                <div class="table-responsive table-card mb-1">
+                                    <table class="table table-nowrap align-middle" id="orderTable">
+                                        <thead class="text-muted table-light">
+                                            <tr class="text-uppercase">
+                                                <th scope="col" style="width: 25px;">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="checkAll" value="option">
+                                                    </div>
+                                                </th>
+                                                <th class="sort" data-sort="id">Sl No</th>
+                                                <th class="sort" data-sort="title">Version Name</th>
+                                                <th class="sort" data-sort="value">Value</th>
+                                                <th class="sort" data-sort="city">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="list form-check-all">
+                                            <% var i= 1;
+                                                arrData.forEach(function(val) { %>	
+                                                <tr>
+                                                    <th scope="row">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="checkAll" value="option1">
+                                                        </div>
+                                                    </th>
+                                                    <td class="id"><a class="fw-medium link-primary "><%= i %></a></td>
+                                                    <td class="customer_name"><%= val.title %></td>
+                                                    <td class="customer_name"><%= val.value %></td>                                                   
+                                                    <td>
+                                                        <ul class="list-inline hstack gap-2 mb-0">
+                                                            <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" id="<%=val.id%>" data-bs-placement="top" title="Configure">
+                                                                <a href="#showModal" data-bs-toggle="modal" id="edit-btn" class="text-primary d-inline-block edit-item-btn">
+                                                                    <i class="ri-settings-5-fill fs-16 edit-icon"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            <% i++; }) %>
+                                        </tbody>
+                                    </table>
+                                    <% if(arrData.length <= 0){%>
+                                        <div class="noresult">
+                                            <div class="text-center">
+                                                <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:75px;height:75px"></lord-icon>
+                                                <h5 class="mt-2">Sorry! No Result Found</h5>
+                                            </div>
+                                        </div>
+                                    <% } %> 
+                                </div>
+                                <!--====================================== Pagination Start ======================================-->
+                                <% if (listCount > 0) { %>
+                                    <div class="pagination_sec">
+                                    <div class="table_info">
+                                        Showing
+                                        <% if (((currentPage - 1) * pageSize) + 1 == listCount) { %>
+                                        <%= listCount %>
+                                        <% } else { %>
+                                        <%= ((currentPage - 1) * pageSize) + 1 %> to <%= currentPage == pageCount ? listCount : (currentPage * pageSize) %>
+                                        <% } %>
+                                        of <%= listCount %> entries
+                                    </div>
+                                    <% if (currentPage > 1) { %>
+                                        <ul>
+                                        <li>
+                                            <a href="<%= adminbaseurl%>setting/list/<%= currentPage - 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" value="<%= searchItem %>">Prev</a>
+                                        </li>
+                                        </ul>
+                                    <% } else { %>
+                                        <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Prev</a>
+                                        </li>
+                                        </ul>
+                                    <% } %>
+                                    <% for (var i = 1; i <= pageCount; i++) { %>
+                                        <% if (i >= currentPage - 2 && i <= currentPage + 2) { %> <!-- Display current page with +/- 2 pages -->
+                                        <ul>
+                                            <% if (currentPage == i) { %>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>setting/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class="active"><%= i %></a>
+                                            </li>
+                                            <% } else { %>
+                                            <li>
+                                                <a href="<%= adminbaseurl%>setting/list/<%= i %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" class=""><%= i %></a>
+                                            </li>
+                                            <% } %>
+                                        </ul>
+                                        <% } %>
+                                    <% } %>
+                                    <% if (currentPage < pageCount) { %>
+                                        <ul>
+                                        <li>
+                                            <a href="<%= adminbaseurl%>setting/list/<%= currentPage + 1 %>?pagesize=<%= pageSize %><% if (searchItem) { %>&searchText=<%= searchItem %><% } %>" >Next</a>
+                                        </li>
+                                        </ul>
+                                    <% } else { %>
+                                        <ul>
+                                        <li>
+                                            <a href="javascript:void(0)" class="disable">Next</a>
+                                        </li>
+                                        </ul>
+                                    <% } %>
+                                    </div>
+                                <% } %>
+                           <!--====================================== Pagination End ======================================-->
+                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!--end col-->
+            </div>
+        </div>
+        <!-- container-fluid -->
+        <div class="modal fade" id="showModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-light p-3">
+                        <h5 class="modal-title" id="exampleModalLabel">Manage Version</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                    </div>
+                    <form id="form_rule" class="needs-validation" method="post" enctype="multipart/form-data" action="<%= adminbaseurl %>version/updateDetails" novalidate>
+                        <div class="modal-body">
+                            <input type="hidden" id="updateId" name="updateId" />
+
+                            <div class="mb-3">
+                                <label for="versionName" class="form-label">Version Name <span class="requiredField">*</span></label>
+                                <input type="text" id="versionName" class="form-control" name="versionName" placeholder="Enter version name" readonly required />
+                                <div class="invalid-feedback">This field is required!</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="value" class="form-label">Value</label>
+                                <input type="number" placeholder="Enter value" id="value" required name="value" min="0" value="0" step="0.01" title="Currency" pattern="^\d+(?:\.\d{1,2})?$" class="form-control" />
+                                <!-- <input type="numeric" inputmode="numeric" pattern="[-+]?[0-9]*[.,]?[0-9]+" id="value" class="form-control" name="value" placeholder="Enter value" required /> -->
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="isUpdateRequire" class="form-label">Mandatory<span></span></label>
+                                <select class="form-select mb-3" aria-label="Default select example"
+                                    id="isUpdateRequire" name="isUpdateRequire">
+                                    <option <% if(arrData.status=='Yes' ){ %>selected="selected"
+                                    <% }%> value="Yes">Yes
+                                </option>
+                                <option <% if(arrData.status=='No' ){ %>selected="selected"
+                                    <% }%> value="No">No
+                                </option>
+                                </select>
+                            </div>                           
+                            
+                            <div class="invalid-feedback">This field is required!</div>
+                        </div>   
+                        <div class="modal-footer">
+                            <div class="hstack gap-2 justify-content-end">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-success" id="edit-btn">Submit</button>
+                            </div>
+                        </div>                    
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+<%- include ../partials/footerlinks.html %>
+<%- include ../partials/footer.html %>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $(".edit-icon").click(function (e) {
+            e.preventDefault();
+            const id = $(this).closest('li').attr('id');
+            $.ajax({
+                url: "<%= adminbaseurl %>version/details",
+                type: "POST",
+                data: { id: id },
+                success: function (response) {
+                    var data = JSON.parse(JSON.stringify(response));
+                    console.log(data.versionDetails);
+                    $(".modal #updateId").val(data.versionDetails.id);
+                    $(".modal #versionName").val(data.versionDetails.title);
+                    $(".modal #value").val(data.versionDetails.value);
+                    $(".modal #isUpdateRequire").val(data.versionDetails.isUpdateRequire);
+                    
+                    
+                if (response.success == true) {
+                    Swal.fire(
+                        response.info,                                             
+                        'success',
+                    ).then(function() {
+                        location.reload();
+                    });
+                }
+                },
+               
+                error: function (e) {
+                    console.log("ERROR:", e);
+                },
+            });
+            $(".modal #id").val($("." + cls + " #id").val());
+            $(".modal #versionName").val($("." + cls + " #versionName").val());
+            $(".modal #value").val($("." + cls + " #value").val());
+            $(".modal #isUpdateRequire").val($("." + cls + " #isUpdateRequire").val());
+        });        
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>  
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="//cdn.ckeditor.com/4.10.0/standard/ckeditor.js"></script>
+  
